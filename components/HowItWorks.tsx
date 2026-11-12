@@ -6,105 +6,203 @@ const steps = [
   {
     number: "01",
     phase: "Ingestion",
-    title: "Public Letterboxd Handle",
+    title: "Enter a public handle",
     description:
-      "Enter your public Letterboxd username. No passwords, credentials, or third-party OAuth permissions required.",
+      "Type your Letterboxd username. No passwords, credentials, or third-party permissions required — just the profile you already share.",
+    meta: "Public data only",
+    icon: "link",
   },
   {
     number: "02",
     phase: "Reconstruction",
-    title: "Chronological Ledger",
+    title: "We read the ledger",
     description:
-      "Our parser ingests your complete ratings spectrum, release year distributions, diary timestamps, and auteur affiliations.",
+      "Your ratings, release years, diary timestamps, genres, and recurring collaborators are gathered into one coherent archive.",
+    meta: "Seconds, not hours",
+    icon: "scan",
   },
   {
     number: "03",
     phase: "Accreditation",
-    title: "Curated Festival Dossier",
+    title: "Your dossier is composed",
     description:
-      "Explore your diagnosed archetype, star histogram, and export high-resolution cinematic passes formatted for social sharing or print.",
+      "Explore a designed portrait of your taste — archetype, rating curve, era map, canonical pillars, and a credential built to share.",
+    meta: "Yours to keep",
+    icon: "spark",
   },
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 14 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.75,
+      duration: 0.85,
       ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      delay: i * 0.07,
+      delay: i * 0.08,
     },
   }),
 };
 
+function StepIcon({ name }: { name: string }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.4,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className: "h-4 w-4",
+    "aria-hidden": true,
+  };
+
+  if (name === "link") {
+    return (
+      <svg {...common}>
+        <path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7-7.1l-1.1 1.1" />
+        <path d="M14 11a5 5 0 0 0-7.1-.1l-2 2a5 5 0 0 0 7 7.1l1.1-1.1" />
+      </svg>
+    );
+  }
+  if (name === "scan") {
+    return (
+      <svg {...common}>
+        <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+        <path d="M4 12h16" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+      <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />
+    </svg>
+  );
+}
+
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative mx-auto max-w-6xl px-6 py-36 sm:px-12 sm:py-48">
-      {/* Section Header */}
+    <section
+      id="how-it-works"
+      className="relative mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 sm:py-32"
+    >
+      {/* Section header */}
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        className="mb-20 sm:mb-28 border-b border-white/[0.06] pb-10"
+        viewport={{ once: true, margin: "-80px" }}
+        className="mb-12 flex flex-col gap-6 border-b border-line pb-10 sm:mb-16 lg:flex-row lg:items-end lg:justify-between"
       >
-        <motion.div variants={fadeUp} custom={0}>
-          <span className="font-mono text-[9px] uppercase tracking-[0.32em] text-white/55 block mb-4 font-normal">
-            03 / METHODOLOGY
-          </span>
-        </motion.div>
-        <motion.h2
-          variants={fadeUp}
-          custom={1}
-          className="text-4xl sm:text-6xl md:text-7xl font-display font-light tracking-tight text-[#F5F5F5] leading-[0.98]"
-        >
-          How your year in film is{" "}
-          <span className="font-display italic font-light text-white/70">
-            reconstructed.
-          </span>
-        </motion.h2>
+        <div>
+          <motion.div variants={fadeUp} custom={0} className="mb-5">
+            <span className="eyebrow eyebrow-dot eyebrow-accent">
+              03 / Methodology
+            </span>
+          </motion.div>
+          <motion.h2
+            variants={fadeUp}
+            custom={1}
+            className="max-w-2xl text-balance font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl md:text-6xl"
+          >
+            From watchlist to{" "}
+            <span className="text-gradient-warm italic">portrait.</span>
+          </motion.h2>
+        </div>
         <motion.p
           variants={fadeUp}
           custom={2}
-          className="mt-6 max-w-lg text-sm sm:text-base font-sans font-normal text-white/55 leading-relaxed"
+          className="max-w-sm text-sm leading-relaxed text-muted lg:pb-1"
         >
-          Three transparent stages transforming unstructured Letterboxd logs into an authoritative cinematic dossier.
+          Three transparent stages turn an ordinary profile into an editorial
+          artifact. Nothing hidden, nothing stored.
         </motion.p>
       </motion.div>
 
-      {/* Architectural 3-Column Typographic Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/[0.06] border-b border-white/[0.06]">
-        {steps.map((step, i) => (
-          <motion.div
-            key={step.number}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
-            variants={fadeUp}
-            custom={i + 3}
-            className="py-10 md:py-0 md:px-10 first:pl-0 last:pr-0 flex flex-col justify-between group transition-transform duration-400 ease-out hover:-translate-y-1"
-          >
-            <div>
-              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 block mb-6 font-normal">
-                PHASE {step.number} / {step.phase}
-              </span>
+      {/* Steps */}
+      <div className="relative">
+        {/* connector */}
+        <div
+          aria-hidden="true"
+          className="absolute left-[16%] right-[16%] top-[4.6rem] hidden border-t border-dashed border-line lg:block"
+        />
 
-              <h3 className="font-display font-normal text-2xl sm:text-3xl text-[#F5F5F5] tracking-tight">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <motion.div
+              key={step.number}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={fadeUp}
+              custom={index + 3}
+              className="surface-card surface-card-hover spotlight relative p-6 sm:p-7"
+            >
+              <div className="flex items-start justify-between">
+                <span className="text-gradient-warm font-display text-5xl font-light leading-none tracking-tight">
+                  {step.number}
+                </span>
+                <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-accent/25 bg-[#0c0d0f] text-accent shadow-[0_0_0_5px_#0c0d0f]">
+                  <StepIcon name={step.icon} />
+                </span>
+              </div>
+
+              <p className="mt-7 font-mono text-[9px] uppercase tracking-[0.24em] text-accent/70">
+                Phase {step.number} / {step.phase}
+              </p>
+              <h3 className="mt-2.5 font-display text-2xl font-light tracking-tight text-ivory sm:text-[1.7rem]">
                 {step.title}
               </h3>
-              <p className="mt-4 font-sans font-normal text-xs sm:text-[13px] leading-relaxed text-white/55">
+              <p className="mt-3 text-sm leading-relaxed text-muted">
                 {step.description}
               </p>
-            </div>
 
-            <div className="mt-12 pt-4 flex items-center justify-between font-mono text-[9px] text-white/55 uppercase tracking-[0.24em]">
-              <span>Status</span>
-              <span className="text-white/70">Automated</span>
-            </div>
-          </motion.div>
-        ))}
+              <div className="mt-7 flex items-center justify-between border-t border-line pt-4">
+                <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
+                  Status
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-sage">
+                  <span className="h-1 w-1 rounded-full bg-sage" />
+                  {step.meta}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
+
+      {/* Reassurance band */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-accent/15 bg-gradient-to-r from-accent/[0.07] via-transparent to-transparent px-6 py-5 sm:flex-row sm:items-center"
+      >
+        <div className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/25 bg-accent/[0.08] text-accent">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5"
+              aria-hidden="true"
+            >
+              <rect x="4" y="10" width="16" height="10" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+          </span>
+          <p className="text-sm text-ivory/80">
+            No passwords. No sign-up. Only what you already made public.
+          </p>
+        </div>
+        <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
+          Data fetched live from Letterboxd
+        </span>
+      </motion.div>
     </section>
   );
 }

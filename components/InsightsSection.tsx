@@ -17,93 +17,96 @@ export function InsightsSection({ insights }: InsightsSectionProps) {
   if (!insights || insights.length === 0) return null;
 
   return (
-    <section className="relative border-t border-white/[0.06] pt-20 sm:pt-28">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -6 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.6, ease: smoothEase }}
-        className="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-16 sm:mb-20 border-b border-white/[0.06] font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 font-normal"
-      >
-        <span>EXHIBIT 06 // CURATORIAL SUPERLATIVES</span>
-        <span>Dispatches 01—0{insights.length}</span>
-      </motion.div>
+    <section className="relative">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <span className="eyebrow eyebrow-dot eyebrow-accent">
+          Exhibit 06 / Curatorial superlatives
+        </span>
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
+          Dispatches 01—{String(insights.length).padStart(2, "0")}
+        </span>
+      </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mb-14 max-w-xl"
+        className="mb-10 max-w-xl"
       >
-        <h2 className="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F5] tracking-tight leading-[0.98]">
-          Editorial Superlatives
+        <h2 className="font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl">
+          Editorial{" "}
+          <span className="text-gradient-warm italic">superlatives.</span>
         </h2>
-        <p className="mt-4 font-sans font-normal text-xs sm:text-sm text-white/55 leading-relaxed">
-          Curious polarities, outlying obsessions, and definitive milestones uncovered within your historical viewing pattern.
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          Curious polarities, outlying obsessions, and definitive milestones
+          hiding inside your viewing history.
         </p>
       </motion.div>
 
-      {/* Asymmetric Portfolio Gallery Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-16 sm:gap-y-24 items-start">
-        {insights.map((item, i) => {
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+        {insights.map((item, index) => {
           let colSpan = "lg:col-span-6";
           if (insights.length === 4) {
-            if (i === 0) colSpan = "lg:col-span-7";
-            else if (i === 1) colSpan = "lg:col-span-5";
-            else if (i === 2) colSpan = "lg:col-span-5";
+            if (index === 0) colSpan = "lg:col-span-7";
+            else if (index === 1) colSpan = "lg:col-span-5";
+            else if (index === 2) colSpan = "lg:col-span-5";
             else colSpan = "lg:col-span-7";
           } else if (insights.length === 3) {
-            if (i === 0) colSpan = "lg:col-span-7";
-            else if (i === 1) colSpan = "lg:col-span-5";
+            if (index === 0) colSpan = "lg:col-span-7";
+            else if (index === 1) colSpan = "lg:col-span-5";
             else colSpan = "lg:col-span-12";
           } else if (insights.length === 2) {
             colSpan = "lg:col-span-6";
           }
 
-          const isLargeFeature = (insights.length === 4 && (i === 0 || i === 3)) || (insights.length === 3 && (i === 0 || i === 2));
+          const isLargeFeature =
+            (insights.length === 4 && (index === 0 || index === 3)) ||
+            (insights.length === 3 && (index === 0 || index === 2));
 
           return (
-            <motion.div
+            <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.7, delay: i * 0.07, ease: smoothEase }}
-              className={`${colSpan} group`}
+              transition={{ duration: 0.7, delay: index * 0.06, ease: smoothEase }}
+              className={`surface-card surface-card-hover spotlight group p-5 sm:p-7 ${colSpan}`}
             >
-              {/* Dispatch Meta */}
-              <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.24em] text-white/55 pb-3 border-b border-white/[0.06] mb-6 font-normal">
-                <span>DISPATCH 0{i + 1} {"//"} {item.title}</span>
-                <span>Verified</span>
+              {/* Dispatch meta */}
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
+                <span className="truncate">
+                  Dispatch {String(index + 1).padStart(2, "0")} · {item.title}
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5 text-sage">
+                  <span className="h-1 w-1 rounded-full bg-sage" />
+                  Verified
+                </span>
               </div>
 
-              {/* Main Content Layout */}
               {isLargeFeature ? (
-                /* Feature Layout: Side-by-Side on sm+ */
-                <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8">
+                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-7">
                   {item.posterUrl && (
-                    <div className="relative w-28 sm:w-36 aspect-[2/3] shrink-0 overflow-hidden border border-white/[0.06] bg-[#0D0D0D] transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    <div className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl border border-line bg-surface sm:w-32">
                       <Image
                         src={item.posterUrl || FALLBACK_POSTER}
                         alt={item.value}
                         fill
-                        sizes="(max-width: 640px) 112px, 144px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                        sizes="(max-width: 640px) 112px, 128px"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         unoptimized
                       />
                     </div>
                   )}
 
-                  <div className="flex-1 min-w-0 space-y-3">
-                    <h3 className="font-display italic font-light text-3xl sm:text-4xl text-[#F5F5F5] tracking-tight leading-[1.05]">
+                  <div className="min-w-0 flex-1 space-y-3">
+                    <h3 className="font-display text-3xl font-light italic leading-[1.05] tracking-tight text-ivory sm:text-4xl">
                       {item.link ? (
                         <a
                           href={item.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="hover:underline underline-offset-4 decoration-white/20 transition-all"
+                          className="decoration-accent/30 underline-offset-4 transition-all hover:underline"
                         >
                           {item.value}
                         </a>
@@ -111,47 +114,44 @@ export function InsightsSection({ insights }: InsightsSectionProps) {
                         item.value
                       )}
                     </h3>
-                    <p className="font-sans font-normal text-xs sm:text-sm text-white/55 leading-relaxed">
+                    <p className="text-sm leading-relaxed text-muted">
                       {item.subtitle}
                     </p>
 
                     {item.link && (
-                      <div className="pt-2">
-                        <a
-                          href={item.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 hover:text-[#F5F5F5] transition-colors duration-300 font-normal inline-block"
-                        >
-                          View Film on Letterboxd ↗
-                        </a>
-                      </div>
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 pt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-accent/80 transition-colors hover:text-accent-bright"
+                      >
+                        View on Letterboxd ↗
+                      </a>
                     )}
                   </div>
                 </div>
               ) : (
-                /* Companion Layout: Vertical Flow */
                 <div className="space-y-4">
                   {item.posterUrl && (
-                    <div className="relative w-24 sm:w-28 aspect-[2/3] overflow-hidden border border-white/[0.06] bg-[#0D0D0D] transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    <div className="relative aspect-[2/3] w-24 overflow-hidden rounded-xl border border-line bg-surface sm:w-28">
                       <Image
                         src={item.posterUrl || FALLBACK_POSTER}
                         alt={item.value}
                         fill
                         sizes="112px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         unoptimized
                       />
                     </div>
                   )}
 
-                  <h3 className="font-display italic font-light text-2xl sm:text-3xl text-[#F5F5F5] tracking-tight leading-[1.08]">
+                  <h3 className="font-display text-2xl font-light italic leading-[1.08] tracking-tight text-ivory sm:text-3xl">
                     {item.link ? (
                       <a
                         href={item.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="hover:underline underline-offset-4 decoration-white/20 transition-all"
+                        className="decoration-accent/30 underline-offset-4 transition-all hover:underline"
                       >
                         {item.value}
                       </a>
@@ -160,25 +160,23 @@ export function InsightsSection({ insights }: InsightsSectionProps) {
                     )}
                   </h3>
 
-                  <p className="font-sans font-normal text-xs text-white/55 leading-relaxed max-w-md">
+                  <p className="max-w-md text-sm leading-relaxed text-muted">
                     {item.subtitle}
                   </p>
 
                   {item.link && (
-                    <div className="pt-1">
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 hover:text-[#F5F5F5] transition-colors duration-300 font-normal inline-block"
-                      >
-                        View Film on Letterboxd ↗
-                      </a>
-                    </div>
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-accent/80 transition-colors hover:text-accent-bright"
+                    >
+                      View on Letterboxd ↗
+                    </a>
                   )}
                 </div>
               )}
-            </motion.div>
+            </motion.article>
           );
         })}
       </div>

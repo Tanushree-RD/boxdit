@@ -35,19 +35,24 @@ export function ShareModal({
 }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
   const [canNativeShare] = useState(
-    () => typeof navigator !== "undefined" && typeof navigator.share === "function"
+    () => typeof navigator !== "undefined" && typeof navigator.share === "function",
   );
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+
+    document.body.style.overflow = "hidden";
+
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const shareText = `Check out my Letterboxd Cinematic Dossier on Boxdit: "${persona.title}" • Cinephile Index: ${nerdScore.score}/100`;
@@ -58,7 +63,7 @@ export function ShareModal({
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Fallback
+      // Clipboard access can be blocked; the URL remains visible.
     }
   };
 
@@ -77,147 +82,166 @@ export function ShareModal({
   };
 
   const twitterShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    shareText
+    shareText,
   )}&url=${encodeURIComponent(shareUrl)}`;
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Share cinematic dossier"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/85"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={onClose}
           />
 
-          {/* Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 8 }}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md border border-white/[0.06] bg-[#0D0D0D] p-8 sm:p-10"
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="surface-card relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[1.75rem] p-6 shadow-[0_50px_120px_-40px_rgba(0,0,0,1)] sm:p-8"
           >
-            {/* Close Button */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-[70px]"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(232,181,111,0.22) 0%, transparent 68%)",
+              }}
+            />
+
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute right-4 top-4 font-mono text-xs text-white/55 hover:text-[#F5F5F5] transition-colors cursor-pointer select-none p-1 font-normal"
+              className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line text-faint transition-colors hover:border-line-strong hover:text-ivory"
             >
-              [ ✕ ]
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                className="h-3.5 w-3.5"
+                aria-hidden="true"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
             </button>
 
-            {/* Modal Header */}
-            <div className="text-center pb-2">
-              <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 block font-normal">
-                ACCREDITATION PASS
+            <div className="relative text-center">
+              <span className="eyebrow eyebrow-dot eyebrow-accent justify-center">
+                Accreditation pass
               </span>
-              <h3 className="mt-2 font-display font-light text-2xl text-[#F5F5F5] tracking-tight">
-                Cinephile Credential
+              <h3 className="mt-3 font-display text-2xl font-light tracking-tight text-ivory">
+                Cinephile credential
               </h3>
             </div>
 
-            {/* Physical Accreditation Pass Artifact */}
-            <div className="relative mt-8 border border-white/[0.06] bg-[#050505] p-6 text-left">
-              {/* Pass Header */}
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="group relative h-11 w-11 overflow-hidden border border-white/[0.06] bg-[#0D0D0D]">
+            {/* Pass artifact */}
+            <div className="relative mt-6 overflow-hidden rounded-2xl border border-accent/20 bg-[#0a0b0c]">
+              <div className="flex items-center justify-between border-b border-line px-4 py-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="relative h-9 w-9 overflow-hidden rounded-full border border-accent/30 bg-surface">
                     <Image
                       src={avatar || FALLBACK_AVATAR}
                       alt={displayName}
                       fill
-                      className="object-cover grayscale transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="object-cover"
                       unoptimized
                     />
                   </div>
-                  <div>
-                    <p className="font-display font-light text-base text-[#F5F5F5] leading-none">
+                  <div className="text-left">
+                    <p className="font-display text-sm font-light leading-none text-ivory">
                       {displayName}
                     </p>
-                    <p className="font-mono text-xs text-white/55 mt-1 font-normal">
+                    <p className="mt-1 font-mono text-[9px] text-faint">
                       @{username}
                     </p>
                   </div>
                 </div>
 
-                <div className="text-right font-mono text-[8px] uppercase tracking-widest text-white/55 font-normal">
-                  <span className="text-[#F5F5F5] block">BOXDIT 2026</span>
-                  <span>PASS 01</span>
+                <div className="text-right font-mono text-[7px] uppercase tracking-[0.18em] text-faint">
+                  <span className="block text-accent/80">Boxdit 2026</span>
+                  <span>Pass 01</span>
                 </div>
               </div>
 
-              {/* Archetype Focal Point */}
-              <div className="my-8 text-center">
-                <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-white/55 block font-normal">
-                  OFFICIAL ARCHETYPE
+              <div className="px-4 py-6 text-center">
+                <span className="font-mono text-[7px] uppercase tracking-[0.26em] text-faint">
+                  Official archetype
                 </span>
-                <h4 className="mt-2 font-display italic font-light text-3xl text-[#F5F5F5]">
+                <p className="mt-2 font-display text-2xl font-light italic text-ivory">
                   &ldquo;{persona.title}&rdquo;
-                </h4>
-                <p className="mt-2 font-sans font-normal text-xs text-white/55 leading-relaxed max-w-xs mx-auto">
+                </p>
+                <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-muted">
                   {persona.tagline}
                 </p>
               </div>
 
-              {/* Pass Metrics Grid */}
-              <div className="grid grid-cols-3 border-t border-white/[0.06] divide-x divide-white/[0.06] pt-4 text-center">
-                <div className="px-2">
-                  <p className="font-mono text-[8px] uppercase text-white/55 tracking-wider font-normal">Archive</p>
-                  <p className="font-display font-light text-xl text-[#F5F5F5] mt-0.5">
-                    {totalMovies.toLocaleString()}
-                  </p>
-                </div>
-                <div className="px-2">
-                  <p className="font-mono text-[8px] uppercase text-white/55 tracking-wider font-normal">Mean</p>
-                  <p className="font-display font-light text-xl text-[#F5F5F5] mt-0.5">
-                    {avgRating ? `${avgRating.toFixed(2)} ★` : "—"}
-                  </p>
-                </div>
-                <div className="px-2">
-                  <p className="font-mono text-[8px] uppercase text-white/55 tracking-wider font-normal">Index</p>
-                  <p className="font-display font-light text-xl text-[#F5F5F5] mt-0.5">
-                    {nerdScore.score}/100
-                  </p>
-                </div>
+              <div className="grid grid-cols-3 divide-x divide-line border-t border-line">
+                {[
+                  ["Archive", totalMovies.toLocaleString()],
+                  ["Mean", avgRating ? `${avgRating.toFixed(2)} ★` : "—"],
+                  ["Index", `${nerdScore.score}/100`],
+                ].map(([label, value]) => (
+                  <div key={label} className="px-2 py-3 text-center">
+                    <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-faint">
+                      {label}
+                    </p>
+                    <p className="mt-1 font-display text-lg font-light text-ivory">
+                      {value}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              {/* Seal */}
-              <div className="mt-5 pt-3 border-t border-white/[0.04] flex items-center justify-between font-mono text-[8px] text-white/40 uppercase tracking-widest font-normal">
-                <span>ERA: {favoriteDecade}</span>
-                <span>BOXDIT.COM</span>
+              <div className="flex items-center justify-between border-t border-line px-4 py-2.5 font-mono text-[7px] uppercase tracking-[0.16em] text-faint">
+                <span>Era · {favoriteDecade}</span>
+                <span>Boxdit.com</span>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="mt-8 space-y-3">
+            <div className="mt-6 space-y-2.5">
               <button
                 onClick={handleCopy}
-                className="btn-editorial btn-editorial-primary w-full h-10 text-[10px] tracking-[0.2em] font-medium cursor-pointer"
+                className="btn-editorial btn-editorial-primary h-10 w-full cursor-pointer text-[9px] tracking-[0.18em]"
               >
-                {copied ? "Pass Link Copied" : "Copy Dossier Link"}
+                {copied ? "Pass link copied ✓" : "Copy dossier link"}
               </button>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href={twitterShareUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-editorial btn-editorial-ghost h-9 text-[9px] tracking-[0.18em] font-normal"
+                  className="btn-editorial btn-editorial-ghost h-9 text-[8px] tracking-[0.14em]"
                 >
                   Share on X ↗
                 </a>
 
-                {canNativeShare && (
+                {canNativeShare ? (
                   <button
                     onClick={handleNativeShare}
-                    className="btn-editorial btn-editorial-ghost h-9 text-[9px] tracking-[0.18em] font-normal cursor-pointer"
+                    className="btn-editorial btn-editorial-ghost h-9 cursor-pointer text-[8px] tracking-[0.14em]"
                   >
-                    Share System
+                    Share system
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleCopy}
+                    className="btn-editorial btn-editorial-ghost h-9 cursor-pointer text-[8px] tracking-[0.14em]"
+                  >
+                    Copy link
                   </button>
                 )}
               </div>

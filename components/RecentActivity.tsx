@@ -41,10 +41,13 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
 
   if (latestFive.length === 0) {
     return (
-      <section className="border-t border-white/[0.06] pt-20 sm:pt-28 text-center">
-        <h2 className="font-display italic font-light text-2xl text-[#F5F5F5]">Recent Diary Logs</h2>
-        <p className="mt-3 font-mono text-[9px] text-white/55 uppercase tracking-widest font-normal">
-          No public diary logs recorded for this account.
+      <section className="surface-card rounded-[1.75rem] p-8 text-center sm:p-12">
+        <span className="eyebrow eyebrow-dot eyebrow-accent">Exhibit 07 / Screening journal</span>
+        <h2 className="mt-5 font-display text-3xl font-light text-ivory">
+          Recent diary logs
+        </h2>
+        <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-faint">
+          No public diary entries recorded for this account.
         </p>
       </section>
     );
@@ -55,200 +58,186 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
   const leadDate = formatDate(leadEntry.watchedDate || leadEntry.pubDate);
 
   return (
-    <section className="relative border-t border-white/[0.06] pt-20 sm:pt-28">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -6 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.6, ease: smoothEase }}
-        className="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-16 sm:mb-20 border-b border-white/[0.06] font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 font-normal"
-      >
-        <span>EXHIBIT 07 // SCREENING JOURNAL</span>
+    <section className="relative">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <span className="eyebrow eyebrow-dot eyebrow-accent">
+          Exhibit 07 / Screening journal
+        </span>
         <a
           href={diaryUrl}
           target="_blank"
           rel="noreferrer"
-          className="text-white/55 hover:text-[#F5F5F5] transition-colors duration-300 tracking-[0.2em]"
+          className="font-mono text-[9px] uppercase tracking-[0.18em] text-faint transition-colors hover:text-accent-bright"
         >
-          Letterboxd Diary Index ↗
+          Letterboxd diary index ↗
         </a>
-      </motion.div>
+      </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mb-14 max-w-xl"
+        className="mb-10 max-w-xl"
       >
-        <h2 className="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F5] tracking-tight leading-[0.98]">
-          Recent Diary &amp; Reviews
+        <h2 className="font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl">
+          Recent diary &amp;{" "}
+          <span className="text-gradient-warm italic">reviews.</span>
         </h2>
-        <p className="mt-4 font-sans font-normal text-xs sm:text-sm text-white/55 leading-relaxed">
-          Chronological record of recent theatrical screenings, critical verdicts, and review commentary.
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          The latest screenings, star verdicts, and review dispatches from the
+          public diary.
         </p>
       </motion.div>
 
-      {/* LEAD FEATURE DISPATCH: Most Recent Screening */}
+      {/* Lead dispatch */}
       {leadEntry && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
+        <motion.article
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.75, ease: smoothEase }}
-          className="pb-16 sm:pb-20 border-b border-white/[0.06] group"
+          transition={{ duration: 0.8, ease: smoothEase }}
+          className="surface-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-8"
         >
-          <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.24em] text-white/55 pb-3 border-b border-white/[0.06] mb-8 font-normal">
-            <span>LEAD DISPATCH 01 // LATEST LOGGED SCREENING</span>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-[90px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(232,181,111,0.11) 0%, transparent 68%)",
+            }}
+          />
+          <div className="relative mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
+            <span>Lead dispatch · latest logged screening</span>
             <span>{leadDate || "Recent"}</span>
           </div>
 
-          <div className="flex flex-col md:flex-row items-start gap-8 lg:gap-12">
-            {/* Large Lead Poster with Soft Scaling & Gentle Elevation */}
-            <div className="relative w-36 sm:w-44 aspect-[2/3] shrink-0 overflow-hidden border border-white/[0.06] bg-[#0D0D0D] transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+            <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-xl border border-line bg-surface sm:w-40">
               <Image
                 src={leadEntry.posterUrl || FALLBACK_POSTER}
                 alt={leadEntry.filmTitle || leadEntry.title}
                 fill
-                sizes="(max-width: 640px) 144px, 176px"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                sizes="(max-width: 640px) 128px, 160px"
+                className="object-cover"
                 unoptimized
               />
             </div>
 
-            {/* Lead Content */}
-            <div className="flex-1 min-w-0 space-y-6">
-              <div className="flex flex-wrap items-baseline gap-3 font-mono text-xs">
+            <div className="min-w-0 flex-1 space-y-4">
+              <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em]">
                 {leadEntry.filmYear && (
-                  <span className="text-white/55">{leadEntry.filmYear}</span>
+                  <span className="text-faint">{leadEntry.filmYear}</span>
                 )}
                 {leadStars && (
-                  <>
-                    <span className="text-white/20">·</span>
-                    <span className="text-[#F5F5F5] tracking-widest">{leadStars}</span>
-                  </>
+                  <span className="tracking-[0.2em] text-accent">{leadStars}</span>
                 )}
                 {leadEntry.rewatch && (
-                  <>
-                    <span className="text-white/20">·</span>
-                    <span className="text-white/55 uppercase text-[9px] tracking-wider">
-                      ↺ Rewatch
-                    </span>
-                  </>
+                  <span className="rounded-full border border-line px-2.5 py-1 text-[8px] text-faint">
+                    ↺ Rewatch
+                  </span>
                 )}
               </div>
 
-              <h3 className="font-display italic font-light text-4xl sm:text-5xl lg:text-6xl text-[#F5F5F5] tracking-tight leading-[1.02]">
+              <h3 className="font-display text-4xl font-light italic leading-[1.02] tracking-tight text-ivory sm:text-5xl">
                 <a
                   href={leadEntry.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:underline underline-offset-4 decoration-white/20 transition-all duration-300"
+                  className="decoration-accent/30 underline-offset-4 transition-all hover:underline"
                 >
                   {leadEntry.filmTitle || leadEntry.title}
                 </a>
               </h3>
 
               {leadEntry.reviewText && (
-                <div className="pt-2 pl-6 border-l border-white/[0.06]">
-                  <p className="font-display italic font-light text-lg sm:text-xl text-[#F5F5F5] leading-relaxed">
+                <div className="rounded-xl border border-line bg-white/[0.02] p-4 sm:p-5">
+                  <p className="font-display text-lg font-light italic leading-relaxed text-ivory/80 sm:text-xl">
                     &ldquo;{leadEntry.reviewText}&rdquo;
                   </p>
                 </div>
               )}
 
-              <div className="pt-2">
-                <a
-                  href={leadEntry.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/55 hover:text-[#F5F5F5] transition-colors duration-300 font-normal inline-block"
-                >
-                  Read Review Dispatch on Letterboxd ↗
-                </a>
-              </div>
+              <a
+                href={leadEntry.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-accent/80 transition-colors hover:text-accent-bright"
+              >
+                Read review on Letterboxd ↗
+              </a>
             </div>
           </div>
-        </motion.div>
+        </motion.article>
       )}
 
-      {/* CHRONOLOGICAL SCREENING ARCHIVE (Items 02—05) */}
+      {/* Remaining dispatches */}
       {remainingEntries.length > 0 && (
-        <div className="divide-y divide-white/[0.06]">
-          {remainingEntries.map((entry, idx) => {
+        <div className="mt-4 space-y-2.5">
+          {remainingEntries.map((entry, index) => {
             const stars = renderStars(entry.rating);
             const formattedDate = formatDate(entry.watchedDate || entry.pubDate);
 
             return (
-              <motion.div
-                key={`${entry.link}-${idx}`}
-                initial={{ opacity: 0, y: 8 }}
+              <motion.article
+                key={`${entry.link}-${index}`}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, delay: idx * 0.05, ease: smoothEase }}
-                className="py-10 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start group"
+                transition={{ duration: 0.6, delay: index * 0.05, ease: smoothEase }}
+                className="group surface-card surface-card-hover flex items-start gap-4 rounded-2xl p-3.5 sm:items-center sm:gap-6 sm:p-4"
               >
-                {/* Meta Column (3 cols) */}
-                <div className="md:col-span-3 font-mono text-xs space-y-1">
-                  <span className="text-[9px] uppercase tracking-[0.24em] text-white/55 block font-normal">
-                    DISPATCH 0{idx + 2}
-                  </span>
-                  <span className="text-white/55 block">{formattedDate || "—"}</span>
+                <div className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg border border-line bg-surface sm:w-16">
+                  <Image
+                    src={entry.posterUrl || FALLBACK_POSTER}
+                    alt={entry.filmTitle || entry.title}
+                    fill
+                    sizes="64px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    unoptimized
+                  />
                 </div>
 
-                {/* Content Column (7 cols) */}
-                <div className="md:col-span-7 space-y-3">
-                  <div className="flex items-baseline gap-3 font-mono text-xs text-white/55">
-                    {entry.filmYear && <span>{entry.filmYear}</span>}
-                    {stars && (
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-faint">
+                    <span>Dispatch {String(index + 2).padStart(2, "0")}</span>
+                    <span className="h-2.5 w-px bg-line-strong" />
+                    <span>{formattedDate || "—"}</span>
+                    {entry.filmYear && (
                       <>
-                        <span className="text-white/20">·</span>
-                        <span className="text-[#F5F5F5] tracking-widest">{stars}</span>
+                        <span className="h-2.5 w-px bg-line-strong" />
+                        <span>{entry.filmYear}</span>
                       </>
                     )}
                     {entry.rewatch && (
-                      <>
-                        <span className="text-white/20">·</span>
-                        <span className="text-white/55 uppercase text-[9px] tracking-wider">
-                          ↺ Rewatch
-                        </span>
-                      </>
+                      <span className="text-terracotta/80">↺</span>
                     )}
                   </div>
 
-                  <h4 className="font-display italic font-light text-2xl sm:text-3xl lg:text-4xl text-[#F5F5F5] tracking-tight leading-[1.08]">
+                  <h4 className="mt-1.5 truncate font-display text-xl font-light italic leading-tight text-ivory sm:text-2xl">
                     <a
                       href={entry.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="hover:underline underline-offset-4 decoration-white/20 transition-all duration-300"
+                      className="decoration-accent/30 underline-offset-4 transition-all hover:underline"
                     >
                       {entry.filmTitle || entry.title}
                     </a>
                   </h4>
 
                   {entry.reviewText && (
-                    <p className="font-sans font-normal text-xs sm:text-sm text-white/55 leading-relaxed max-w-lg">
+                    <p className="mt-1 line-clamp-1 max-w-xl text-xs leading-relaxed text-muted">
                       &ldquo;{entry.reviewText}&rdquo;
                     </p>
                   )}
                 </div>
 
-                {/* Thumbnail Column (2 cols) with Soft Scale */}
-                <div className="md:col-span-2 flex md:justify-end">
-                  <div className="relative w-16 sm:w-20 aspect-[2/3] overflow-hidden border border-white/[0.06] bg-[#0D0D0D] shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                    <Image
-                      src={entry.posterUrl || FALLBACK_POSTER}
-                      alt={entry.filmTitle || entry.title}
-                      fill
-                      sizes="80px"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                      unoptimized
-                    />
-                  </div>
-                </div>
-              </motion.div>
+                {stars && (
+                  <span className="shrink-0 font-mono text-[10px] tracking-[0.16em] text-accent/90">
+                    {stars}
+                  </span>
+                )}
+              </motion.article>
             );
           })}
         </div>

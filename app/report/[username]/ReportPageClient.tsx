@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { LetterboxdProfile } from "@/lib/scraper";
 import { ProfileAnalytics } from "@/lib/analytics";
+import { CinematicBackground } from "@/components/CinematicBackground";
 import { ProfileHero } from "@/components/ProfileHero";
 import { RatingHistogram } from "@/components/RatingHistogram";
 import { StatsSection } from "@/components/StatsSection";
@@ -17,14 +18,14 @@ interface ReportPageClientProps {
 }
 
 const sectionVariants = {
-  hidden: { opacity: 0, y: 10 },
+  hidden: { opacity: 0, y: 14 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.75,
+      duration: 0.8,
       ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      delay: i * 0.07,
+      delay: i * 0.06,
     },
   }),
 };
@@ -37,33 +38,47 @@ export function ReportPageClient({
   const profileUrl = `https://letterboxd.com/${encodeURIComponent(profile.username)}/`;
 
   return (
-    <main className="relative min-h-screen bg-[#050505] text-[#F5F5F5] selection:bg-white/20 selection:text-white">
-      {/* Archival subtle grain */}
-      <div className="film-grain fixed inset-0 opacity-[0.02] pointer-events-none" />
+    <main className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory">
+      <CinematicBackground />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 py-12 sm:px-12 lg:px-16">
-        {/* Navigation Masthead */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 py-6 sm:px-8 sm:py-8">
+        {/* Masthead */}
         <motion.header
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 sm:mb-24 flex items-center justify-between border-b border-white/[0.06] pb-6"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-[#0a0b0d]/70 px-4 py-3 backdrop-blur-xl sm:mb-16 sm:px-5"
         >
           <Link
             href="/"
-            className="font-mono text-[10px] tracking-[0.2em] uppercase text-white/55 hover:text-white transition-colors"
+            className="group flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ivory"
           >
-            ← Return to Index
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/25 bg-accent/[0.07] font-display text-sm italic text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
+              ←
+            </span>
+            Boxdit index
           </Link>
 
-          <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-white/55 font-normal">
-            DOSSIER ARCHIVE // @{decodedUsername}
+          <div className="hidden items-center gap-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint sm:flex">
+            <span className="h-1 w-1 rounded-full bg-accent" />
+            Dossier archive
+            <span className="h-3 w-px bg-line-strong" />
+            @{decodedUsername}
           </div>
+
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint transition-colors hover:border-accent/30 hover:text-accent-bright"
+          >
+            <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-sage" />
+            Live on Letterboxd ↗
+          </a>
         </motion.header>
 
-        {/* Content Flow with Generous Whitespace & Disciplined Grid Alignment */}
-        <div className="space-y-32 sm:space-y-44 pb-32">
-          {/* Chapter 00: Monograph Hero Section */}
+        {/* Content flow */}
+        <div className="space-y-20 pb-24 sm:space-y-28 sm:pb-32">
           <motion.div
             variants={sectionVariants}
             custom={0}
@@ -78,11 +93,12 @@ export function ReportPageClient({
               nerdScore={analytics.nerdScore}
               totalMovies={analytics.totalMoviesWatched}
               avgRating={analytics.ratings.averageRating}
-              favoriteDecade={analytics.releaseYears.favoriteDecade?.decade ?? "Not enough data"}
+              favoriteDecade={
+                analytics.releaseYears.favoriteDecade?.decade ?? "Not enough data"
+              }
             />
           </motion.div>
 
-          {/* Chapter 01: Signature 10-Bar Rating Curve */}
           <motion.div
             variants={sectionVariants}
             custom={1}
@@ -93,7 +109,6 @@ export function ReportPageClient({
             <RatingHistogram ratings={analytics.ratings} />
           </motion.div>
 
-          {/* Chapters 02—05: Core Highlights (Scale, Chronology, Taste Matrix, Cinephile Index) */}
           <motion.div
             variants={sectionVariants}
             custom={2}
@@ -111,7 +126,6 @@ export function ReportPageClient({
             />
           </motion.div>
 
-          {/* Chapter 06: Curatorial Superlatives */}
           <motion.div
             variants={sectionVariants}
             custom={3}
@@ -122,7 +136,6 @@ export function ReportPageClient({
             <InsightsSection insights={analytics.insights} />
           </motion.div>
 
-          {/* Chapter 07: Recent Screening Journal */}
           <motion.div
             variants={sectionVariants}
             custom={4}
@@ -137,43 +150,57 @@ export function ReportPageClient({
           </motion.div>
         </div>
 
-        {/* Primary Archive Outro */}
+        {/* Outro */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="border-t border-white/[0.06] pt-24 sm:pt-32 pb-20 text-center"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="surface-card relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-10 sm:py-16"
         >
-          <span className="font-mono text-[9px] uppercase tracking-[0.3em] text-white/55 block font-normal">
-            PRIMARY ARCHIVE
-          </span>
-          <h3 className="mt-4 font-display italic font-light text-3xl sm:text-5xl lg:text-6xl text-[#F5F5F5] leading-tight">
-            &ldquo;Continue exploring on Letterboxd&rdquo;
-          </h3>
-          <p className="mt-4 max-w-md mx-auto font-sans font-normal text-xs sm:text-sm text-white/55 leading-relaxed">
-            Inspect @{profile.username}&apos;s complete chronological diary, custom lists, review dispatches, and watchlist directly on Letterboxd.
-          </p>
-          <div className="mt-10 flex justify-center">
-            <a
-              href={profileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-editorial btn-editorial-primary px-8 h-11 text-[10px] tracking-[0.24em] font-normal"
-            >
-              <span>Open @{profile.username} on Letterboxd</span>
-              <span>↗</span>
-            </a>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full blur-[100px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(232,181,111,0.18) 0%, transparent 68%)",
+            }}
+          />
+          <div className="dot-grid pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_70%)]" />
+
+          <div className="relative">
+            <span className="eyebrow eyebrow-dot eyebrow-accent justify-center">
+              Primary archive
+            </span>
+            <h3 className="mx-auto mt-5 max-w-2xl text-balance font-display text-3xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
+              Keep exploring{" "}
+              <span className="text-gradient-warm italic">@{profile.username}.</span>
+            </h3>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
+              The complete chronological diary, custom lists, review dispatches,
+              and watchlist live on Letterboxd.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-editorial btn-editorial-primary h-11 px-7 text-[10px] tracking-[0.2em]"
+              >
+                <span>Open @{profile.username} on Letterboxd</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </motion.div>
 
-        {/* Footer Colophon */}
-        <footer className="border-t border-white/[0.06] py-16 text-center">
-          <p className="font-mono text-[9px] uppercase tracking-widest text-white/55 font-normal">
-            Dossier compiled by Boxdit
+        {/* Colophon */}
+        <footer className="mt-10 border-t border-line py-10 text-center">
+          <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
+            Dossier compiled by Boxdit · Data sourced from Letterboxd
           </p>
-          <p className="mt-2 font-mono text-[9px] uppercase tracking-widest text-white/40 font-normal">
-            Data sourced from Letterboxd. Not affiliated with Letterboxd.
+          <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.2em] text-faint/70">
+            Not affiliated with Letterboxd
           </p>
         </footer>
       </div>

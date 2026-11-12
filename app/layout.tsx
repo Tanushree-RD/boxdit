@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
@@ -15,14 +15,19 @@ const geistMono = Geist_Mono({
 const cormorant = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: "BOXDIT — Your Letterboxd, beautifully understood",
   description:
-    "A quiet, rigorous lens on your cinematic taste. Real statistics, thoughtful insights, and editorial artifacts.",
+    "Turn your public Letterboxd profile into a designed cinematic dossier. Rating curves, era maps, auteur allegiances, and the shape of your taste.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#070708",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -35,7 +40,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#050505] text-[#F5F5F5] font-sans">
+      <body className="min-h-full bg-background text-foreground font-sans">
         {children}
       </body>
     </html>
