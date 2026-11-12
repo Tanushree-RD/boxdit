@@ -15,6 +15,16 @@ type ReportPageProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
+export async function generateMetadata({ params }: ReportPageProps) {
+  const { username } = await params;
+  const handle = decodeURIComponent(username.trim());
+
+  return {
+    title: `@${handle} — Cinematic Dossier | BOXDIT`,
+    description: `A designed portrait of @${handle}'s Letterboxd taste: rating curve, defining era, genre gravity, and cinephile index.`,
+  };
+}
+
 function isRefreshRequested(value: string | string[] | undefined): boolean {
   const raw = Array.isArray(value) ? value[0] : value;
   return raw === "" || raw === "1" || raw === "true";

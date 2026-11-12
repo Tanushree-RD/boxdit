@@ -121,6 +121,7 @@ export function ProfileHero({
                   fill
                   sizes="72px"
                   className="object-cover"
+                  priority
                   unoptimized
                 />
               </div>

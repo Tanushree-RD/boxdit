@@ -63,11 +63,13 @@ function PosterThumb({
 }) {
   return (
     <div
+      aria-hidden="true"
       className={`poster-art relative flex items-end p-1.5 ${className}`}
       style={{ background: art }}
     >
-      <span className="relative z-10 line-clamp-2 font-display text-[8px] italic leading-[1.1] text-white/90">
-        {title}
+      <span className="absolute left-1.5 top-1.5 z-10 h-1 w-1 rounded-full bg-white/50" />
+      <span className="relative z-10 font-display text-[13px] italic leading-none text-white/80">
+        {title.charAt(0)}
       </span>
     </div>
   );
