@@ -38,20 +38,20 @@ export function ProfileHero({
     {
       label: "Films watched",
       value: totalMovies.toLocaleString(),
-      note: "Catalogued on Letterboxd",
+      note: "Catalogued titles",
       accent: false,
     },
     {
       label: "Mean rating",
       value: avgRating ? avgRating.toFixed(2) : "—",
-      note: "Across all rated films",
+      note: "All rated films",
       accent: false,
       suffix: avgRating ? "★" : undefined,
     },
     {
       label: "Defining era",
       value: favoriteDecade,
-      note: "Most-watched release decade",
+      note: "Peak release decade",
       accent: false,
     },
     {

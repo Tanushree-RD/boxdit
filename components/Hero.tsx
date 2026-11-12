@@ -88,7 +88,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
         {/* ── Copy column ─────────────────────────────────────── */}
-        <div className="relative">
+        <div className="relative min-w-0">
           <motion.div
             custom={0}
             initial="hidden"
@@ -150,7 +150,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 24, rotate: -0.6 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-[34rem] lg:max-w-none"
+          className="relative mx-auto w-full min-w-0 max-w-[34rem] lg:max-w-none"
         >
           {/* Plinth shadow */}
           <div
@@ -346,7 +346,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="animate-float absolute -left-4 bottom-20 hidden rounded-2xl border border-line bg-[#0d0e10]/90 px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:block lg:-left-8"
+            className="animate-float absolute -bottom-24 left-4 hidden rounded-2xl border border-line bg-[#0d0e10]/90 px-4 py-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:block"
             style={{ animationDelay: "-2.5s" }}
           >
             <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">

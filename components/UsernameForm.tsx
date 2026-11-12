@@ -30,7 +30,7 @@ export function UsernameForm() {
   };
 
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-xl min-w-0">
       {/* Search input */}
       <form
         id="launch"
@@ -72,7 +72,7 @@ export function UsernameForm() {
             autoComplete="off"
             spellCheck="false"
             aria-label="Letterboxd username"
-            className="h-11 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-ivory placeholder:text-faint focus:outline-none disabled:opacity-40 sm:text-[15px]"
+            className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-ivory placeholder:text-faint focus:outline-none disabled:opacity-40 sm:text-[15px]"
           />
 
           <button

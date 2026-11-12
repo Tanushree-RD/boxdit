@@ -52,7 +52,7 @@ export function Navbar() {
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-ivory">
                 Boxdit
               </span>
-              <span className="mt-1 hidden font-mono text-[8px] uppercase tracking-[0.24em] text-faint sm:block">
+              <span className="mt-1 hidden whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.24em] text-faint lg:block">
                 Cinematic taste intelligence
               </span>
             </span>
@@ -79,13 +79,15 @@ export function Navbar() {
               Archive live
             </span>
 
-            <a
-              href="#launch"
-              className="btn-editorial btn-editorial-primary hidden h-9 px-4 text-[9px] tracking-[0.18em] sm:inline-flex"
-            >
-              <span>Create dossier</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <div className="hidden sm:block">
+              <a
+                href="#launch"
+                className="btn-editorial btn-editorial-primary h-9 px-4 text-[9px] tracking-[0.18em]"
+              >
+                <span>Create dossier</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
 
             <button
               type="button"

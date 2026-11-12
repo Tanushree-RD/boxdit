@@ -433,7 +433,7 @@ export function StatsSection({
                   &ldquo;{nerdScore.label}&rdquo;
                 </p>
                 <p className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-faint">
-                  {nerdScore.percentile || "Top 2%"} of global Letterboxd users
+                  {nerdScore.percentile || "Top 2% of Letterboxd"}
                 </p>
               </div>
             </div>
