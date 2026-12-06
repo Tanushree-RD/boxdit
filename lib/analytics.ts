@@ -1,5 +1,7 @@
 import { FilmItem, LetterboxdProfile, RSSEntry } from "./scraper";
 import { MovieDetails, getBatchMovieDetails, normalizeSlug } from "./movie";
+import { generateVerdict } from "./insights/verdict";
+import type { Verdict } from "./insights/types";
 
 // --- Types ---
 
@@ -96,19 +98,6 @@ export interface RuntimeStatsResult {
   totalRuntimeMinutes: number;
 }
 
-export interface FilmNerdScore {
-  score: number;
-  label: string;
-  percentile: string;
-  description: string;
-}
-
-export interface PersonaInfo {
-  title: string;
-  tagline: string;
-  traits: string[];
-}
-
 export interface InsightCardData {
   id: string;
   title: string;
@@ -132,8 +121,7 @@ export interface ProfileAnalytics {
   actorStats: ActorStatsResult;
   genreStats: GenreStatsResult;
   runtimeStats: RuntimeStatsResult;
-  persona: PersonaInfo;
-  nerdScore: FilmNerdScore;
+  verdict: Verdict;
   insights: InsightCardData[];
   analyzedAt: string;
 }
@@ -527,149 +515,6 @@ export function calculateTimeframeActivity(
 }
 
 /**
- * Calculates a dynamic, Spotify-Wrapped style persona based on real watching patterns.
- */
-export function calculatePersona(
-  profile: LetterboxdProfile,
-  ratings: RatingStatsResult,
-  releaseYears: ReleaseYearStatsResult,
-  genreStats?: GenreStatsResult
-): PersonaInfo {
-  const avgRating = ratings.averageRating ?? 3.5;
-  const favDecade = releaseYears.favoriteDecade?.decade ?? "2020s";
-  const favGenre = genreStats?.favoriteGenre?.toLowerCase() ?? "";
-  const filmCount = profile.filmsCount || profile.films.length;
-
-  if (filmCount > 1500) {
-    return {
-      title: "The Archival Omnivore",
-      tagline: "Your cinematic appetite spans eras, languages, and continents without pause.",
-      traits: ["Endless Curiosity", "Genre-Fluid", "Historical Depth"],
-    };
-  }
-
-  if (favDecade === "1960s" || favDecade === "1970s" || favDecade === "1950s" || favDecade === "1940s") {
-    return {
-      title: "The Golden Age Purist",
-      tagline: "Revering film as pure craft, timeless elegance, and celluloid poetry.",
-      traits: ["Classic Devotee", "Aesthetic Precision", "Criterion Collector"],
-    };
-  }
-
-  if (favGenre.includes("horror") || favGenre.includes("thriller")) {
-    return {
-      title: "The Midnight Provocateur",
-      tagline: "Drawn to spine-chilling suspense, atmospheric dread, and high-tension thrills.",
-      traits: ["Adrenaline Driven", "Atmospheric Eye", "Dark Aesthetic"],
-    };
-  }
-
-  if (favGenre.includes("sci-fi") || favGenre.includes("science fiction") || favGenre.includes("fantasy")) {
-    return {
-      title: "The Visionary Worldbuilder",
-      tagline: "Enthralled by sweeping cosmology, speculative futures, and mind-bending concepts.",
-      traits: ["Cosmic Scope", "Conceptual Thinker", "Imaginative"],
-    };
-  }
-
-  if (favDecade === "1990s" || favDecade === "2000s") {
-    return {
-      title: "The Cult & Indie Connoisseur",
-      tagline: "Drawn to punchy dialogues, bold direction, and unforgettable mood pieces.",
-      traits: ["Nostalgic Edge", "Character Driven", "Soundtrack Lover"],
-    };
-  }
-
-  if (avgRating >= 4.0 && ratings.totalRated >= 3) {
-    return {
-      title: "The Generous Romantic",
-      tagline: "You find beauty, wonder, and soul in nearly everything projected.",
-      traits: ["Heart-First Viewer", "Visual Dreamer", "Empathy-Driven"],
-    };
-  }
-
-  if (avgRating <= 2.8 && ratings.totalRated >= 3) {
-    return {
-      title: "The Uncompromising Critic",
-      tagline: "Only the boldest visions and most disciplined execution earn your stars.",
-      traits: ["Discerning Eye", "High Standards", "Auteur Scrutiny"],
-    };
-  }
-
-  return {
-    title: "The Thoughtful Cinephile",
-    tagline: "Drawn to emotional resonance, visual poetry, and character-driven storytelling.",
-    traits: ["Atmospheric Taste", "Narrative Empathy", "Visual Poet"],
-  };
-}
-
-/**
- * Calculates a 0-100 Film Nerd Score and percentile badge based on real data.
- */
-export function calculateFilmNerdScore(
-  profile: LetterboxdProfile,
-  ratings: RatingStatsResult,
-  releaseYears: ReleaseYearStatsResult,
-  rewatches: RewatchStatsResult,
-  genreStats?: GenreStatsResult
-): FilmNerdScore {
-  const count = profile.filmsCount || profile.films.length;
-  let score = 50;
-
-  // Volume contribution (up to 30 pts)
-  if (count > 2500) score += 30;
-  else if (count > 1000) score += 25;
-  else if (count > 500) score += 20;
-  else if (count > 200) score += 15;
-  else if (count > 50) score += 10;
-  else score += 5;
-
-  // Decade diversity (up to 15 pts)
-  const decadeCount = releaseYears.decadeBreakdown.length;
-  if (decadeCount >= 8) score += 15;
-  else if (decadeCount >= 5) score += 10;
-  else if (decadeCount >= 3) score += 5;
-
-  // Genre breadth (up to 10 pts)
-  const genreCount = genreStats?.breakdown.length ?? 0;
-  if (genreCount >= 10) score += 10;
-  else if (genreCount >= 5) score += 6;
-
-  // Rewatches depth (up to 5 pts)
-  if (rewatches.totalRewatches > 5) score += 5;
-
-  // Rating activity (up to 5 pts)
-  if (ratings.totalRated > 10) score += 5;
-
-  score = Math.min(Math.max(score, 40), 99);
-
-  let label = "Curious Cinephile";
-  let percentile = "Top 25% of viewers";
-  let description = "A dedicated film lover with a fast-growing cinematic palate.";
-
-  if (score >= 90) {
-    label = "Elite Cinephile";
-    percentile = "Top 2% of Letterboxd";
-    description = "Encyclopedic library breadth and an insatiable appetite for the medium.";
-  } else if (score >= 80) {
-    label = "Devoted Film Scholar";
-    percentile = "Top 8% of Letterboxd";
-    description = "Rich historical variety across decades, auteurs, and genres.";
-  } else if (score >= 70) {
-    label = "Deep-Cut Enthusiast";
-    percentile = "Top 15% of Letterboxd";
-    description = "Well beyond mainstream titles with a strong distinct point of view.";
-  }
-
-  return {
-    score,
-    label,
-    percentile,
-    description,
-  };
-}
-
-/**
  * Generates the 4 Deep Dive Cards strictly from scraped data:
  * 1. Highest Rated Film (tie-break: most recently watched)
  * 2. Lowest Rated Film (tie-break: most recently watched)
@@ -691,7 +536,7 @@ export function generateDeepDiveCards(
       id: "highest-rated",
       title: "Highest Rated Film",
       value: ratings.highestRatedMovie.filmTitle,
-      subtitle: `${ratings.highestRatedMovie.rating.toFixed(1)} ★ highest rated`,
+      subtitle: `${ratings.highestRatedMovie.rating.toFixed(1)} ★ · highest in diary window`,
       icon: "trophy",
       accent: "emerald",
       posterUrl: ratings.highestRatedMovie.posterUrl,
@@ -714,7 +559,7 @@ export function generateDeepDiveCards(
       id: "lowest-rated",
       title: "Lowest Rated Film",
       value: ratings.lowestRatedMovie.filmTitle,
-      subtitle: `${ratings.lowestRatedMovie.rating.toFixed(1)} ★ lowest rated`,
+      subtitle: `${ratings.lowestRatedMovie.rating.toFixed(1)} ★ · lowest in diary window`,
       icon: "thumb-down",
       accent: "rose",
       posterUrl: ratings.lowestRatedMovie.posterUrl,
@@ -815,14 +660,13 @@ export function analyzeProfile(
   const genreStats = calculateGenreStats(movieDetailsList);
   const runtimeStats = calculateRuntimeStats(movieDetailsList);
 
-  const persona = calculatePersona(profile, ratings, releaseYears, genreStats);
-  const nerdScore = calculateFilmNerdScore(
-    profile,
-    ratings,
-    releaseYears,
-    rewatches,
-    genreStats
-  );
+  const verdict = generateVerdict({
+    totalFilms: totalMoviesWatched,
+    averageRating: ratings.averageRating,
+    favoriteDecade: releaseYears.favoriteDecade?.decade ?? null,
+    favoriteGenre: genreStats.favoriteGenre,
+    diaryEntries: profile.recentActivity.length,
+  });
   const insights = generateDeepDiveCards(
     ratings,
     timeframeActivity,
@@ -856,37 +700,88 @@ export function analyzeProfile(
     actorStats,
     genreStats,
     runtimeStats,
-    persona,
-    nerdScore,
+    verdict,
     insights,
     analyzedAt: referenceDate.toISOString(),
   };
 }
 
 /**
- * Asynchronously enriches the full scraped film library with movie metadata and performs complete analytics.
+ * Deterministically picks `count` items spread evenly across `items`.
+ *
+ * Used to enrich a representative slice of the library instead of only the
+ * newest films, so genre/country/runtime claims are not skewed toward the
+ * last page of the profile.
+ */
+export function stratifiedSample<T>(items: T[], count: number): T[] {
+  if (count <= 0 || items.length === 0) return [];
+  if (count >= items.length) return [...items];
+  if (count === 1) return [items[Math.floor(items.length / 2)]];
+
+  const result: T[] = [];
+  const step = (items.length - 1) / (count - 1);
+
+  for (let i = 0; i < count; i++) {
+    result.push(items[Math.round(i * step)]);
+  }
+
+  return result;
+}
+
+/**
+ * Asynchronously enriches a representative slice of the scraped library with
+ * movie metadata and performs complete analytics.
+ *
+ * The recent diary is always included; the remaining budget is filled with a
+ * stratified sample across the full library.
  */
 export type MovieDetailsLoader = (
   slugs: string[],
   concurrency?: number
 ) => Promise<Map<string, MovieDetails>>;
 
+export const METADATA_SAMPLE_SIZE = 120;
+
+export function selectMetadataSlugs(
+  profile: LetterboxdProfile,
+  target: number = METADATA_SAMPLE_SIZE
+): string[] {
+  const diarySlugs: string[] = [];
+  const seen = new Set<string>();
+
+  for (const entry of profile.recentActivity) {
+    const slug = normalizeSlug(entry.link);
+    if (slug && !seen.has(slug)) {
+      seen.add(slug);
+      diarySlugs.push(slug);
+    }
+  }
+
+  const librarySlugs: string[] = [];
+  for (const film of profile.films) {
+    if (film.slug && !seen.has(film.slug)) {
+      seen.add(film.slug);
+      librarySlugs.push(film.slug);
+    }
+  }
+
+  const remaining = Math.max(target - diarySlugs.length, 0);
+  const sampled = stratifiedSample(librarySlugs, remaining);
+
+  return [...diarySlugs, ...sampled].slice(0, target);
+}
+
 export async function analyzeProfileAsync(
   profile: LetterboxdProfile,
   referenceDate: Date = new Date(),
   loadMovieDetails: MovieDetailsLoader = getBatchMovieDetails
 ): Promise<ProfileAnalytics> {
-  const allSlugs: string[] = [];
+  const allSlugs = selectMetadataSlugs(profile);
 
-  for (const e of profile.recentActivity) {
-    const slug = normalizeSlug(e.link);
-    if (slug && !allSlugs.includes(slug)) allSlugs.push(slug);
-  }
-
-  for (const f of profile.films) {
-    if (f.slug && !allSlugs.includes(f.slug)) allSlugs.push(f.slug);
-    if (allSlugs.length >= 80) break;
-  }
+  console.log(
+    `[Analytics] Metadata sample for @${profile.username}: ${allSlugs.length} slugs ` +
+      `(${profile.recentActivity.length} diary, ${profile.films.length} library)`
+  );
 
   const detailsMap = await loadMovieDetails(allSlugs, 20);
   const movieDetailsList = Array.from(detailsMap.values());

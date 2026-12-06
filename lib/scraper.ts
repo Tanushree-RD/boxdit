@@ -74,6 +74,7 @@ export interface LetterboxdProfile {
   filmsCount: number;
   recentActivity: RSSEntry[];
   films: FilmItem[];
+  watchlist: FilmItem[];
   followers: UserSummary[];
   following: UserSummary[];
 }
@@ -729,23 +730,46 @@ export async function getLetterboxdProfile(
   const safeUser = normalizeUsername(username);
   if (!safeUser) throw new Error("A valid Letterboxd username is required.");
 
-  return await withBrowserSession(async ({ page }) => {
+  return await withBrowserSession(async ({ browser, page }) => {
     // 1. Scrape Films & Profile Info (page 1 + all pagination)
     const filmsData = await scrapeFilms(page, safeUser);
 
-    // 2. Concurrently scrape followers, following, and RSS
-    const [followersResult, followingResult, rssResult] =
-      await Promise.allSettled([
-        scrapeFollowers(page, safeUser),
-        scrapeFollowing(page, safeUser),
-        scrapeRSS(safeUser),
-      ]);
+    // 2. Concurrently scrape followers, following, and RSS.
+    // Followers/following use separate tabs: two navigations on one page race
+    // and can parse each other's HTML.
+    const socialPage = await browser.newPage();
+    let followersData: FollowersData | null = null;
+    let followingData: FollowingData | null = null;
+    let rssData: RSSData | null = null;
 
-    const followersData =
-      followersResult.status === "fulfilled" ? followersResult.value : null;
-    const followingData =
-      followingResult.status === "fulfilled" ? followingResult.value : null;
-    const rssData = rssResult.status === "fulfilled" ? rssResult.value : null;
+    try {
+      const [followersResult, followingResult, rssResult] =
+        await Promise.allSettled([
+          scrapeFollowers(page, safeUser),
+          scrapeFollowing(socialPage, safeUser),
+          scrapeRSS(safeUser),
+        ]);
+
+      followersData =
+        followersResult.status === "fulfilled" ? followersResult.value : null;
+      followingData =
+        followingResult.status === "fulfilled" ? followingResult.value : null;
+      rssData = rssResult.status === "fulfilled" ? rssResult.value : null;
+    } finally {
+      await socialPage.close();
+    }
+
+    // The watchlist is a single extra page load and powers blind-spot fixes.
+    let watchlist: FilmItem[] = [];
+    try {
+      watchlist = await scrapeWatchlist(page, safeUser);
+    } catch (err) {
+      console.warn(
+        `Could not load watchlist for "${safeUser}": ${
+          err instanceof Error ? err.message : String(err)
+        }`
+      );
+    }
 
     const rssDisplayName = rssData?.title
       ? cleanDisplayName(rssData.title, "")
@@ -781,6 +805,7 @@ export async function getLetterboxdProfile(
       filmsCount,
       recentActivity: rssData?.entries ?? [],
       films: filmsData?.films ?? [],
+      watchlist,
       followers: followersData?.followers ?? [],
       following: followingData?.following ?? [],
     };

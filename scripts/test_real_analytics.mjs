@@ -263,7 +263,7 @@ async function runTests() {
   console.log(`2. Average Rating: ${analytics.ratings.averageRating} ★ (${analytics.ratings.totalRated} rated)`);
   console.log(`3. Favorite Genre: ${analytics.genreStats.favoriteGenre} (${analytics.genreStats.genreCount} films)`);
   console.log(`4. Favorite Decade: ${analytics.releaseYears.favoriteDecade?.decade} (${analytics.releaseYears.favoriteDecade?.percentage}%)`);
-  console.log(`5. Film Nerd Score: ${analytics.nerdScore.score}/100 (${analytics.nerdScore.label})`);
+  console.log(`5. Verdict: ${analytics.verdict.headline}`);
   console.log(`6. Favorite Actor: ${analytics.actorStats.favoriteActor} (${analytics.actorStats.appearanceCount} appearances)`);
 
   console.log("\n--- COMPUTED DEEP DIVE CARDS ---");

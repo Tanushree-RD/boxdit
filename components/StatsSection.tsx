@@ -3,17 +3,17 @@
 import { motion } from "framer-motion";
 import {
   ActorStatsResult,
-  FilmNerdScore,
   GenreStatsResult,
   RatingStatsResult,
   ReleaseYearStatsResult,
+  RuntimeStatsResult,
 } from "@/lib/analytics";
 
 interface StatsSectionProps {
   totalMovies: number;
   ratings: RatingStatsResult;
   releaseYears: ReleaseYearStatsResult;
-  nerdScore: FilmNerdScore;
+  runtimeStats: RuntimeStatsResult;
   genreStats?: GenreStatsResult;
   actorStats?: ActorStatsResult;
 }
@@ -46,64 +46,18 @@ function ExhibitHeader({
   );
 }
 
-function Ring({ score }: { score: number }) {
-  const radius = 54;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - Math.min(Math.max(score, 0), 100) / 100);
-
-  return (
-    <div className="relative h-36 w-36 shrink-0">
-      <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-        <defs>
-          <linearGradient id="index-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f7d7a6" />
-            <stop offset="100%" stopColor="#d98d6a" />
-          </linearGradient>
-        </defs>
-        <circle
-          cx="60"
-          cy="60"
-          r={radius}
-          fill="none"
-          stroke="rgba(246,241,231,0.06)"
-          strokeWidth="5"
-        />
-        <motion.circle
-          cx="60"
-          cy="60"
-          r={radius}
-          fill="none"
-          stroke="url(#index-ring)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          whileInView={{ strokeDashoffset: offset }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: smoothEase, delay: 0.2 }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-4xl font-light leading-none text-ivory">
-          {score}
-        </span>
-        <span className="mt-1 font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-          out of 100
-        </span>
-      </div>
-    </div>
-  );
-}
-
 export function StatsSection({
   totalMovies,
   ratings,
   releaseYears,
-  nerdScore,
+  runtimeStats,
   genreStats,
   actorStats,
 }: StatsSectionProps) {
-  const approxHours = Math.round((totalMovies * 105) / 60);
+  const approxHours =
+    runtimeStats.averageRuntimeMinutes !== null
+      ? Math.round((totalMovies * runtimeStats.averageRuntimeMinutes) / 60)
+      : null;
   const topGenres = genreStats?.breakdown?.slice(0, 5) || [];
   const topActors = actorStats?.topActors?.slice(0, 5) || [];
   const decades = releaseYears.decadeBreakdown?.slice(0, 6) || [];
@@ -134,10 +88,12 @@ export function StatsSection({
               An accounting of hours given to the silver screen — the physical
               devotion behind the ratings.
             </p>
-            <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.02] px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-              <span className="h-1 w-1 rounded-full bg-accent" />
-              ~105 min average runtime
-            </span>
+            {runtimeStats.averageRuntimeMinutes !== null && (
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.02] px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
+                <span className="h-1 w-1 rounded-full bg-accent" />
+                {runtimeStats.averageRuntimeMinutes} min average runtime
+              </span>
+            )}
           </motion.div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
@@ -155,8 +111,9 @@ export function StatsSection({
                 {totalMovies.toLocaleString()}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Total titles archived, including{" "}
-                {ratings.totalRated.toLocaleString()} carrying a star rating.
+                Total titles archived.{" "}
+                {ratings.totalRated.toLocaleString()} rated diary entries power
+                the curve above.
               </p>
             </motion.div>
 
@@ -171,14 +128,17 @@ export function StatsSection({
                 Projection time
               </span>
               <p className="text-gradient-warm mt-2 font-display text-6xl font-light leading-none tracking-tight sm:text-7xl">
-                ~{approxHours.toLocaleString()}
-                <span className="ml-2 font-sans text-base font-normal tracking-normal text-faint">
-                  hrs
-                </span>
+                {approxHours !== null ? `~${approxHours.toLocaleString()}` : "—"}
+                {approxHours !== null && (
+                  <span className="ml-2 font-sans text-base font-normal tracking-normal text-faint">
+                    hrs
+                  </span>
+                )}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-muted">
-                Equal to {(approxHours / 24).toFixed(1)} consecutive days and
-                nights inside projected stories.
+                {approxHours !== null
+                  ? `Estimated from ${runtimeStats.totalMoviesWithRuntime} sampled films — equal to ${(approxHours / 24).toFixed(1)} consecutive days inside projected stories.`
+                  : "Not enough runtime data in the sampled films."}
               </p>
             </motion.div>
           </div>
@@ -400,81 +360,6 @@ export function StatsSection({
         </div>
       </section>
 
-      {/* ── IV. Cinephile index ──────────────────────────────── */}
-      <section className="surface-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-8 lg:p-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-[90px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(232,181,111,0.13) 0%, transparent 68%)",
-          }}
-        />
-        <ExhibitHeader index="05" label="Curatorial appraisal" meta="Cohort · top decile" />
-
-        <div className="relative grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.7, ease: smoothEase }}
-            className="lg:col-span-5"
-          >
-            <span className="eyebrow">Composite quotient</span>
-            <h2 className="mt-3 font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl">
-              The cinephile{" "}
-              <span className="text-gradient-warm italic">index.</span>
-            </h2>
-
-            <div className="mt-7 flex items-center gap-6">
-              <Ring score={nerdScore.score} />
-              <div className="min-w-0">
-                <p className="font-display text-2xl italic font-light leading-tight text-ivory">
-                  &ldquo;{nerdScore.label}&rdquo;
-                </p>
-                <p className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.14em] text-faint">
-                  {nerdScore.percentile || "Top 2% of Letterboxd"}
-                </p>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.7, ease: smoothEase, delay: 0.1 }}
-            className="lg:col-span-7"
-          >
-            <p className="max-w-xl text-sm leading-relaxed text-muted">
-              A composite measure of cataloguing commitment, era diversity,
-              rating discipline, and arthouse instinct — not how many films you
-              have seen, but how deliberately you have seen them.
-            </p>
-
-            <div className="mt-6 space-y-2">
-              {[
-                ["Library volume", `${totalMovies.toLocaleString()} films recorded`],
-                ["Chronological span", `${decades.length} decades represented`],
-                ["Critical discipline", `${ratings.totalRated.toLocaleString()} graded reviews`],
-                ["Rating temperament", ratings.averageRating ? `${ratings.averageRating.toFixed(2)} ★ mean` : "Not enough data"],
-              ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-4 py-3 transition-colors duration-300 hover:border-line-strong hover:bg-white/[0.03]"
-                >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
-                    {label}
-                  </span>
-                  <span className="text-right font-mono text-[10px] text-ivory/80">
-                    {value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 }

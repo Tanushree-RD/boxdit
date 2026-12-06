@@ -89,13 +89,13 @@ export function ReportPageClient({
               displayName={profile.displayName}
               username={profile.username}
               avatar={profile.avatar}
-              persona={analytics.persona}
-              nerdScore={analytics.nerdScore}
+              verdict={analytics.verdict}
               totalMovies={analytics.totalMoviesWatched}
               avgRating={analytics.ratings.averageRating}
               favoriteDecade={
                 analytics.releaseYears.favoriteDecade?.decade ?? "Not enough data"
               }
+              diaryEntries={profile.recentActivity.length}
             />
           </motion.div>
 
@@ -120,7 +120,7 @@ export function ReportPageClient({
               totalMovies={analytics.totalMoviesWatched}
               ratings={analytics.ratings}
               releaseYears={analytics.releaseYears}
-              nerdScore={analytics.nerdScore}
+              runtimeStats={analytics.runtimeStats}
               genreStats={analytics.genreStats}
               actorStats={analytics.actorStats}
             />

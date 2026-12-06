@@ -1,5 +1,5 @@
 import type { CacheStore } from "./types";
-import { getGlobalMemoryStore } from "./memoryStore";
+import { FileCacheStore } from "./fileStore";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -27,14 +27,15 @@ export const CACHE_CONFIG = {
 } as const;
 
 /**
- * Store factory. This is the single place to change when moving to Redis or
- * a database: return a different `CacheStore` implementation here.
+ * Store factory. Local deployments use a SQLite-backed store so movie
+ * metadata and generated reports survive restarts. Change this single factory
+ * to move to Redis/KV when the app leaves a single Node process.
  */
 export function createCacheStore<T>(
   namespace: string,
   maxEntries?: number
 ): CacheStore<T> {
-  return getGlobalMemoryStore<T>(namespace, maxEntries);
+  return new FileCacheStore<T>(namespace, maxEntries);
 }
 
 export const isDevelopment = process.env.NODE_ENV !== "production";

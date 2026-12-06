@@ -77,7 +77,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
           Exhibit 01 / Critical spectrum
         </span>
         <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
-          {totalRated.toLocaleString()} logged ratings
+          {totalRated.toLocaleString()} rated diary entries
         </span>
       </div>
 
@@ -97,7 +97,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                 <span className="text-gradient-warm italic">curve.</span>
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                A frequency map of your judgment. Are you a celebratory
+                A frequency map of your public diary. Are you a celebratory
                 four-star romantic, or a half-star ascetic? The shape of the
                 curve gives you away.
               </p>

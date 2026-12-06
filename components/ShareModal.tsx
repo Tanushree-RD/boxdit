@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { PersonaInfo, FilmNerdScore } from "@/lib/analytics";
+import type { Verdict } from "@/lib/insights/types";
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -11,11 +11,11 @@ interface ShareModalProps {
   displayName: string;
   username: string;
   avatar: string | null;
-  persona: PersonaInfo;
-  nerdScore: FilmNerdScore;
+  verdict: Verdict;
   totalMovies: number;
   avgRating: number | null;
   favoriteDecade: string;
+  diaryEntries: number;
 }
 
 const FALLBACK_AVATAR =
@@ -27,11 +27,11 @@ export function ShareModal({
   displayName,
   username,
   avatar,
-  persona,
-  nerdScore,
+  verdict,
   totalMovies,
   avgRating,
   favoriteDecade,
+  diaryEntries,
 }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
   const [canNativeShare] = useState(
@@ -55,7 +55,7 @@ export function ShareModal({
   }, [isOpen, onClose]);
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-  const shareText = `Check out my Letterboxd Cinematic Dossier on Boxdit: "${persona.title}" • Cinephile Index: ${nerdScore.score}/100`;
+  const shareText = `Check out my Letterboxd dossier on Boxdit: "${verdict.headline}"`;
 
   const handleCopy = async () => {
     try {
@@ -139,10 +139,10 @@ export function ShareModal({
 
             <div className="relative text-center">
               <span className="eyebrow eyebrow-dot eyebrow-accent justify-center">
-                Accreditation pass
+                Dossier pass
               </span>
               <h3 className="mt-3 font-display text-2xl font-light tracking-tight text-ivory">
-                Cinephile credential
+                Taste, on record
               </h3>
             </div>
 
@@ -170,20 +170,17 @@ export function ShareModal({
                 </div>
 
                 <div className="text-right font-mono text-[7px] uppercase tracking-[0.18em] text-faint">
-                  <span className="block text-accent/80">Boxdit 2026</span>
-                  <span>Pass 01</span>
+                  <span className="block text-accent/80">Boxdit</span>
+                  <span>Vol. 01</span>
                 </div>
               </div>
 
               <div className="px-4 py-6 text-center">
                 <span className="font-mono text-[7px] uppercase tracking-[0.26em] text-faint">
-                  Official archetype
+                  Verdict
                 </span>
                 <p className="mt-2 font-display text-2xl font-light italic text-ivory">
-                  &ldquo;{persona.title}&rdquo;
-                </p>
-                <p className="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-muted">
-                  {persona.tagline}
+                  &ldquo;{verdict.headline}&rdquo;
                 </p>
               </div>
 
@@ -191,7 +188,7 @@ export function ShareModal({
                 {[
                   ["Archive", totalMovies.toLocaleString()],
                   ["Mean", avgRating ? `${avgRating.toFixed(2)} ★` : "—"],
-                  ["Index", `${nerdScore.score}/100`],
+                  ["Diary", diaryEntries.toLocaleString()],
                 ].map(([label, value]) => (
                   <div key={label} className="px-2 py-3 text-center">
                     <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-faint">

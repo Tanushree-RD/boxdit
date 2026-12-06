@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ReportPageProps) {
 
   return {
     title: `@${handle} — Cinematic Dossier | BOXDIT`,
-    description: `A designed portrait of @${handle}'s Letterboxd taste: rating curve, defining era, genre gravity, and cinephile index.`,
+    description: `A designed portrait of @${handle}'s Letterboxd taste: the verdict, the rating curve, and the era that keeps calling them back.`,
   };
 }
 

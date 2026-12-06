@@ -3,18 +3,18 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { PersonaInfo, FilmNerdScore } from "@/lib/analytics";
+import type { Verdict } from "@/lib/insights/types";
 import { ShareModal } from "./ShareModal";
 
 interface ProfileHeroProps {
   displayName: string;
   username: string;
   avatar: string | null;
-  persona: PersonaInfo;
-  nerdScore: FilmNerdScore;
+  verdict: Verdict;
   totalMovies: number;
   avgRating: number | null;
   favoriteDecade: string;
+  diaryEntries: number;
 }
 
 const FALLBACK_AVATAR =
@@ -26,11 +26,11 @@ export function ProfileHero({
   displayName,
   username,
   avatar,
-  persona,
-  nerdScore,
+  verdict,
   totalMovies,
   avgRating,
   favoriteDecade,
+  diaryEntries,
 }: ProfileHeroProps) {
   const [isShareOpen, setIsShareOpen] = useState(false);
 
@@ -39,27 +39,22 @@ export function ProfileHero({
       label: "Films watched",
       value: totalMovies.toLocaleString(),
       note: "Catalogued titles",
-      accent: false,
     },
     {
       label: "Mean rating",
       value: avgRating ? avgRating.toFixed(2) : "—",
-      note: "All rated films",
-      accent: false,
+      note: "Rated diary entries",
       suffix: avgRating ? "★" : undefined,
     },
     {
       label: "Defining era",
       value: favoriteDecade,
       note: "Peak release decade",
-      accent: false,
     },
     {
-      label: "Cinephile index",
-      value: `${nerdScore.score}`,
-      note: nerdScore.label,
-      accent: true,
-      suffix: "/100",
+      label: "Diary entries",
+      value: diaryEntries.toLocaleString(),
+      note: "Public RSS window",
     },
   ];
 
@@ -169,29 +164,15 @@ export function ProfileHero({
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className={`group relative overflow-hidden rounded-2xl border p-4 transition-all duration-400 sm:p-5 ${
-                stat.accent
-                  ? "border-accent/25 bg-gradient-to-br from-accent/[0.12] via-accent/[0.04] to-transparent"
-                  : "border-line bg-white/[0.02] hover:border-line-strong hover:bg-white/[0.03]"
-              }`}
+              className="group relative overflow-hidden rounded-2xl border border-line bg-white/[0.02] p-4 transition-all duration-400 hover:border-line-strong hover:bg-white/[0.03] sm:p-5"
             >
-              {stat.accent && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/15 blur-2xl"
-                />
-              )}
               <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
                 {stat.label}
               </span>
               <p className="mt-2.5 font-display text-[2rem] font-light leading-none tracking-tight text-ivory sm:text-4xl">
                 {stat.value}
                 {stat.suffix && (
-                  <span
-                    className={`ml-1 text-sm font-light ${
-                      stat.accent ? "text-accent/80" : "text-accent"
-                    }`}
-                  >
+                  <span className="ml-1 text-sm font-light text-accent">
                     {stat.suffix}
                   </span>
                 )}
@@ -203,7 +184,7 @@ export function ProfileHero({
           ))}
         </motion.div>
 
-        {/* Persona */}
+        {/* Verdict */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -219,28 +200,23 @@ export function ProfileHero({
             </span>
             <div>
               <p className="font-mono text-[8px] uppercase tracking-[0.22em] text-faint">
-                Signature
+                Verdict
               </p>
               <p className="mt-1.5 max-w-2xl font-display text-xl italic font-light leading-snug text-ivory/85 sm:text-2xl">
-                {persona.traits?.length ? persona.traits.join(" · ") : persona.title}
-              </p>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-                {persona.tagline}
+                {verdict.headline}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 lg:max-w-[16rem] lg:justify-end">
-            {(persona.traits?.length ? persona.traits : [persona.title])
-              .slice(0, 4)
-              .map((trait) => (
-                <span
-                  key={trait}
-                  className="rounded-full border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint"
-                >
-                  {trait}
-                </span>
-              ))}
+          <div className="flex flex-wrap gap-1.5 lg:max-w-[18rem] lg:justify-end">
+            {verdict.basis.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint"
+              >
+                {item}
+              </span>
+            ))}
           </div>
         </motion.div>
       </section>
@@ -251,11 +227,11 @@ export function ProfileHero({
         displayName={displayName}
         username={username}
         avatar={avatar}
-        persona={persona}
-        nerdScore={nerdScore}
+        verdict={verdict}
         totalMovies={totalMovies}
         avgRating={avgRating}
         favoriteDecade={favoriteDecade}
+        diaryEntries={diaryEntries}
       />
     </>
   );

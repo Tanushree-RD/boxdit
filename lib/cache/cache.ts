@@ -14,7 +14,7 @@ export interface CachedProfileReport extends CacheTimestamps {
 
 // --- Store ---
 
-const PROFILE_NAMESPACE = "profile-report:v1";
+const PROFILE_NAMESPACE = "profile-report:v2";
 
 const profileStore: CacheStore<CachedProfileReport> =
   createCacheStore<CachedProfileReport>(
