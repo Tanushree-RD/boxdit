@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Verdict } from "@/lib/insights/types";
@@ -10,74 +10,123 @@ interface ShareModalProps {
   onClose: () => void;
   displayName: string;
   username: string;
-  avatar: string | null;
   verdict: Verdict;
-  totalMovies: number;
-  avgRating: number | null;
-  favoriteDecade: string;
-  diaryEntries: number;
 }
-
-const FALLBACK_AVATAR =
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80";
 
 export function ShareModal({
   isOpen,
   onClose,
   displayName,
   username,
-  avatar,
   verdict,
-  totalMovies,
-  avgRating,
-  favoriteDecade,
-  diaryEntries,
 }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
+  const [isPreparingShare, setIsPreparingShare] = useState(false);
   const [canNativeShare] = useState(
     () => typeof navigator !== "undefined" && typeof navigator.share === "function",
   );
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const imageUrl = `/report/${encodeURIComponent(username)}/share-image`;
+  const downloadUrl = `${imageUrl}?download=1`;
 
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
 
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKey);
 
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKey);
+      previousFocus?.focus();
     };
   }, [isOpen, onClose]);
 
-  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-  const shareText = `Check out my Letterboxd dossier on Boxdit: "${verdict.headline}"`;
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  const shareUrl =
+    typeof window !== "undefined"
+      ? window.location.href.split("#")[0]
+      : `https://boxdit.local/report/${username}`;
+  const shareText = `My Letterboxd taste sheet on Boxdit: "${verdict.headline}"`;
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
     } catch {
       // Clipboard access can be blocked; the URL remains visible.
     }
   };
 
   const handleNativeShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: `${displayName}'s Cinematic Dossier | Boxdit`,
-          text: shareText,
-          url: shareUrl,
+    if (!navigator.share) return;
+    setIsPreparingShare(true);
+
+    try {
+      const response = await fetch(imageUrl);
+      if (response.ok && typeof navigator.canShare === "function") {
+        const blob = await response.blob();
+        const file = new File([blob], `boxdit-${username}.png`, {
+          type: "image/png",
         });
-      } catch {
-        // user dismissed
+
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `${displayName} on Boxdit`,
+            text: shareText,
+          });
+          return;
+        }
       }
+
+      await navigator.share({
+        title: `${displayName} on Boxdit`,
+        text: shareText,
+        url: shareUrl,
+      });
+    } catch {
+      // User dismissed the share sheet, or file sharing is unavailable.
+    } finally {
+      setIsPreparingShare(false);
     }
   };
 
@@ -92,37 +141,30 @@ export function ShareModal({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Share cinematic dossier"
+          aria-labelledby="share-sheet-heading"
         >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm"
             onClick={onClose}
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            ref={dialogRef}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="surface-card relative z-10 max-h-[90vh] w-full max-w-md overflow-y-auto rounded-[1.75rem] p-6 shadow-[0_50px_120px_-40px_rgba(0,0,0,1)] sm:p-8"
+            className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto border border-line bg-[#0b0b0d] p-5 shadow-[0_50px_120px_-40px_rgba(0,0,0,1)] sm:p-6"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-[70px]"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(232,181,111,0.22) 0%, transparent 68%)",
-              }}
-            />
-
             <button
+              ref={closeButtonRef}
               onClick={onClose}
-              aria-label="Close modal"
-              className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line text-faint transition-colors hover:border-line-strong hover:text-ivory"
+              aria-label="Close share sheet"
+              className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center border border-line text-faint transition-colors hover:border-line-strong hover:text-ivory"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -137,86 +179,51 @@ export function ShareModal({
               </svg>
             </button>
 
-            <div className="relative text-center">
-              <span className="eyebrow eyebrow-dot eyebrow-accent justify-center">
-                Dossier pass
+            <div className="border-b border-line pb-4 pr-10">
+              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-accent">
+                9:16 share card
               </span>
-              <h3 className="mt-3 font-display text-2xl font-light tracking-tight text-ivory">
-                Taste, on record
-              </h3>
-            </div>
-
-            {/* Pass artifact */}
-            <div className="relative mt-6 overflow-hidden rounded-2xl border border-accent/20 bg-[#0a0b0c]">
-              <div className="flex items-center justify-between border-b border-line px-4 py-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="relative h-9 w-9 overflow-hidden rounded-full border border-accent/30 bg-surface">
-                    <Image
-                      src={avatar || FALLBACK_AVATAR}
-                      alt={displayName}
-                      fill
-                      className="object-cover"
-                      unoptimized
-                    />
-                  </div>
-                  <div className="text-left">
-                    <p className="font-display text-sm font-light leading-none text-ivory">
-                      {displayName}
-                    </p>
-                    <p className="mt-1 font-mono text-[9px] text-faint">
-                      @{username}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="text-right font-mono text-[7px] uppercase tracking-[0.18em] text-faint">
-                  <span className="block text-accent/80">Boxdit</span>
-                  <span>Vol. 01</span>
-                </div>
-              </div>
-
-              <div className="px-4 py-6 text-center">
-                <span className="font-mono text-[7px] uppercase tracking-[0.26em] text-faint">
-                  Verdict
-                </span>
-                <p className="mt-2 font-display text-2xl font-light italic text-ivory">
-                  &ldquo;{verdict.headline}&rdquo;
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 divide-x divide-line border-t border-line">
-                {[
-                  ["Archive", totalMovies.toLocaleString()],
-                  ["Mean", avgRating ? `${avgRating.toFixed(2)} ★` : "—"],
-                  ["Diary", diaryEntries.toLocaleString()],
-                ].map(([label, value]) => (
-                  <div key={label} className="px-2 py-3 text-center">
-                    <p className="font-mono text-[7px] uppercase tracking-[0.14em] text-faint">
-                      {label}
-                    </p>
-                    <p className="mt-1 font-display text-lg font-light text-ivory">
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-line px-4 py-2.5 font-mono text-[7px] uppercase tracking-[0.16em] text-faint">
-                <span>Era · {favoriteDecade}</span>
-                <span>Boxdit.com</span>
-              </div>
-            </div>
-
-            {/* Actions */}
-            <div className="mt-6 space-y-2.5">
-              <button
-                onClick={handleCopy}
-                className="btn-editorial btn-editorial-primary h-10 w-full cursor-pointer text-[9px] tracking-[0.18em]"
+              <h3
+                id="share-sheet-heading"
+                className="mt-2 font-sans text-2xl font-semibold uppercase leading-[0.98] tracking-[-0.03em] text-ivory"
               >
-                {copied ? "Pass link copied ✓" : "Copy dossier link"}
-              </button>
+                Take the sheet with you.
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted">
+                A real 1080 × 1920 image, generated from this report. The twin,
+                signature film and blind spot are the ones on this sheet.
+              </p>
+            </div>
+
+            <div className="mt-5 flex justify-center border border-line bg-[#060607] p-2">
+              <Image
+                src={imageUrl}
+                alt={`9:16 share card for ${displayName}`}
+                width={1080}
+                height={1920}
+                unoptimized
+                priority
+                className="h-auto max-h-[46vh] w-auto max-w-full object-contain"
+              />
+            </div>
+
+            <div className="mt-5 space-y-2.5">
+              <a
+                href={downloadUrl}
+                download={`boxdit-${username}.png`}
+                className="btn-editorial btn-editorial-primary h-10 w-full text-[9px] tracking-[0.18em]"
+              >
+                <span>Download PNG ↓</span>
+              </a>
 
               <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  onClick={handleCopy}
+                  className="btn-editorial btn-editorial-ghost h-9 cursor-pointer text-[8px] tracking-[0.14em]"
+                >
+                  {copied ? "Link copied ✓" : "Copy report link"}
+                </button>
+
                 <a
                   href={twitterShareUrl}
                   target="_blank"
@@ -225,24 +232,23 @@ export function ShareModal({
                 >
                   Share on X ↗
                 </a>
-
-                {canNativeShare ? (
-                  <button
-                    onClick={handleNativeShare}
-                    className="btn-editorial btn-editorial-ghost h-9 cursor-pointer text-[8px] tracking-[0.14em]"
-                  >
-                    Share system
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleCopy}
-                    className="btn-editorial btn-editorial-ghost h-9 cursor-pointer text-[8px] tracking-[0.14em]"
-                  >
-                    Copy link
-                  </button>
-                )}
               </div>
+
+              {canNativeShare && (
+                <button
+                  onClick={handleNativeShare}
+                  disabled={isPreparingShare}
+                  className="btn-editorial btn-editorial-ghost h-9 w-full cursor-pointer text-[8px] tracking-[0.14em] disabled:cursor-wait disabled:opacity-60"
+                >
+                  {isPreparingShare ? "Preparing image…" : "Share image via system"}
+                </button>
+              )}
             </div>
+
+            <p className="mt-4 border-t border-line pt-3 font-mono text-[8px] uppercase leading-relaxed tracking-[0.12em] text-faint">
+              Preview and download come from the same generated file. No fake
+              score, no invented percentile.
+            </p>
           </motion.div>
         </div>
       )}

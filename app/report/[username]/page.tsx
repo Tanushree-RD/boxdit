@@ -18,10 +18,32 @@ type ReportPageProps = {
 export async function generateMetadata({ params }: ReportPageProps) {
   const { username } = await params;
   const handle = decodeURIComponent(username.trim());
+  const title = `@${handle} — Taste Mirror & Map | BOXDIT`;
+  const description = `A contact sheet of @${handle}'s Letterboxd taste: the closest taste twin, signature film, and the gaps worth chasing.`;
+  const image = `/report/${encodeURIComponent(handle)}/share-image`;
 
   return {
-    title: `@${handle} — Taste Mirror & Map | BOXDIT`,
-    description: `A contact sheet of @${handle}'s Letterboxd taste: the closest taste twin, signature film, and the gaps worth chasing.`,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: [
+        {
+          url: image,
+          width: 1080,
+          height: 1920,
+          alt: `Boxdit taste sheet for @${handle}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }
 

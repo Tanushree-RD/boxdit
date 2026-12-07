@@ -283,12 +283,7 @@ export function ProfileHero({
         onClose={() => setIsShareOpen(false)}
         displayName={displayName}
         username={username}
-        avatar={avatar}
         verdict={verdict}
-        totalMovies={totalMovies}
-        avgRating={avgRating}
-        favoriteDecade={favoriteDecade}
-        diaryEntries={diaryEntries}
       />
     </>
   );

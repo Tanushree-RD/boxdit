@@ -20,6 +20,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  ),
   title: "BOXDIT — Your Letterboxd, beautifully understood",
   description:
     "Turn your public Letterboxd profile into a designed cinematic dossier. Rating curves, era maps, auteur allegiances, and the shape of your taste.",
