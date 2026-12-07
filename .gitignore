@@ -42,6 +42,7 @@ next-env.d.ts
 
 # local persistent cache
 /.cache/
+/.cache-test/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

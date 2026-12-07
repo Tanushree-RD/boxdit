@@ -377,11 +377,20 @@ export async function getMovieDetails(
   }
 
   // 12. Extract Poster URL
+  // JSON-LD carries the canonical poster and is more reliable than rebuilding
+  // the CDN path from the page slug: disambiguated slugs (e.g.
+  // "under-the-skin-2013") do not always match the poster filename.
   let posterUrl: string | null = null;
+  const jsonPoster =
+    jsonLd?.image && /a\.ltrbxd\.com\/resized\/film-poster\//i.test(jsonLd.image)
+      ? jsonLd.image
+      : null;
+  if (jsonPoster) posterUrl = jsonPoster;
+
   const resolvablePath = $("div[data-component-class='LazyPoster']").attr(
     "data-resolvable-poster-path"
   );
-  if (resolvablePath) {
+  if (!posterUrl && resolvablePath) {
     try {
       const parsed = JSON.parse(resolvablePath);
       const uid = parsed?.postered?.uid;

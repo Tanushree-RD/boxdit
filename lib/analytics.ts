@@ -750,6 +750,12 @@ export type MovieDetailsLoader = (
   concurrency?: number
 ) => Promise<Map<string, MovieDetails>>;
 
+export interface ProfileAnalysisResult {
+  analytics: ProfileAnalytics;
+  /** The enriched sample, in the same deterministic order as the request. */
+  movieDetails: MovieDetails[];
+}
+
 export const METADATA_SAMPLE_SIZE = 120;
 
 export function selectMetadataSlugs(
@@ -785,7 +791,7 @@ export async function analyzeProfileAsync(
   profile: LetterboxdProfile,
   referenceDate: Date = new Date(),
   loadMovieDetails: MovieDetailsLoader = getBatchMovieDetails
-): Promise<ProfileAnalytics> {
+): Promise<ProfileAnalysisResult> {
   const allSlugs = selectMetadataSlugs(profile);
 
   console.log(
@@ -796,7 +802,10 @@ export async function analyzeProfileAsync(
   const detailsMap = await loadMovieDetails(allSlugs, 20);
   const movieDetailsList = Array.from(detailsMap.values());
 
-  return analyzeProfile(profile, movieDetailsList, referenceDate);
+  return {
+    analytics: analyzeProfile(profile, movieDetailsList, referenceDate),
+    movieDetails: movieDetailsList,
+  };
 }
 
 

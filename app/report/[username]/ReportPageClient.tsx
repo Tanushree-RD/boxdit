@@ -8,6 +8,8 @@ import { CinematicBackground } from "@/components/CinematicBackground";
 import { ProfileHero } from "@/components/ProfileHero";
 import { TasteMirror } from "@/components/TasteMirror";
 import { CircleCanon } from "@/components/CircleCanon";
+import { SignatureFilm } from "@/components/SignatureFilm";
+import { BlindSpotBoard } from "@/components/BlindSpotBoard";
 import { RatingHistogram } from "@/components/RatingHistogram";
 import { StatsSection } from "@/components/StatsSection";
 import { InsightsSection } from "@/components/InsightsSection";
@@ -38,6 +40,8 @@ export function ReportPageClient({
   decodedUsername,
 }: ReportPageClientProps) {
   const profileUrl = `https://letterboxd.com/${encodeURIComponent(profile.username)}/`;
+  const signatureFilm = analytics.signatureFilm ?? null;
+  const blindSpots = analytics.blindSpots ?? [];
 
   return (
     <main className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory">
@@ -129,9 +133,33 @@ export function ReportPageClient({
             </>
           )}
 
+          {signatureFilm && (
+            <motion.div
+              variants={sectionVariants}
+              custom={3}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <SignatureFilm film={signatureFilm} />
+            </motion.div>
+          )}
+
+          {blindSpots.length > 0 && (
+            <motion.div
+              variants={sectionVariants}
+              custom={4}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <BlindSpotBoard spots={blindSpots} />
+            </motion.div>
+          )}
+
           <motion.div
             variants={sectionVariants}
-            custom={3}
+            custom={5}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -141,7 +169,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={4}
+            custom={6}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -158,7 +186,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={5}
+            custom={7}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -168,7 +196,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={6}
+            custom={8}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}

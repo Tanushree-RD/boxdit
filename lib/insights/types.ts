@@ -126,6 +126,8 @@ export interface BlindSpotFix {
 export interface BlindSpot {
   kind: BlindSpotKind;
   label: string;
+  /** Dimension value used to match a fix: "1980s", "French", a director name. */
+  target: string;
   evidence: string;
   /** null means the claim comes from the full library, not a sample. */
   sampleSize: number | null;

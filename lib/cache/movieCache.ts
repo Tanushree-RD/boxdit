@@ -12,7 +12,7 @@ export interface CachedMovieMetadata extends CacheTimestamps {
 
 // --- Store ---
 
-const MOVIE_NAMESPACE = "movie-metadata:v1";
+const MOVIE_NAMESPACE = "movie-metadata:v2";
 
 const movieStore: CacheStore<CachedMovieMetadata> =
   createCacheStore<CachedMovieMetadata>(
