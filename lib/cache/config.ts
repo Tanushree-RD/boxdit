@@ -15,15 +15,19 @@ function readPositiveNumber(value: string | undefined, fallback: number): number
  *
  * - `PROFILE_CACHE_TTL_HOURS` (default: 24)
  * - `MOVIE_CACHE_TTL_HOURS`   (default: 720 = 30 days)
+ * - `CIRCLE_CACHE_TTL_HOURS`  (default: 24)
  */
 export const CACHE_CONFIG = {
   profileTtlMs:
     readPositiveNumber(process.env.PROFILE_CACHE_TTL_HOURS, 24) * HOUR_MS,
   movieTtlMs:
     readPositiveNumber(process.env.MOVIE_CACHE_TTL_HOURS, 24 * 30) * HOUR_MS,
-  /** Upper bound on in-memory entries to keep memory usage predictable. */
+  circleTtlMs:
+    readPositiveNumber(process.env.CIRCLE_CACHE_TTL_HOURS, 24) * HOUR_MS,
+  /** Upper bound on stored entries to keep the local database predictable. */
   maxProfileEntries: 500,
   maxMovieEntries: 50_000,
+  maxCircleEntries: 10_000,
 } as const;
 
 /**

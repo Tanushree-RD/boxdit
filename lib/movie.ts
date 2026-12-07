@@ -47,11 +47,28 @@ export function normalizeText(value: string | null | undefined): string {
 }
 
 export function normalizeSlug(slug: string): string {
-  return normalizeText(slug)
-    .replace(/^https?:\/\/letterboxd\.com\/film\//i, "")
-    .replace(/^\/?film\//i, "")
-    .replace(/^\/+|\/+$/g, "")
-    .toLowerCase();
+  const value = normalizeText(slug);
+  if (!value) return "";
+
+  // RSS links look like /<user>/film/<slug>/ or /<user>/film/<slug>/1/,
+  // while library items expose a bare slug. Extract the film segment in both.
+  const filmPath = value.match(/\/film\/([^/?#]+)/i);
+  if (filmPath) return filmPath[1].toLowerCase();
+
+  const bare = value
+    .replace(/^https?:\/\/letterboxd\.com\//i, "")
+    .replace(/^\/+|\/+$/g, "");
+
+  if (!bare) return "";
+
+  const bareFilm = bare.match(/^film\/([^/?#]+)/i);
+  if (bareFilm) return bareFilm[1].toLowerCase();
+
+  // A single path segment is a bare slug; anything else (lists, profiles,
+  // review indexes) is not a film.
+  const looksLikeUrl = /^(?:https?:\/\/|\/)/i.test(value) || value.includes("/");
+  if (looksLikeUrl) return "";
+  return bare.toLowerCase();
 }
 
 function parseDuration(durationStr: string | null | undefined): number | null {

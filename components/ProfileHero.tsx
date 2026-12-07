@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import type { Verdict } from "@/lib/insights/types";
+import type { CircleRank, Verdict } from "@/lib/insights/types";
 import { ShareModal } from "./ShareModal";
 
 interface ProfileHeroProps {
@@ -15,6 +15,7 @@ interface ProfileHeroProps {
   avgRating: number | null;
   favoriteDecade: string;
   diaryEntries: number;
+  circleRank?: CircleRank | null;
 }
 
 const FALLBACK_AVATAR =
@@ -31,6 +32,7 @@ export function ProfileHero({
   avgRating,
   favoriteDecade,
   diaryEntries,
+  circleRank,
 }: ProfileHeroProps) {
   const [isShareOpen, setIsShareOpen] = useState(false);
 
@@ -140,6 +142,11 @@ export function ProfileHero({
               <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
                 Member portrait · Compiled {new Date().getFullYear()}
               </p>
+              {circleRank && (
+                <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.16em] text-accent/80">
+                  {circleRank.label} · {circleRank.of} comparable diaries
+                </p>
+              )}
             </div>
           </div>
 

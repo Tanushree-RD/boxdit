@@ -6,6 +6,8 @@ import { LetterboxdProfile } from "@/lib/scraper";
 import { ProfileAnalytics } from "@/lib/analytics";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import { ProfileHero } from "@/components/ProfileHero";
+import { TasteMirror } from "@/components/TasteMirror";
+import { CircleCanon } from "@/components/CircleCanon";
 import { RatingHistogram } from "@/components/RatingHistogram";
 import { StatsSection } from "@/components/StatsSection";
 import { InsightsSection } from "@/components/InsightsSection";
@@ -96,12 +98,40 @@ export function ReportPageClient({
                 analytics.releaseYears.favoriteDecade?.decade ?? "Not enough data"
               }
               diaryEntries={profile.recentActivity.length}
+              circleRank={analytics.circle?.yourRank ?? null}
             />
           </motion.div>
 
+          {analytics.circle && (
+            <>
+              <motion.div
+                variants={sectionVariants}
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                <TasteMirror circle={analytics.circle} />
+              </motion.div>
+
+              <motion.div
+                variants={sectionVariants}
+                custom={2}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+              >
+                <CircleCanon
+                  canon={analytics.circle.canon}
+                  scannedCount={analytics.circle.responded}
+                />
+              </motion.div>
+            </>
+          )}
+
           <motion.div
             variants={sectionVariants}
-            custom={1}
+            custom={3}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -111,7 +141,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={2}
+            custom={4}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -128,7 +158,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={3}
+            custom={5}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
@@ -138,7 +168,7 @@ export function ReportPageClient({
 
           <motion.div
             variants={sectionVariants}
-            custom={4}
+            custom={6}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}

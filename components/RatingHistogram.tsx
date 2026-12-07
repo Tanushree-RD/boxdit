@@ -49,7 +49,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
   }
   const effectiveMax = maxCount > 0 ? maxCount : 1;
 
-  let peakKey: RatingKey = "4.0";
+  let peakKey: RatingKey | null = null;
   let peakCount = 0;
   for (const key of RATING_KEYS) {
     if ((distribution[key] || 0) > peakCount) {
@@ -127,8 +127,14 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                   Peak mode
                 </span>
                 <p className="mt-1.5 font-display text-3xl font-light leading-none text-ivory">
-                  {peakKey}
-                  <span className="ml-1 text-sm text-accent">★</span>
+                  {peakKey ? (
+                    <>
+                      {peakKey}
+                      <span className="ml-1 text-sm text-accent">★</span>
+                    </>
+                  ) : (
+                    <span className="text-muted">—</span>
+                  )}
                 </p>
               </div>
             </div>

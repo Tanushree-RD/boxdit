@@ -507,8 +507,13 @@ export async function scrapeFollowers(
     });
   });
 
+  const followersTab = $(
+    `.sub-nav a[href="/${safeUser}/followers/"]`
+  ).first();
   const totalFollowers =
-    parseCount($('a[href*="/followers/"]').first().text()) || followers.length;
+    parseCount(followersTab.attr("title")) ||
+    parseCount(followersTab.text()) ||
+    followers.length;
 
   return {
     username: safeUser,
@@ -571,8 +576,13 @@ export async function scrapeFollowing(
     });
   });
 
+  const followingTab = $(
+    `.sub-nav a[href="/${safeUser}/following/"]`
+  ).first();
   const totalFollowing =
-    parseCount($('a[href*="/following/"]').first().text()) || following.length;
+    parseCount(followingTab.attr("title")) ||
+    parseCount(followingTab.text()) ||
+    following.length;
 
   return {
     username: safeUser,
@@ -584,7 +594,15 @@ export async function scrapeFollowing(
 /**
  * Parses /rss/ endpoint: extracts activity, reviews, ratings, and film metadata.
  */
-export async function scrapeRSS(username: string): Promise<RSSData> {
+export interface RSSFetchOptions {
+  /** Abort the request after this many milliseconds. */
+  timeoutMs?: number;
+}
+
+export async function scrapeRSS(
+  username: string,
+  options: RSSFetchOptions = {}
+): Promise<RSSData> {
   const safeUser = normalizeUsername(username);
   if (!safeUser) throw new Error("A valid Letterboxd username is required.");
 
@@ -596,6 +614,9 @@ export async function scrapeRSS(username: string): Promise<RSSData> {
       headers: REQUEST_HEADERS,
       redirect: "follow",
       cache: "no-store",
+      signal: options.timeoutMs
+        ? AbortSignal.timeout(options.timeoutMs)
+        : undefined,
     });
 
     if (res.status === 404 || res.status === 410) {
@@ -624,6 +645,9 @@ export async function scrapeRSS(username: string): Promise<RSSData> {
     const $el = $(el);
     const rawTitle = $el.find("title").text();
     const itemLink = $el.find("link").text();
+    // RSS also carries list updates for brand accounts. Only film activity
+    // belongs in the diary/rating pipeline.
+    if (!/\/film\//i.test(itemLink)) return;
     const pubDate = $el.find("pubDate").text();
     const watchedDate =
       $el.find("letterboxd\\:watchedDate, watchedDate").text() || null;

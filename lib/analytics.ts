@@ -1,7 +1,12 @@
 import { FilmItem, LetterboxdProfile, RSSEntry } from "./scraper";
 import { MovieDetails, getBatchMovieDetails, normalizeSlug } from "./movie";
 import { generateVerdict } from "./insights/verdict";
-import type { Verdict } from "./insights/types";
+import type {
+  BlindSpot,
+  CircleAnalysis,
+  SignatureFilm,
+  Verdict,
+} from "./insights/types";
 
 // --- Types ---
 
@@ -124,6 +129,11 @@ export interface ProfileAnalytics {
   verdict: Verdict;
   insights: InsightCardData[];
   analyzedAt: string;
+  /** Mirror section. `null` means no circle could be read, not "no overlap". */
+  circle?: CircleAnalysis | null;
+  /** Map section (Phase 2). */
+  signatureFilm?: SignatureFilm | null;
+  blindSpots?: BlindSpot[];
 }
 
 // --- Helper Functions ---
