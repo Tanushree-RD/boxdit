@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { LetterboxdProfile } from "@/lib/scraper";
@@ -42,49 +43,57 @@ export function ReportPageClient({
   const profileUrl = `https://letterboxd.com/${encodeURIComponent(profile.username)}/`;
   const signatureFilm = analytics.signatureFilm ?? null;
   const blindSpots = analytics.blindSpots ?? [];
+  const accent = analytics.accent;
+
+  const accentStyle = accent
+    ? ({
+        "--accent": accent.base,
+        "--accent-bright": accent.bright,
+        "--accent-deep": accent.deep,
+        "--accent-ink": accent.ink,
+        "--glow": accent.glow,
+      } as CSSProperties)
+    : undefined;
 
   return (
-    <main className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory">
+    <main
+      style={accentStyle}
+      className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory"
+    >
       <CinematicBackground />
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 py-6 sm:px-8 sm:py-8">
-        {/* Masthead */}
         <motion.header
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-[#0a0b0d]/70 px-4 py-3 backdrop-blur-xl sm:mb-16 sm:px-5"
+          className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-faint sm:mb-14"
         >
           <Link
             href="/"
-            className="group flex items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ivory"
+            className="group inline-flex items-center gap-2 transition-colors hover:text-ivory"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/25 bg-accent/[0.07] font-display text-sm italic text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
+            <span className="flex h-6 w-6 items-center justify-center border border-line text-accent transition-transform duration-300 group-hover:-translate-x-0.5">
               ←
             </span>
-            Boxdit index
+            Boxdit / The Mirror &amp; The Map
           </Link>
 
-          <div className="hidden items-center gap-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint sm:flex">
-            <span className="h-1 w-1 rounded-full bg-accent" />
-            Dossier archive
-            <span className="h-3 w-px bg-line-strong" />
-            @{decodedUsername}
-          </div>
+          <span className="hidden text-faint sm:inline">
+            Contact sheet 001 · @{decodedUsername}
+          </span>
 
           <a
             href={profileUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint transition-colors hover:border-accent/30 hover:text-accent-bright"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-bright"
           >
-            <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-sage" />
-            Live on Letterboxd ↗
+            Source: Letterboxd ↗
           </a>
         </motion.header>
 
-        {/* Content flow */}
-        <div className="space-y-20 pb-24 sm:space-y-28 sm:pb-32">
+        <div className="space-y-24 pb-24 sm:space-y-32 sm:pb-32">
           <motion.div
             variants={sectionVariants}
             custom={0}
@@ -102,7 +111,9 @@ export function ReportPageClient({
                 analytics.releaseYears.favoriteDecade?.decade ?? "Not enough data"
               }
               diaryEntries={profile.recentActivity.length}
+              compiledAt={analytics.analyzedAt}
               circleRank={analytics.circle?.yourRank ?? null}
+              films={profile.films}
             />
           </motion.div>
 
@@ -208,58 +219,42 @@ export function ReportPageClient({
           </motion.div>
         </div>
 
-        {/* Outro */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="surface-card relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-10 sm:py-16"
+          className="relative border-y border-line py-12 sm:py-16"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full blur-[100px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(232,181,111,0.18) 0%, transparent 68%)",
-            }}
-          />
-          <div className="dot-grid pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_70%)]" />
-
-          <div className="relative">
-            <span className="eyebrow eyebrow-dot eyebrow-accent justify-center">
-              Primary archive
-            </span>
-            <h3 className="mx-auto mt-5 max-w-2xl text-balance font-display text-3xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
-              Keep exploring{" "}
-              <span className="text-gradient-warm italic">@{profile.username}.</span>
-            </h3>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted">
-              The complete chronological diary, custom lists, review dispatches,
-              and watchlist live on Letterboxd.
-            </p>
-            <div className="mt-8 flex justify-center">
-              <a
-                href={profileUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-editorial btn-editorial-primary h-11 px-7 text-[10px] tracking-[0.2em]"
-              >
-                <span>Open @{profile.username} on Letterboxd</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent">
+                End of sheet / @{profile.username}
+              </span>
+              <h3 className="mt-4 max-w-2xl text-balance font-sans text-3xl font-semibold uppercase leading-[0.96] tracking-[-0.04em] text-ivory sm:text-5xl">
+                The rest of the archive lives on Letterboxd.
+              </h3>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+                The chronological diary, custom lists, review text and
+                watchlist stay where they were made.
+              </p>
             </div>
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-editorial btn-editorial-primary h-11 w-fit px-6 text-[10px] tracking-[0.16em]"
+            >
+              <span>Open @{profile.username} ↗</span>
+            </a>
           </div>
         </motion.div>
 
-        {/* Colophon */}
-        <footer className="mt-10 border-t border-line py-10 text-center">
-          <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-            Dossier compiled by Boxdit · Data sourced from Letterboxd
-          </p>
-          <p className="mt-2 font-mono text-[8px] uppercase tracking-[0.2em] text-faint/70">
-            Not affiliated with Letterboxd
-          </p>
+        <footer className="mt-10 border-t border-line py-8">
+          <div className="flex flex-col gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-faint sm:flex-row sm:items-center sm:justify-between">
+            <p>Boxdit · The Mirror &amp; The Map · Data from Letterboxd</p>
+            <p>Not affiliated with Letterboxd</p>
+          </div>
         </footer>
       </div>
     </main>

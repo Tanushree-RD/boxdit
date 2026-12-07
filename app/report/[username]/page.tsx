@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: ReportPageProps) {
   const handle = decodeURIComponent(username.trim());
 
   return {
-    title: `@${handle} — Cinematic Dossier | BOXDIT`,
-    description: `A designed portrait of @${handle}'s Letterboxd taste: the verdict, the rating curve, and the era that keeps calling them back.`,
+    title: `@${handle} — Taste Mirror & Map | BOXDIT`,
+    description: `A contact sheet of @${handle}'s Letterboxd taste: the closest taste twin, signature film, and the gaps worth chasing.`,
   };
 }
 
@@ -70,47 +70,42 @@ export default async function ReportPage({
             href="/"
             className="group flex w-fit items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ivory"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/25 bg-accent/[0.07] text-sm text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
+            <span className="flex h-7 w-7 items-center justify-center border border-accent/25 bg-accent/[0.07] text-sm text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
               ←
             </span>
             Return to index
           </Link>
 
-          <section className="surface-card relative mt-14 overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
+          <section className="relative mt-14 border border-line bg-[#0b0b0d] px-6 py-10 sm:px-10 sm:py-14">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-28 -top-32 h-96 w-96 rounded-full blur-[110px]"
+              className="absolute inset-x-0 top-0 h-px"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(232,181,111,0.16) 0%, transparent 68%)",
+                  "linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent)",
               }}
             />
-            <div className="dot-grid pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
 
             <div className="relative">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
                 <span className="eyebrow eyebrow-dot eyebrow-accent">
-                  {isNotFound ? "404 / Profile unresolved" : "502 / Ledger error"}
+                  {isNotFound ? "No negative found" : "Scan interrupted"}
                 </span>
-                <span className="font-display text-6xl font-light italic leading-none text-white/[0.06] sm:text-8xl">
+                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
                   {isNotFound ? "404" : "502"}
                 </span>
               </div>
 
-              <h1 className="mt-6 max-w-xl text-balance font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-6xl">
+              <h1 className="mt-8 max-w-xl text-balance font-sans text-4xl font-semibold uppercase leading-[0.95] tracking-[-0.04em] text-ivory sm:text-6xl">
                 {isNotFound ? (
                   <>
-                    This dossier{" "}
-                    <span className="text-gradient-warm italic">
-                      doesn&apos;t exist.
-                    </span>
+                    This profile is{" "}
+                    <span className="text-accent">not on the sheet.</span>
                   </>
                 ) : (
                   <>
-                    The archive is{" "}
-                    <span className="text-gradient-warm italic">
-                      out of reach.
-                    </span>
+                    The scan came back{" "}
+                    <span className="text-accent">empty.</span>
                   </>
                 )}
               </h1>
@@ -147,7 +142,7 @@ export default async function ReportPage({
 
           <footer className="mt-10 border-t border-line py-8 text-center">
             <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-              Boxdit · Cinematic taste intelligence
+              Boxdit · Your taste, developed
             </p>
           </footer>
         </div>

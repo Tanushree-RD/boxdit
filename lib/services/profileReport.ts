@@ -22,6 +22,7 @@ import {
   buildSignatureFilm,
   findBlindSpots,
 } from "../insights/map";
+import { buildAccentTheme } from "../insights/accent";
 import { normalizeSlug, type MovieDetails } from "../movie";
 import type {
   BlindSpot,
@@ -139,11 +140,20 @@ async function generateReport(username: string): Promise<CachedProfileReport> {
 
   const map = await buildTasteMapSections(profile, movieDetails, circle);
 
+  const accent = await buildAccentTheme({
+    posterUrl:
+      map.signatureFilm?.posterUrl ??
+      profile.films.find((film) => film.posterUrl)?.posterUrl ??
+      null,
+    genre: analytics.genreStats.favoriteGenre,
+  });
+
   const withSections: ProfileAnalytics = {
     ...analytics,
     circle: circle ?? null,
     signatureFilm: map.signatureFilm,
     blindSpots: map.blindSpots,
+    accent,
     verdict: generateVerdict({
       totalFilms: analytics.totalMoviesWatched,
       averageRating: analytics.ratings.averageRating,

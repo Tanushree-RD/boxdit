@@ -6,51 +6,30 @@ export function CinematicBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Warm projection glow, top left */}
-      <div
-        className="animate-drift absolute -left-40 -top-56 h-[38rem] w-[38rem] rounded-full blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(232,181,111,0.13) 0%, rgba(232,181,111,0.04) 45%, transparent 70%)",
-        }}
-      />
-
-      {/* Ember glow, right edge */}
-      <div
-        className="animate-drift absolute -right-52 top-1/3 h-[34rem] w-[34rem] rounded-full blur-[130px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(217,141,106,0.10) 0%, rgba(217,141,106,0.03) 45%, transparent 70%)",
-          animationDelay: "-6s",
-        }}
-      />
-
-      {/* Faint cool counter-light, bottom */}
-      <div
-        className="absolute -bottom-64 left-1/3 h-[32rem] w-[52rem] rounded-full blur-[140px]"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(168,195,160,0.05) 0%, transparent 65%)",
-        }}
-      />
-
-      {/* Architectural grid, fading downward */}
-      <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_50%_0%,black_10%,transparent_72%)]" />
-
-      {/* Ultra-faint archival film grain */}
-      <div className="film-grain absolute inset-0 opacity-[0.55]" />
-
-      {/* Edge vignette */}
+      {/* Neutral darkroom vignette, no colored light leaks */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 35%, transparent 35%, rgba(4,4,5,0.55) 100%)",
+            "radial-gradient(ellipse 90% 55% at 50% -8%, rgba(246,241,231,0.045) 0%, rgba(246,241,231,0.012) 40%, transparent 72%)",
         }}
       />
 
-      {/* Subtle top hairline */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      {/* Faint contact-sheet rule, aligned to the page edges */}
+      <div
+        className="absolute inset-y-0 left-[8%] right-[8%] hidden border-x border-white/[0.025] lg:block"
+      />
+
+      {/* Film grain */}
+      <div className="film-grain absolute inset-0 opacity-70" />
+
+      {/* Bottom falloff */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-64"
+        style={{
+          background: "linear-gradient(180deg, transparent 0%, #060607 100%)",
+        }}
+      />
     </div>
   );
 }

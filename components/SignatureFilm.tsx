@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import type { SignatureFilm as SignatureFilmData } from "@/lib/insights/types";
+import { PosterImage } from "./PosterImage";
+import { SectionHeading } from "./SectionHeading";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
 
@@ -13,20 +14,16 @@ function formatRating(value: number | null): string {
 export function SignatureFilm({ film }: { film: SignatureFilmData }) {
   return (
     <section aria-labelledby="map-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-        <div>
-          <span className="eyebrow eyebrow-dot eyebrow-accent">The Map</span>
-          <h2
-            id="map-heading"
-            className="mt-3 font-display text-4xl font-light leading-none tracking-tight text-ivory sm:text-5xl"
-          >
+      <SectionHeading
+        index="04"
+        label="The Map"
+        title={
+          <span id="map-heading">
             The film at the center.
-          </h2>
-        </div>
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
-          {film.sampleSize} enriched rated films
-        </p>
-      </div>
+          </span>
+        }
+        meta={`${film.sampleSize} enriched rated films`}
+      />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:items-start lg:gap-12">
         <motion.div
@@ -36,29 +33,30 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
           transition={{ duration: 0.8, ease: smoothEase }}
           className="relative mx-auto w-full max-w-[18rem] lg:mx-0"
         >
-          <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-line bg-white/[0.03]">
+          <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03]">
             {film.posterUrl ? (
-              <Image
+              <PosterImage
                 src={film.posterUrl}
                 alt={`${film.title} poster`}
                 fill
                 sizes="(max-width: 1024px) 70vw, 288px"
-                unoptimized
-                priority={false}
                 className="object-cover"
               />
             ) : (
-              <span className="flex h-full items-center justify-center px-6 text-center font-display text-lg italic leading-tight text-ivory/45">
+              <span className="flex h-full items-center justify-center px-6 text-center font-mono text-sm uppercase leading-tight text-ivory/45">
                 {film.title}
               </span>
             )}
+            <span className="absolute left-2 top-2 bg-ink/75 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.1em] text-ivory/80">
+              Frame 01
+            </span>
           </div>
 
-          <div className="absolute -bottom-4 -right-3 rounded-full border border-accent/25 bg-[#0b0c0e]/95 px-4 py-2 backdrop-blur-sm">
+          <div className="absolute -bottom-4 -right-3 border border-line bg-[#0b0b0c] px-4 py-2">
             <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
               you
             </span>
-            <span className="ml-2 font-display text-xl font-light text-ivory">
+            <span className="ml-2 font-sans text-xl font-semibold text-ivory">
               {formatRating(film.userRating)}
             </span>
           </div>
@@ -70,7 +68,7 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
             <span className="mx-2 text-line-strong">/</span>
             signature film
           </p>
-          <h3 className="mt-2 font-display text-4xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
+          <h3 className="mt-2 font-sans text-4xl font-semibold uppercase leading-[0.96] tracking-[-0.04em] text-ivory sm:text-5xl">
             {film.title}
           </h3>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
@@ -85,7 +83,7 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
                 key={reason}
                 className="flex gap-4 border-t border-line pt-3 first:border-t-0 first:pt-0"
               >
-                <span className="mt-0.5 font-mono text-[9px] tracking-[0.14em] text-accent/80">
+                <span className="mt-0.5 font-mono text-[9px] tracking-[0.14em] text-accent">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <p className="text-sm leading-relaxed text-ivory/80">{reason}</p>
@@ -97,7 +95,7 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
             href={`https://letterboxd.com/film/${film.slug}/`}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint transition-colors hover:border-accent/30 hover:text-accent-bright"
+            className="mt-6 inline-flex items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint transition-colors hover:border-accent/40 hover:text-accent-bright"
           >
             Open on Letterboxd ↗
           </a>

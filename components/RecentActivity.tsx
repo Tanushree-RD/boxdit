@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { RSSEntry } from "@/lib/scraper";
+import { PosterImage } from "./PosterImage";
+import { SectionHeading } from "./SectionHeading";
 
 interface RecentActivityProps {
   entries: RSSEntry[];
@@ -41,9 +42,11 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
 
   if (latestFive.length === 0) {
     return (
-      <section className="surface-card rounded-[1.75rem] p-8 text-center sm:p-12">
-        <span className="eyebrow eyebrow-dot eyebrow-accent">Exhibit 07 / Screening journal</span>
-        <h2 className="mt-5 font-display text-3xl font-light text-ivory">
+      <section className="border border-line p-8 text-center sm:p-12">
+        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
+          11 / Diary
+        </span>
+        <h2 className="mt-4 font-sans text-3xl font-semibold uppercase tracking-[-0.03em] text-ivory">
           Recent diary logs
         </h2>
         <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-faint">
@@ -58,88 +61,79 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
   const leadDate = formatDate(leadEntry.watchedDate || leadEntry.pubDate);
 
   return (
-    <section className="relative">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-        <span className="eyebrow eyebrow-dot eyebrow-accent">
-          Exhibit 07 / Screening journal
-        </span>
-        <a
-          href={diaryUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="font-mono text-[9px] uppercase tracking-[0.18em] text-faint transition-colors hover:text-accent-bright"
-        >
-          Letterboxd diary index ↗
-        </a>
-      </div>
+    <section className="relative" aria-labelledby="diary-heading">
+      <SectionHeading
+        index="11"
+        label="Diary"
+        title={
+          <span id="diary-heading">
+            Recent diary &amp; reviews.
+          </span>
+        }
+        meta={
+          <a
+            href={diaryUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-accent-bright"
+          >
+            Full diary on Letterboxd ↗
+          </a>
+        }
+      />
 
-      <motion.div
+      <motion.p
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mb-10 max-w-xl"
+        className="mt-4 max-w-xl text-sm leading-relaxed text-muted"
       >
-        <h2 className="font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl">
-          Recent diary &amp;{" "}
-          <span className="text-gradient-warm italic">reviews.</span>
-        </h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
-          The latest screenings, star verdicts, and review dispatches from the
-          public diary.
-        </p>
-      </motion.div>
+        The latest screenings and star verdicts from the public RSS window.
+        Review text is shown only when the profile made it public.
+      </motion.p>
 
-      {/* Lead dispatch */}
+      {/* Lead frame */}
       {leadEntry && (
         <motion.article
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.8, ease: smoothEase }}
-          className="surface-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-8"
+          className="mt-7 border border-line p-5 sm:p-8"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-[90px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(232,181,111,0.11) 0%, transparent 68%)",
-            }}
-          />
-          <div className="relative mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-            <span>Lead dispatch · latest logged screening</span>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
+            <span>Frame 01 / Latest logged screening</span>
             <span>{leadDate || "Recent"}</span>
           </div>
 
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-xl border border-line bg-surface sm:w-40">
-              <Image
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+            <div className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden border border-line bg-surface sm:w-40">
+              <PosterImage
                 src={leadEntry.posterUrl || FALLBACK_POSTER}
                 alt={leadEntry.filmTitle || leadEntry.title}
                 fill
                 sizes="(max-width: 640px) 128px, 160px"
                 className="object-cover"
-                unoptimized
               />
+              <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
+                {leadEntry.filmYear ?? "—"}
+              </span>
             </div>
 
             <div className="min-w-0 flex-1 space-y-4">
               <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.12em]">
-                {leadEntry.filmYear && (
-                  <span className="text-faint">{leadEntry.filmYear}</span>
-                )}
                 {leadStars && (
                   <span className="tracking-[0.2em] text-accent">{leadStars}</span>
                 )}
                 {leadEntry.rewatch && (
-                  <span className="rounded-full border border-line px-2.5 py-1 text-[8px] text-faint">
+                  <span className="border border-line px-2.5 py-1 text-[8px] text-faint">
                     ↺ Rewatch
                   </span>
                 )}
               </div>
 
-              <h3 className="font-display text-4xl font-light italic leading-[1.02] tracking-tight text-ivory sm:text-5xl">
+              <h3 className="font-sans text-4xl font-semibold uppercase leading-[0.96] tracking-[-0.04em] text-ivory sm:text-5xl">
                 <a
                   href={leadEntry.link}
                   target="_blank"
@@ -151,8 +145,8 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
               </h3>
 
               {leadEntry.reviewText && (
-                <div className="rounded-xl border border-line bg-white/[0.02] p-4 sm:p-5">
-                  <p className="font-display text-lg font-light italic leading-relaxed text-ivory/80 sm:text-xl">
+                <div className="border-l-2 border-accent/40 pl-4 sm:pl-5">
+                  <p className="font-sans text-base font-light italic leading-relaxed text-ivory/80 sm:text-lg">
                     &ldquo;{leadEntry.reviewText}&rdquo;
                   </p>
                 </div>
@@ -162,7 +156,7 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
                 href={leadEntry.link}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-accent/80 transition-colors hover:text-accent-bright"
+                className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.18em] text-accent transition-colors hover:text-accent-bright"
               >
                 Read review on Letterboxd ↗
               </a>
@@ -171,9 +165,9 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
         </motion.article>
       )}
 
-      {/* Remaining dispatches */}
+      {/* Remaining frames */}
       {remainingEntries.length > 0 && (
-        <div className="mt-4 space-y-2.5">
+        <div className="mt-4 border-x border-b border-line">
           {remainingEntries.map((entry, index) => {
             const stars = renderStars(entry.rating);
             const formattedDate = formatDate(entry.watchedDate || entry.pubDate);
@@ -185,22 +179,21 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: index * 0.05, ease: smoothEase }}
-                className="group surface-card surface-card-hover flex items-start gap-4 rounded-2xl p-3.5 sm:items-center sm:gap-6 sm:p-4"
+                className="group flex items-start gap-4 border-b border-line p-3.5 transition-colors last:border-b-0 hover:bg-white/[0.02] sm:items-center sm:gap-6 sm:p-4"
               >
-                <div className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg border border-line bg-surface sm:w-16">
-                  <Image
+                <div className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden border border-line bg-surface sm:w-16">
+                  <PosterImage
                     src={entry.posterUrl || FALLBACK_POSTER}
                     alt={entry.filmTitle || entry.title}
                     fill
                     sizes="64px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                    unoptimized
+                    className="object-cover grayscale-[0.25] transition-all duration-700 ease-out group-hover:scale-[1.05] group-hover:grayscale-0"
                   />
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-faint">
-                    <span>Dispatch {String(index + 2).padStart(2, "0")}</span>
+                    <span>Frame {String(index + 2).padStart(2, "0")}</span>
                     <span className="h-2.5 w-px bg-line-strong" />
                     <span>{formattedDate || "—"}</span>
                     {entry.filmYear && (
@@ -214,7 +207,7 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
                     )}
                   </div>
 
-                  <h4 className="mt-1.5 truncate font-display text-xl font-light italic leading-tight text-ivory sm:text-2xl">
+                  <h4 className="mt-1.5 truncate font-sans text-lg font-semibold uppercase leading-tight tracking-[-0.02em] text-ivory sm:text-xl">
                     <a
                       href={entry.link}
                       target="_blank"

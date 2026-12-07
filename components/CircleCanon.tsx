@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import type { CanonFilm } from "@/lib/insights/types";
+import { PosterImage } from "./PosterImage";
+import { SectionHeading } from "./SectionHeading";
 
 function CanonCard({ film, scannedCount }: { film: CanonFilm; scannedCount: number }) {
   return (
@@ -11,24 +12,23 @@ function CanonCard({ film, scannedCount }: { film: CanonFilm; scannedCount: numb
       rel="noreferrer"
       className="group w-[8.5rem] shrink-0 sm:w-[9.5rem]"
     >
-      <div className="relative aspect-[2/3] overflow-hidden rounded-lg border border-line bg-white/[0.03] transition-colors duration-300 group-hover:border-line-strong">
+      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03] transition-colors duration-300 group-hover:border-line-strong">
         {film.posterUrl ? (
-          <Image
+          <PosterImage
             src={film.posterUrl}
             alt={`${film.title} poster`}
             fill
             sizes="152px"
-            unoptimized
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover grayscale-[0.35] transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
         ) : (
-          <span className="flex h-full items-center justify-center px-3 text-center font-display text-sm italic leading-tight text-ivory/45">
+          <span className="flex h-full items-center justify-center px-3 text-center font-mono text-[10px] uppercase leading-tight text-ivory/45">
             {film.title}
           </span>
         )}
 
         <span
-          className="absolute left-2 top-2 rounded-full bg-black/75 px-2 py-1 font-mono text-[8px] tracking-[0.06em] text-ivory/85 backdrop-blur-sm"
+          className="absolute left-1.5 top-1.5 bg-ink/80 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.06em] text-ivory/85"
           title={`Seen by ${film.memberCount} of ${scannedCount} scanned diaries`}
         >
           {film.memberCount} of {scannedCount}
@@ -57,24 +57,16 @@ export function CircleCanon({
 }) {
   return (
     <section aria-labelledby="canon-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-        <div>
-          <span className="eyebrow eyebrow-dot eyebrow-accent">
-            The circle canon
-          </span>
-          <h2
-            id="canon-heading"
-            className="mt-3 font-display text-4xl font-light leading-none tracking-tight text-ivory sm:text-5xl"
-          >
+      <SectionHeading
+        index="03"
+        label="The circle canon"
+        title={
+          <span id="canon-heading">
             What they logged without you.
-          </h2>
-        </div>
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
-          {canon.length} {canon.length === 1 ? "film" : "films"}
-          <span className="mx-2 text-line-strong">/</span>
-          {scannedCount} diaries scanned
-        </p>
-      </div>
+          </span>
+        }
+        meta={`${canon.length} ${canon.length === 1 ? "film" : "films"} / ${scannedCount} diaries scanned`}
+      />
 
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
         Films logged by at least two of the public diaries we read, and absent
@@ -92,7 +84,7 @@ export function CircleCanon({
           ))}
         </div>
       ) : (
-        <div className="mt-7 rounded-2xl border border-dashed border-line bg-white/[0.01] p-6 sm:p-8">
+        <div className="mt-7 border border-dashed border-line bg-white/[0.01] p-6 sm:p-8">
           <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
             No shared blind spot yet
           </p>

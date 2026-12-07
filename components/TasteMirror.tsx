@@ -7,6 +7,8 @@ import type {
   SharedFilm,
   TasteTwin,
 } from "@/lib/insights/types";
+import { PosterImage } from "./PosterImage";
+import { SectionHeading } from "./SectionHeading";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
 
@@ -37,7 +39,7 @@ function MemberAvatar({
     return (
       <div
         aria-hidden="true"
-        className="flex shrink-0 items-center justify-center rounded-full border border-line bg-white/[0.04] font-display text-lg text-ivory/70"
+        className="flex shrink-0 items-center justify-center border border-line bg-white/[0.04] font-sans text-lg font-medium text-ivory/70"
         style={{ width: size, height: size }}
       >
         {initial}
@@ -52,7 +54,7 @@ function MemberAvatar({
       width={size}
       height={size}
       unoptimized
-      className="shrink-0 rounded-full border border-line object-cover"
+      className="shrink-0 border border-line object-cover grayscale-[0.2]"
       style={{ width: size, height: size }}
     />
   );
@@ -61,18 +63,17 @@ function MemberAvatar({
 function SharedFilmCell({ film }: { film: SharedFilm }) {
   return (
     <div className="min-w-0">
-      <div className="relative aspect-[2/3] overflow-hidden rounded-md border border-line bg-white/[0.03]">
+      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03]">
         {film.posterUrl ? (
-          <Image
+          <PosterImage
             src={film.posterUrl}
             alt={`${film.title} poster`}
             fill
             sizes="120px"
-            unoptimized
-            className="object-cover"
+            className="object-cover grayscale-[0.35]"
           />
         ) : (
-          <span className="flex h-full items-center justify-center px-2 text-center font-display text-xs italic leading-tight text-ivory/45">
+          <span className="flex h-full items-center justify-center px-2 text-center font-mono text-[10px] uppercase leading-tight text-ivory/45">
             {film.title}
           </span>
         )}
@@ -107,7 +108,7 @@ function TwinCard({
   }`;
 
   return (
-    <article className="flex flex-col rounded-2xl border border-line bg-[#0b0c0e]/60 p-5 sm:p-6">
+    <article className="flex flex-col border border-line bg-[#0b0b0c]/70 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <MemberAvatar src={match.avatar} name={match.displayName} />
@@ -115,7 +116,7 @@ function TwinCard({
             <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
               {label}
             </p>
-            <p className="mt-1 truncate font-display text-xl font-light leading-tight text-ivory">
+            <p className="mt-1 truncate font-sans text-xl font-semibold leading-tight tracking-[-0.02em] text-ivory">
               {match.displayName}
             </p>
             <a
@@ -130,9 +131,9 @@ function TwinCard({
         </div>
 
         <div className="shrink-0 text-right">
-          <p className="font-display text-4xl font-light leading-none tracking-tight text-ivory">
+          <p className="font-sans text-4xl font-semibold leading-none tracking-[-0.04em] text-ivory">
             {alignment}
-            <span className="text-lg text-accent">%</span>
+            <span className="text-lg font-normal text-accent">%</span>
           </p>
           <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
             aligned
@@ -170,7 +171,7 @@ function EmptyOverlap({ circle }: { circle: CircleAnalysis }) {
       : `None of the ${circle.responded} diaries we read share a rated film with you yet. The Mirror needs at least one common rating.`;
 
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-white/[0.01] p-6 sm:col-span-2 sm:p-8">
+    <div className="border border-dashed border-line bg-white/[0.01] p-6 sm:col-span-2 sm:p-8">
       <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
         No reflection yet
       </p>
@@ -237,22 +238,16 @@ export function TasteMirror({ circle }: { circle: CircleAnalysis }) {
 
   return (
     <section aria-labelledby="mirror-heading">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
-        <div>
-          <span className="eyebrow eyebrow-dot eyebrow-accent">The Mirror</span>
-          <h2
-            id="mirror-heading"
-            className="mt-3 font-display text-4xl font-light leading-none tracking-tight text-ivory sm:text-5xl"
-          >
+      <SectionHeading
+        index="02"
+        label="The Mirror"
+        title={
+          <span id="mirror-heading">
             Taste is social.
-          </h2>
-        </div>
-        <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
-          {circle.responded} of {circle.sampled} diaries read
-          <span className="mx-2 text-line-strong">/</span>
-          {circle.totalFollowing.toLocaleString()} following
-        </p>
-      </div>
+          </span>
+        }
+        meta={`${circle.responded} of ${circle.sampled} diaries read / ${circle.totalFollowing.toLocaleString()} following`}
+      />
 
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
         We read the public RSS diaries of {circle.sampled} people you follow and
@@ -284,10 +279,12 @@ export function TasteMirror({ circle }: { circle: CircleAnalysis }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mt-8 rounded-2xl border border-line bg-white/[0.015] p-5 sm:p-6"
+        className="mt-8 border border-line bg-white/[0.015] p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="eyebrow">You vs. your circle</p>
+          <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
+            You vs. your circle
+          </p>
           <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
             {circle.circleAverages.comparableMembers} comparable{" "}
             {circle.circleAverages.comparableMembers === 1 ? "diary" : "diaries"}

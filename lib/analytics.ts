@@ -2,6 +2,7 @@ import { FilmItem, LetterboxdProfile, RSSEntry } from "./scraper";
 import { MovieDetails, getBatchMovieDetails, normalizeSlug } from "./movie";
 import { generateVerdict } from "./insights/verdict";
 import type {
+  AccentTheme,
   BlindSpot,
   CircleAnalysis,
   SignatureFilm,
@@ -134,6 +135,8 @@ export interface ProfileAnalytics {
   /** Map section (Phase 2). */
   signatureFilm?: SignatureFilm | null;
   blindSpots?: BlindSpot[];
+  /** Contact-sheet accent, extracted from the signature poster. */
+  accent?: AccentTheme;
 }
 
 // --- Helper Functions ---

@@ -12,6 +12,16 @@ export interface Verdict {
   basis: string[];
 }
 
+/** Per-profile palette derived from the signature poster. */
+export interface AccentTheme {
+  base: string;
+  bright: string;
+  deep: string;
+  /** Readable text color for solid accent surfaces. */
+  ink: string;
+  glow: string;
+}
+
 export interface SharedFilm {
   slug: string;
   title: string;

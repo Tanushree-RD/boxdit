@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { RatingDistribution, RatingKey, RatingStatsResult } from "@/lib/analytics";
+import { SectionHeading } from "./SectionHeading";
 
 interface RatingHistogramProps {
   ratings: RatingStatsResult;
@@ -59,29 +60,21 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
   }
 
   const avg = ratings.averageRating;
-  const critiqueArchetype =
-    avg === null
-      ? "Uncharted"
-      : avg >= 3.8
-        ? "Generous Celebrator"
-        : avg >= 3.3
-          ? "Balanced Connoisseur"
-          : avg >= 2.8
-            ? "Exacting Skeptic"
-            : "Severe Realist";
 
   return (
-    <section className="relative">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-        <span className="eyebrow eyebrow-dot eyebrow-accent">
-          Exhibit 01 / Critical spectrum
-        </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
-          {totalRated.toLocaleString()} rated diary entries
-        </span>
-      </div>
+    <section className="relative" aria-labelledby="evidence-ratings-heading">
+      <SectionHeading
+        index="06"
+        label="Evidence / ratings"
+        title={
+          <span id="evidence-ratings-heading">
+            The critical curve.
+          </span>
+        }
+        meta={`${totalRated.toLocaleString()} rated diary entries`}
+      />
 
-      <div className="surface-card rounded-[1.75rem] p-5 sm:p-8 lg:p-10">
+      <div className="mt-6 border border-line p-5 sm:p-8 lg:p-10">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: commentary */}
           <motion.div
@@ -92,45 +85,34 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
             className="space-y-7 lg:col-span-5"
           >
             <div>
-              <h2 className="font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl">
-                The critical{" "}
-                <span className="text-gradient-warm italic">curve.</span>
-              </h2>
+              <h3 className="font-sans text-3xl font-semibold uppercase leading-[0.96] tracking-[-0.04em] text-ivory sm:text-4xl">
+                How you rate.
+              </h3>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-                A frequency map of your public diary. Are you a celebratory
-                four-star romantic, or a half-star ascetic? The shape of the
-                curve gives you away.
+                A frequency map of your public diary. The shape of the curve is
+                the record; the labels below are the only interpretation.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.09] via-transparent to-transparent p-5">
-              <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-faint">
-                Diagnosed skew
-              </span>
-              <p className="mt-1.5 font-display text-2xl italic font-light text-ivory">
-                &ldquo;{critiqueArchetype}&rdquo;
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+            <div className="grid grid-cols-2 gap-px border border-line bg-line">
+              <div className="bg-[#0b0b0c] p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Mean score
                 </span>
-                <p className="mt-1.5 font-display text-3xl font-light leading-none text-ivory">
+                <p className="mt-1.5 font-sans text-3xl font-semibold leading-none text-ivory">
                   {avg ? avg.toFixed(2) : "—"}
-                  <span className="ml-1 text-sm text-accent">★</span>
+                  <span className="ml-1 text-sm font-normal text-accent">★</span>
                 </p>
               </div>
-              <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+              <div className="bg-[#0b0b0c] p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Peak mode
                 </span>
-                <p className="mt-1.5 font-display text-3xl font-light leading-none text-ivory">
+                <p className="mt-1.5 font-sans text-3xl font-semibold leading-none text-ivory">
                   {peakKey ? (
                     <>
                       {peakKey}
-                      <span className="ml-1 text-sm text-accent">★</span>
+                      <span className="ml-1 text-sm font-normal text-accent">★</span>
                     </>
                   ) : (
                     <span className="text-muted">—</span>
