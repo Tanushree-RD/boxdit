@@ -15,6 +15,7 @@ import { RatingHistogram } from "@/components/RatingHistogram";
 import { StatsSection } from "@/components/StatsSection";
 import { InsightsSection } from "@/components/InsightsSection";
 import { RecentActivity } from "@/components/RecentActivity";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface ReportPageClientProps {
   profile: LetterboxdProfile;
@@ -47,18 +48,20 @@ export function ReportPageClient({
 
   const accentStyle = accent
     ? ({
-        "--accent": accent.base,
-        "--accent-bright": accent.bright,
-        "--accent-deep": accent.deep,
-        "--accent-ink": accent.ink,
-        "--glow": accent.glow,
+        "--report-accent-base": accent.base,
+        "--report-accent-bright": accent.bright,
+        "--report-accent-deep": accent.deep,
+        "--report-accent-ink": accent.ink,
+        "--report-accent-glow": accent.glow,
       } as CSSProperties)
     : undefined;
 
   return (
     <main
       style={accentStyle}
-      className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory"
+      className={`relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory ${
+        accent ? "report-accent-scope" : ""
+      }`}
     >
       <CinematicBackground />
 
@@ -83,14 +86,17 @@ export function ReportPageClient({
             Contact sheet 001 · @{decodedUsername}
           </span>
 
-          <a
-            href={profileUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-bright"
-          >
-            Source: Letterboxd ↗
-          </a>
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-accent-bright"
+            >
+              Source: Letterboxd ↗
+            </a>
+          </div>
         </motion.header>
 
         <div className="space-y-24 pb-24 sm:space-y-32 sm:pb-32">

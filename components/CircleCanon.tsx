@@ -12,7 +12,7 @@ function CanonCard({ film, scannedCount }: { film: CanonFilm; scannedCount: numb
       rel="noreferrer"
       className="group w-[8.5rem] shrink-0 sm:w-[9.5rem]"
     >
-      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03] transition-colors duration-300 group-hover:border-line-strong">
+      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-surface-inset transition-colors duration-300 group-hover:border-line-strong">
         {film.posterUrl ? (
           <PosterImage
             src={film.posterUrl}
@@ -28,7 +28,7 @@ function CanonCard({ film, scannedCount }: { film: CanonFilm; scannedCount: numb
         )}
 
         <span
-          className="absolute left-1.5 top-1.5 bg-ink/80 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.06em] text-ivory/85"
+          className="absolute left-1.5 top-1.5 bg-ink/80 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.06em] text-on-media/85"
           title={`Seen by ${film.memberCount} of ${scannedCount} scanned diaries`}
         >
           {film.memberCount} of {scannedCount}
@@ -84,7 +84,7 @@ export function CircleCanon({
           ))}
         </div>
       ) : (
-        <div className="mt-7 border border-dashed border-line bg-white/[0.01] p-6 sm:p-8">
+        <div className="mt-7 border border-dashed border-line bg-surface-subtle/50 p-6 sm:p-8">
           <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
             No shared blind spot yet
           </p>

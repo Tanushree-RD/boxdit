@@ -29,9 +29,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070708",
-  colorScheme: "dark",
+  colorScheme: "light dark",
 };
+
+const themeScript = `
+(function () {
+  try {
+    var key = "boxdit-theme";
+    var stored = window.localStorage.getItem(key);
+    var theme = stored === "light" || stored === "dark"
+      ? stored
+      : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    var root = document.documentElement;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f4efe6" : "#070708");
+  } catch (error) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -42,9 +58,14 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground font-sans">
+      <head>
+        <meta id="theme-color-meta" name="theme-color" content="#070708" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full text-foreground font-sans">
         {children}
       </body>
     </html>

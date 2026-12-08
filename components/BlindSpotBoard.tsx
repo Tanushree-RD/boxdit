@@ -45,7 +45,7 @@ function FixCard({ spot }: { spot: BlindSpot }) {
         href={spot.fallbackHref}
         target="_blank"
         rel="noreferrer"
-        className="group flex min-h-[5.5rem] flex-col justify-between border border-dashed border-line bg-white/[0.01] p-3 transition-colors hover:border-accent/40"
+        className="group flex min-h-[5.5rem] flex-col justify-between border border-dashed border-line bg-surface-subtle/50 p-3 transition-colors hover:border-accent/40"
       >
         <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
           No credible fix yet
@@ -55,7 +55,7 @@ function FixCard({ spot }: { spot: BlindSpot }) {
         </span>
       </a>
     ) : (
-      <div className="flex min-h-[5.5rem] flex-col justify-between border border-dashed border-line bg-white/[0.01] p-3">
+      <div className="flex min-h-[5.5rem] flex-col justify-between border border-dashed border-line bg-surface-subtle/50 p-3">
         <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
           No credible fix yet
         </span>
@@ -71,9 +71,9 @@ function FixCard({ spot }: { spot: BlindSpot }) {
       href={`https://letterboxd.com/film/${fix.slug}/`}
       target="_blank"
       rel="noreferrer"
-      className="group flex gap-3 border border-line bg-white/[0.02] p-3 transition-colors hover:border-accent/40"
+      className="group flex gap-3 border border-line bg-surface-subtle p-3 transition-colors hover:border-accent/40"
     >
-      <div className="relative h-[4.5rem] w-12 shrink-0 overflow-hidden border border-line bg-white/[0.03]">
+      <div className="relative h-[4.5rem] w-12 shrink-0 overflow-hidden border border-line bg-surface-inset">
         {fix.posterUrl ? (
           <PosterImage
             src={fix.posterUrl}
@@ -113,6 +113,12 @@ const CARD_SPANS = [
   "md:col-span-3",
 ];
 
+function cardSpanFor(total: number, index: number): string {
+  if (total === 1) return "md:col-span-8";
+  if (total === 2) return "md:col-span-6";
+  return CARD_SPANS[index] ?? "md:col-span-4";
+}
+
 export function BlindSpotBoard({ spots }: { spots: BlindSpot[] }) {
   return (
     <section aria-labelledby="blindspots-heading">
@@ -146,7 +152,7 @@ export function BlindSpotBoard({ spots }: { spots: BlindSpot[] }) {
               ease: smoothEase,
               delay: index * 0.06,
             }}
-            className={`flex h-full flex-col border border-line bg-[#0b0b0c]/60 p-5 ${CARD_SPANS[index] ?? "md:col-span-4"}`}
+            className={`flex h-full flex-col border border-line bg-surface-base/60 p-5 ${cardSpanFor(spots.length, index)}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-accent">

@@ -8,6 +8,7 @@ import { ProfileAnalytics } from "@/lib/analytics";
 import { getProfileReport } from "@/lib/services/profileReport";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import { UsernameForm } from "@/components/UsernameForm";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ReportPageClient } from "./ReportPageClient";
 
 type ReportPageProps = {
@@ -88,17 +89,20 @@ export default async function ReportPage({
         <CinematicBackground />
 
         <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col px-5 py-6 sm:px-8 sm:py-8">
-          <Link
-            href="/"
-            className="group flex w-fit items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ivory"
-          >
-            <span className="flex h-7 w-7 items-center justify-center border border-accent/25 bg-accent/[0.07] text-sm text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
-              ←
-            </span>
-            Return to index
-          </Link>
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="group flex w-fit items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-ivory"
+            >
+              <span className="flex h-7 w-7 items-center justify-center border border-accent/25 bg-accent/[0.07] text-sm text-accent-bright transition-transform duration-300 group-hover:-translate-x-0.5">
+                ←
+              </span>
+              Return to index
+            </Link>
+            <ThemeToggle />
+          </div>
 
-          <section className="relative mt-14 border border-line bg-[#0b0b0d] px-6 py-10 sm:px-10 sm:py-14">
+          <section className="relative mt-14 border border-line bg-surface-base px-6 py-10 sm:px-10 sm:py-14">
             <div
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-px"

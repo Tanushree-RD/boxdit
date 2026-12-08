@@ -134,7 +134,7 @@ export function ProfileHero({
                     priority
                     unoptimized
                   />
-                  <span className="absolute bottom-0 left-0 bg-ink/85 px-1 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
+                  <span className="absolute bottom-0 left-0 bg-ink/85 px-1 py-0.5 font-mono text-[7px] tracking-[0.1em] text-on-media/80">
                     01
                   </span>
                 </div>
@@ -178,7 +178,7 @@ export function ProfileHero({
 
             <div className="mt-6 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="bg-[#0b0b0c] p-4 sm:p-5">
+                <div key={stat.label} className="bg-surface-base p-4 sm:p-5">
                   <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                     {stat.label}
                   </span>
@@ -210,14 +210,14 @@ export function ProfileHero({
             </div>
 
             {strip.length > 0 ? (
-              <div className="mt-3 grid grid-cols-4 gap-1.5 lg:grid-cols-3">
+              <div className="mt-3 grid grid-cols-4 gap-1.5">
                 {strip.map((film, index) => (
                   <a
                     key={`${film.slug}-${index}`}
                     href={`https://letterboxd.com/film/${film.slug}/`}
                     target="_blank"
                     rel="noreferrer"
-                    className="group relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.02]"
+                    className="group relative aspect-[2/3] overflow-hidden border border-line bg-surface-subtle"
                     title={`${film.name}${film.year ? ` (${film.year})` : ""}`}
                   >
                     <PosterImage
@@ -227,7 +227,7 @@ export function ProfileHero({
                       sizes="(max-width: 1024px) 22vw, 130px"
                       className="object-cover grayscale transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
                     />
-                    <span className="absolute left-1 top-1 bg-ink/70 px-1 font-mono text-[7px] leading-4 text-ivory/80">
+                    <span className="absolute left-1 top-1 bg-ink/70 px-1 font-mono text-[7px] leading-4 text-on-media/80">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </a>
@@ -268,7 +268,7 @@ export function ProfileHero({
               {verdict.basis.map((item) => (
                 <span
                   key={item}
-                  className="border border-line bg-white/[0.02] px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint"
+                  className="border border-line bg-surface-subtle px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-faint"
                 >
                   {item}
                 </span>

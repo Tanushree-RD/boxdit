@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 
 export default function Home() {
   return (
-    <div className="landing-theme relative min-h-screen overflow-x-clip bg-[#060607] text-ivory selection:bg-accent/25 selection:text-ivory">
+    <div className="landing-theme relative min-h-screen overflow-x-clip bg-transparent text-foreground selection:bg-accent/25 selection:text-foreground">
       <Atmosphere />
 
       <div className="relative z-10 flex min-h-screen flex-col">

@@ -95,7 +95,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
             </div>
 
             <div className="grid grid-cols-2 gap-px border border-line bg-line">
-              <div className="bg-[#0b0b0c] p-4">
+              <div className="bg-surface-base p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Mean score
                 </span>
@@ -104,7 +104,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                   <span className="ml-1 text-sm font-normal text-accent">★</span>
                 </p>
               </div>
-              <div className="bg-[#0b0b0c] p-4">
+              <div className="bg-surface-base p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Peak mode
                 </span>
@@ -141,7 +141,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                 {[25, 50, 75, 100].map((top) => (
                   <span
                     key={top}
-                    className="absolute inset-x-0 border-t border-dashed border-white/[0.04]"
+                    className="absolute inset-x-0 border-t border-dashed border-line"
                     style={{ top: `${100 - top}%` }}
                   />
                 ))}
@@ -165,7 +165,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                   >
                     {/* Tooltip */}
                     <div
-                      className={`pointer-events-none absolute -top-11 z-20 rounded-lg border border-line bg-[#0b0c0e] px-2.5 py-1.5 shadow-xl transition-all duration-200 ease-out ${
+                      className={`pointer-events-none absolute -top-11 z-20 rounded-lg border border-line bg-surface-raised px-2.5 py-1.5 shadow-xl transition-all duration-200 ease-out ${
                         isHovered
                           ? "translate-y-0 scale-100 opacity-100"
                           : "translate-y-1 scale-95 opacity-0"
@@ -186,7 +186,7 @@ export function RatingHistogram({ ratings }: RatingHistogramProps) {
                       {count > 0 ? count : ""}
                     </span>
 
-                    <div className="relative flex h-44 w-full items-end overflow-hidden rounded-t-md bg-white/[0.02] sm:h-52">
+                    <div className="relative flex h-44 w-full items-end overflow-hidden rounded-t-md bg-surface-subtle sm:h-52">
                       <motion.div
                         initial={{ height: 0 }}
                         whileInView={{ height: `${heightPercent}%` }}

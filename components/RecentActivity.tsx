@@ -116,7 +116,7 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
                 sizes="(max-width: 640px) 128px, 160px"
                 className="object-cover"
               />
-              <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
+              <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-on-media/80">
                 {leadEntry.filmYear ?? "—"}
               </span>
             </div>
@@ -179,7 +179,7 @@ export function RecentActivity({ entries, username }: RecentActivityProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: index * 0.05, ease: smoothEase }}
-                className="group flex items-start gap-4 border-b border-line p-3.5 transition-colors last:border-b-0 hover:bg-white/[0.02] sm:items-center sm:gap-6 sm:p-4"
+                className="group flex items-start gap-4 border-b border-line p-3.5 transition-colors last:border-b-0 hover:bg-surface-subtle sm:items-center sm:gap-6 sm:p-4"
               >
                 <div className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden border border-line bg-surface sm:w-16">
                   <PosterImage

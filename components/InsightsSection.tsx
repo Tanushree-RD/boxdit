@@ -41,7 +41,7 @@ export function InsightsSection({ insights }: InsightsSectionProps) {
         </p>
       </motion.div>
 
-      <div className="mt-7 grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
+      <div className="mt-7 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {insights.map((item, index) => {
           let colSpan = "lg:col-span-6";
           if (insights.length === 4) {
@@ -68,7 +68,7 @@ export function InsightsSection({ insights }: InsightsSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.7, delay: index * 0.06, ease: smoothEase }}
-              className={`group border border-line bg-[#0b0b0c]/60 p-5 transition-colors hover:border-line-strong sm:p-7 ${colSpan}`}
+              className={`group flex h-full flex-col border border-line bg-surface-base/60 p-5 transition-colors hover:border-line-strong sm:p-7 ${colSpan}`}
             >
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-line pb-3 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
                 <span className="truncate">

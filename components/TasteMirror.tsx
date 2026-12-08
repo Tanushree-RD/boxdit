@@ -39,7 +39,7 @@ function MemberAvatar({
     return (
       <div
         aria-hidden="true"
-        className="flex shrink-0 items-center justify-center border border-line bg-white/[0.04] font-sans text-lg font-medium text-ivory/70"
+        className="flex shrink-0 items-center justify-center border border-line bg-surface-subtle font-sans text-lg font-medium text-ivory/70"
         style={{ width: size, height: size }}
       >
         {initial}
@@ -63,7 +63,7 @@ function MemberAvatar({
 function SharedFilmCell({ film }: { film: SharedFilm }) {
   return (
     <div className="min-w-0">
-      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03]">
+      <div className="relative aspect-[2/3] overflow-hidden border border-line bg-surface-inset">
         {film.posterUrl ? (
           <PosterImage
             src={film.posterUrl}
@@ -108,7 +108,7 @@ function TwinCard({
   }`;
 
   return (
-    <article className="flex flex-col border border-line bg-[#0b0b0c]/70 p-5 sm:p-6">
+    <article className="flex flex-col border border-line bg-surface-base/70 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 items-center gap-3">
           <MemberAvatar src={match.avatar} name={match.displayName} />
@@ -171,7 +171,7 @@ function EmptyOverlap({ circle }: { circle: CircleAnalysis }) {
       : `None of the ${circle.responded} diaries we read share a rated film with you yet. The Mirror needs at least one common rating.`;
 
   return (
-    <div className="border border-dashed border-line bg-white/[0.01] p-6 sm:col-span-2 sm:p-8">
+    <div className="border border-dashed border-line bg-surface-subtle/50 p-6 sm:col-span-2 sm:p-8">
       <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
         No reflection yet
       </p>
@@ -201,16 +201,16 @@ function ComparisonTable({ circle }: { circle: CircleAnalysis }) {
 
   return (
     <div className="mt-6 overflow-x-auto">
-      <table className="w-full min-w-[22rem] border-collapse text-left">
+      <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-line">
             <th className="pb-2 font-mono text-[8px] font-normal uppercase tracking-[0.18em] text-faint">
               Measure
             </th>
-            <th className="pb-2 text-right font-mono text-[8px] font-normal uppercase tracking-[0.18em] text-accent/80">
+            <th className="pb-2 pl-3 text-right font-mono text-[8px] font-normal uppercase tracking-[0.18em] text-accent/80">
               You
             </th>
-            <th className="pb-2 text-right font-mono text-[8px] font-normal uppercase tracking-[0.18em] text-faint">
+            <th className="pb-2 pl-4 text-right font-mono text-[8px] font-normal uppercase tracking-[0.18em] text-faint">
               Circle
             </th>
           </tr>
@@ -219,10 +219,10 @@ function ComparisonTable({ circle }: { circle: CircleAnalysis }) {
           {rows.map((row) => (
             <tr key={row.label} className="border-b border-line last:border-0">
               <td className="py-3 text-sm text-muted">{row.label}</td>
-              <td className="py-3 text-right font-mono text-xs text-ivory/90">
+              <td className="whitespace-nowrap py-3 pl-3 text-right font-mono text-xs text-ivory/90">
                 {row.you}
               </td>
-              <td className="py-3 text-right font-mono text-xs text-ivory/70">
+              <td className="whitespace-nowrap py-3 pl-4 text-right font-mono text-xs text-ivory/70">
                 {row.circle}
               </td>
             </tr>
@@ -279,7 +279,7 @@ export function TasteMirror({ circle }: { circle: CircleAnalysis }) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: 0.7, ease: smoothEase }}
-        className="mt-8 border border-line bg-white/[0.015] p-5 sm:p-6"
+        className="mt-8 border border-line bg-surface-subtle/70 p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">

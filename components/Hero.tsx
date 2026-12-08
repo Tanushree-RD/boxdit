@@ -17,26 +17,32 @@ const fadeUp = {
   }),
 };
 
+const stops = [
+  { index: "01", label: "Find your double" },
+  { index: "02", label: "Read the map" },
+  { index: "03", label: "Share the sheet" },
+];
+
 export function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden px-5 pb-10 pt-28 sm:px-8 sm:pt-36 lg:pt-40">
-      <div className="mx-auto grid min-h-[calc(100svh-10rem)] w-full max-w-7xl items-center gap-8 lg:grid-cols-[0.96fr_1.04fr] lg:gap-4">
+    <section className="relative overflow-hidden px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pt-30">
+      <div className="mx-auto grid min-h-[calc(100svh-11.5rem)] w-full max-w-7xl items-center gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:gap-2">
         <div className="relative z-10 order-1 min-w-0">
           <motion.div
             custom={0}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="flex flex-wrap items-center gap-2.5 font-mono text-[9px] uppercase tracking-[0.2em] text-white/55"
+            className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-faint"
           >
             <span className="relative flex h-1.5 w-1.5 items-center justify-center">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            <span className="text-accent-bright">The Mirror &amp; The Map</span>
-            <span aria-hidden="true" className="text-white/20">
+            <span className="text-accent">The Mirror &amp; The Map</span>
+            <span aria-hidden="true" className="text-foreground/20">
               /
             </span>
             <span>For Letterboxd</span>
@@ -47,11 +53,15 @@ export function Hero() {
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="mt-7 max-w-[min(13ch,100%)] text-[clamp(3rem,7.4vw,6.8rem)] font-medium leading-[0.86] tracking-[-0.065em] text-ivory"
+            className="mt-6 max-w-[min(13ch,100%)] text-[clamp(3.1rem,7.2vw,6.6rem)] font-medium leading-[0.87] tracking-[-0.065em] text-foreground"
           >
-            Your taste,
+            Your{" "}
+            <span className="font-display font-light italic tracking-[-0.035em] text-accent">
+              taste
+            </span>
+            ,
             <br />
-            <span className="text-accent">from the outside.</span>
+            from the outside.
           </motion.h1>
 
           <motion.p
@@ -59,9 +69,10 @@ export function Hero() {
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="mt-7 max-w-md text-pretty text-base leading-relaxed text-muted sm:text-lg"
+            className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-muted sm:text-[17px]"
           >
-            A mirror for your ratings. A map for what you&apos;ve missed.
+            A mirror for your ratings. A map for what you&apos;ve missed. Drawn
+            from the films Letterboxd rates highest.
           </motion.p>
 
           <motion.div
@@ -69,9 +80,28 @@ export function Hero() {
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="mt-8 max-w-xl"
+            className="mt-7 max-w-xl"
           >
             <UsernameForm />
+          </motion.div>
+
+          <motion.div
+            custom={4}
+            initial={reduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={fadeUp}
+            className="mt-8 grid max-w-xl grid-cols-3 gap-px border-y border-line bg-line/60"
+          >
+            {stops.map((stop) => (
+              <div key={stop.index} className="bg-background/70 px-2 py-3 sm:px-3">
+                <span className="font-mono text-[8px] tracking-[0.1em] text-accent">
+                  {stop.index}
+                </span>
+                <p className="mt-1.5 text-[10px] leading-tight text-muted sm:text-[11px]">
+                  {stop.label}
+                </p>
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -89,12 +119,21 @@ export function Hero() {
         initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
-        className="mx-auto mt-8 flex w-full max-w-7xl items-center justify-between border-t border-white/[0.06] pt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-white/45 sm:mt-10"
+        className="mx-auto mt-8 flex w-full max-w-7xl items-center justify-between border-t border-line pt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-faint sm:mt-10"
       >
-        <span>Scroll to explore</span>
+        <span className="flex items-center gap-2.5">
+          <span className="relative flex h-4 w-4 items-center justify-center rounded-full border border-line">
+            <span className="h-1 w-1 animate-pulse rounded-full bg-accent" />
+          </span>
+          Scroll to explore
+        </span>
+        <span className="hidden items-center gap-2 sm:flex">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+          Film 01 / 03
+        </span>
         <span className="flex items-center gap-2">
-          <span className="h-px w-10 bg-gradient-to-r from-accent to-transparent" />
-          01 — 03
+          <span className="h-px w-6 bg-accent/50" />
+          The canon
         </span>
       </motion.div>
     </section>

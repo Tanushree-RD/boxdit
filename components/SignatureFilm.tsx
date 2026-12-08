@@ -33,7 +33,7 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
           transition={{ duration: 0.8, ease: smoothEase }}
           className="relative mx-auto w-full max-w-[18rem] lg:mx-0"
         >
-          <div className="relative aspect-[2/3] overflow-hidden border border-line bg-white/[0.03]">
+          <div className="relative aspect-[2/3] overflow-hidden border border-line bg-surface-inset">
             {film.posterUrl ? (
               <PosterImage
                 src={film.posterUrl}
@@ -47,12 +47,12 @@ export function SignatureFilm({ film }: { film: SignatureFilmData }) {
                 {film.title}
               </span>
             )}
-            <span className="absolute left-2 top-2 bg-ink/75 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.1em] text-ivory/80">
+            <span className="absolute left-2 top-2 bg-ink/75 px-1.5 py-0.5 font-mono text-[8px] tracking-[0.1em] text-on-media/80">
               Frame 01
             </span>
           </div>
 
-          <div className="absolute -bottom-4 -right-3 border border-line bg-[#0b0b0c] px-4 py-2">
+          <div className="absolute -bottom-4 -right-3 border border-line bg-surface-base px-4 py-2">
             <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
               you
             </span>

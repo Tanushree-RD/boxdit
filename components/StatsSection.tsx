@@ -58,7 +58,7 @@ export function StatsSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.7, ease: smoothEase }}
-            className="border border-line bg-[#0b0b0c] p-6 sm:p-8 lg:col-span-5"
+            className="border border-line bg-surface-base p-6 sm:p-8 lg:col-span-5"
           >
             <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
               Titles catalogued
@@ -144,7 +144,7 @@ export function StatsSection({
             transition={{ duration: 0.7, ease: smoothEase }}
             className="space-y-6 lg:col-span-5"
           >
-            <div className="border border-line bg-[#0b0b0c] p-6">
+            <div className="border border-line bg-surface-base p-6">
               <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-faint">
                 Defining era
               </span>
@@ -159,7 +159,7 @@ export function StatsSection({
             </div>
 
             <div className="grid grid-cols-2 gap-px border border-line bg-line">
-              <div className="bg-[#0b0b0c] p-4">
+              <div className="bg-surface-base p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Mean year
                 </span>
@@ -167,7 +167,7 @@ export function StatsSection({
                   {releaseYears.averageReleaseYear || "—"}
                 </p>
               </div>
-              <div className="bg-[#0b0b0c] p-4">
+              <div className="bg-surface-base p-4">
                 <span className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
                   Peak year
                 </span>
@@ -260,7 +260,7 @@ export function StatsSection({
               {topGenres.map((genre, index) => (
                 <div
                   key={genre.genre}
-                  className="group flex items-center justify-between border-b border-line px-1 py-2.5 transition-colors hover:bg-white/[0.025]"
+                  className="group flex items-center justify-between border-b border-line px-1 py-2.5 transition-colors hover:bg-surface-subtle"
                 >
                   <span className="flex items-center gap-3 text-sm text-ivory/75 transition-colors group-hover:text-ivory">
                     <span className="font-mono text-[9px] text-accent/60">
@@ -300,7 +300,7 @@ export function StatsSection({
               {topActors.map((actor, index) => (
                 <div
                   key={actor.name}
-                  className="group flex items-center justify-between border-b border-line px-1 py-2.5 transition-colors hover:bg-white/[0.025]"
+                  className="group flex items-center justify-between border-b border-line px-1 py-2.5 transition-colors hover:bg-surface-subtle"
                 >
                   <span className="flex items-center gap-3 text-sm text-ivory/75 transition-colors group-hover:text-ivory">
                     <span className="font-mono text-[9px] text-accent/60">

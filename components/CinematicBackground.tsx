@@ -4,21 +4,20 @@ export function CinematicBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-0 select-none overflow-hidden"
     >
-      {/* Neutral darkroom vignette, no colored light leaks */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 90% 55% at 50% -8%, rgba(246,241,231,0.045) 0%, rgba(246,241,231,0.012) 40%, transparent 72%)",
+            "radial-gradient(ellipse 90% 55% at 50% -8%, var(--body-glow) 0%, transparent 72%), radial-gradient(ellipse 55% 40% at 92% 2%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 68%)",
         }}
       />
 
-      {/* Faint contact-sheet rule, aligned to the page edges */}
-      <div
-        className="absolute inset-y-0 left-[8%] right-[8%] hidden border-x border-white/[0.025] lg:block"
-      />
+      {/* Faint contact-sheet rule, aligned to the page container edges */}
+      <div className="absolute inset-0 mx-auto hidden h-full w-full max-w-6xl px-5 sm:px-8 lg:block">
+        <div className="h-full w-full border-x border-line/45" />
+      </div>
 
       {/* Film grain */}
       <div className="film-grain absolute inset-0 opacity-70" />
@@ -27,7 +26,8 @@ export function CinematicBackground() {
       <div
         className="absolute inset-x-0 bottom-0 h-64"
         style={{
-          background: "linear-gradient(180deg, transparent 0%, #060607 100%)",
+          background:
+            "linear-gradient(180deg, transparent 0%, var(--background) 100%)",
         }}
       />
     </div>

@@ -30,14 +30,14 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
   };
 
   return (
-    <div className="w-full max-w-xl min-w-0">
+    <div className="w-full min-w-0 max-w-xl">
       <form
         id={formId}
         onSubmit={handleSubmit}
         className={`group relative flex items-center gap-1 rounded-full border p-1.5 pl-4 transition-all duration-300 sm:pl-5 ${
           isFocused
-            ? "border-accent/55 bg-white/[0.06] shadow-[0_0_0_1px_var(--accent),0_24px_70px_-24px_var(--glow)]"
-            : "border-white/12 bg-white/[0.035] hover:border-white/20"
+            ? "border-accent/55 bg-surface-raised shadow-[0_0_0_1px_var(--accent),0_24px_70px_-24px_var(--glow)]"
+            : "border-line bg-surface-subtle hover:border-line-strong"
         } backdrop-blur-xl`}
       >
         <svg
@@ -46,16 +46,16 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="h-4 w-4 shrink-0 text-white/35 transition-colors group-focus-within:text-accent"
+          className="h-4 w-4 shrink-0 text-faint transition-colors group-focus-within:text-accent"
         >
           <circle cx="11" cy="11" r="6.5" />
           <path d="m16 16 4.5 4.5" strokeLinecap="round" />
         </svg>
 
-        <span className="hidden pl-1 font-mono text-[11px] text-white/40 sm:inline">
+        <span className="hidden pl-1 font-mono text-[11px] text-faint sm:inline">
           letterboxd.com/
         </span>
-        <span className="pl-0.5 font-mono text-[11px] text-white/40 sm:hidden">
+        <span className="pl-0.5 font-mono text-[11px] text-faint sm:hidden">
           @
         </span>
 
@@ -72,7 +72,7 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
           autoCapitalize="none"
           spellCheck="false"
           aria-label="Letterboxd username"
-          className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-ivory placeholder:text-white/40 focus:outline-none disabled:opacity-40 sm:text-[15px]"
+          className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-foreground placeholder:text-faint focus:outline-none disabled:opacity-40 sm:text-[15px]"
         />
 
         <button
@@ -114,26 +114,28 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
         </button>
       </form>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
-        <span>Public profiles only</span>
-        <span aria-hidden="true" className="hidden sm:inline">
-          ·
-        </span>
-        <span className="hidden sm:inline">No sign-in</span>
-        <span className="ml-auto hidden items-center gap-1.5 sm:flex">
-          Try
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-2 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
+        <div className="flex items-center gap-3">
+          <span>Public profiles only</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
+          <span className="hidden sm:inline">No sign-in</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span>Try</span>
           {SAMPLE_USERS.map((sample) => (
             <button
               key={sample}
               type="button"
               onClick={() => handleQuickFill(sample)}
               disabled={isLoading}
-              className="cursor-pointer rounded-full border border-white/10 px-2 py-0.5 text-white/55 transition-colors hover:border-accent/40 hover:text-accent-bright disabled:opacity-40"
+              className="cursor-pointer rounded-full border border-line px-2 py-0.5 text-muted transition-colors hover:border-accent/40 hover:text-accent-bright disabled:opacity-40"
             >
               @{sample}
             </button>
           ))}
-        </span>
+        </div>
       </div>
     </div>
   );

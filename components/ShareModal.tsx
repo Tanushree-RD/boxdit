@@ -158,7 +158,7 @@ export function ShareModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 14 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto border border-line bg-[#0b0b0d] p-5 shadow-[0_50px_120px_-40px_rgba(0,0,0,1)] sm:p-6"
+            className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto border border-line bg-surface-base p-5 shadow-[0_50px_120px_-40px_rgba(0,0,0,1)] sm:p-6"
           >
             <button
               ref={closeButtonRef}
@@ -195,7 +195,7 @@ export function ShareModal({
               </p>
             </div>
 
-            <div className="mt-5 flex justify-center border border-line bg-[#060607] p-2">
+            <div className="mt-5 flex justify-center border border-line bg-ink p-2">
               <Image
                 src={imageUrl}
                 alt={`9:16 share card for ${displayName}`}

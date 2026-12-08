@@ -2,20 +2,32 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { label: "Mirror", href: "#mirror" },
-  { label: "Map", href: "#map" },
-  { label: "Sheet", href: "#sheet" },
+  { label: "Mirror", href: "#mirror", index: "01" },
+  { label: "Map", href: "#map", index: "02" },
+  { label: "Sheet", href: "#sheet", index: "03" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
+    const handleScroll = () => setScrolled(window.scrollY > 20);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -29,44 +41,52 @@ export function Navbar() {
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
     >
       <div
-        className={`mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 rounded-full border px-3 transition-all duration-500 sm:px-4 ${
+        className={`relative mx-auto flex h-[3.65rem] w-full max-w-7xl items-center justify-between gap-3 rounded-[1.15rem] border px-2.5 transition-all duration-500 sm:px-3.5 ${
           scrolled || open
-            ? "border-white/10 bg-[#09090a]/80 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
+            ? "border-line bg-[var(--glass-bg)] shadow-[0_24px_70px_-38px_rgba(0,0,0,0.65)] backdrop-blur-2xl"
             : "border-transparent bg-transparent"
         }`}
       >
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="group flex items-center gap-2.5"
+          className="group flex shrink-0 items-center gap-2.5"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-accent/10">
-            <span className="absolute inset-0 rounded-full bg-accent/25 blur-md" />
-            <span className="relative font-sans text-sm font-semibold text-accent-bright">
-              B
-            </span>
+          <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-[0.55rem] border border-foreground/10 bg-foreground font-display text-[1.05rem] italic leading-none text-background shadow-[0_1px_0_rgba(255,255,255,0.16)_inset] transition-transform duration-500 group-hover:-rotate-6">
+            B
+            <span className="absolute right-1 top-1 h-1 w-1 rounded-full bg-accent" />
           </span>
-          <span className="font-sans text-[12px] font-semibold uppercase tracking-[0.34em] text-ivory">
-            Boxdit
+          <span className="flex flex-col">
+            <span className="text-[11px] font-semibold uppercase leading-none tracking-[0.3em] text-foreground">
+              Boxdit
+            </span>
+            <span className="mt-1 hidden font-mono text-[7px] uppercase tracking-[0.2em] text-faint sm:block">
+              Film analysis
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 rounded-full border border-line/80 bg-surface-subtle p-1 md:flex">
           {navItems.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className="rounded-full px-4 py-2 text-[12px] text-muted transition-colors duration-300 hover:bg-white/[0.05] hover:text-ivory"
+              className="group flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-muted transition-colors duration-300 hover:bg-surface-raised hover:text-foreground"
             >
+              <span className="font-mono text-[7px] tracking-[0.08em] text-faint transition-colors group-hover:text-accent">
+                {item.index}
+              </span>
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
+
           <a
             href="#launch"
-            className="btn-editorial btn-editorial-primary hidden h-9 px-4 text-[9px] tracking-[0.18em] sm:inline-flex"
+            className="btn-editorial btn-editorial-primary hidden h-9 px-4 text-[9px] tracking-[0.16em] sm:inline-flex"
           >
             Scan profile
             <span aria-hidden="true">→</span>
@@ -77,7 +97,7 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ivory transition-colors hover:border-accent/40 hover:bg-accent/10 md:hidden"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line text-foreground transition-colors hover:border-accent/40 hover:bg-accent/10 md:hidden"
           >
             <span className="relative flex h-3.5 w-4 flex-col justify-between">
               <span
@@ -98,6 +118,14 @@ export function Navbar() {
             </span>
           </button>
         </div>
+
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className={`pointer-events-none absolute inset-x-3 bottom-0 h-px origin-left bg-gradient-to-r from-accent via-accent/40 to-transparent transition-opacity duration-300 ${
+            scrolled ? "opacity-80" : "opacity-0"
+          }`}
+        />
       </div>
 
       <AnimatePresence initial={false}>
@@ -107,26 +135,40 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-[#09090a]/90 backdrop-blur-2xl md:hidden"
+            className="mx-auto mt-2 max-w-7xl overflow-hidden rounded-[1.15rem] border border-line bg-[var(--glass-bg)] shadow-[0_30px_80px_-45px_rgba(0,0,0,0.7)] backdrop-blur-2xl md:hidden"
           >
-            <nav className="flex flex-col gap-1 p-3">
+            <nav className="flex flex-col p-2">
               {navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-ivory"
+                  className="group flex items-center justify-between rounded-xl px-4 py-3.5 text-sm text-muted transition-colors hover:bg-surface-subtle hover:text-foreground"
                 >
-                  {item.label}
+                  <span className="flex items-center gap-3">
+                    <span className="font-mono text-[8px] text-accent">
+                      {item.index}
+                    </span>
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-faint transition-transform duration-300 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
                 </a>
               ))}
-              <a
-                href="#launch"
-                onClick={() => setOpen(false)}
-                className="btn-editorial btn-editorial-primary mt-2 h-10 w-full text-[9px] tracking-[0.2em]"
-              >
-                Scan your profile →
-              </a>
+
+              <div className="mt-1 border-t border-line p-1 pt-3">
+                <a
+                  href="#launch"
+                  onClick={() => setOpen(false)}
+                  className="btn-editorial btn-editorial-primary h-10 w-full text-[9px] tracking-[0.18em]"
+                >
+                  Scan your profile →
+                </a>
+              </div>
             </nav>
           </motion.div>
         )}

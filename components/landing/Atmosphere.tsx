@@ -63,6 +63,8 @@ export function Atmosphere() {
         return;
       }
       context.clearRect(0, 0, width, height);
+      const isLight =
+        document.documentElement.dataset.theme === "light";
 
       for (const mote of motes) {
         if (!reduceMotion) {
@@ -78,7 +80,9 @@ export function Atmosphere() {
 
         context.beginPath();
         context.arc(mote.x, mote.y, mote.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(255, 221, 201, ${mote.alpha})`;
+        context.fillStyle = isLight
+          ? `rgba(60, 42, 24, ${mote.alpha * 0.42})`
+          : `rgba(255, 221, 201, ${mote.alpha})`;
         context.fill();
       }
 
@@ -126,12 +130,21 @@ export function Atmosphere() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 45% at 70% 8%, rgba(255,120,72,0.10) 0%, transparent 65%), radial-gradient(ellipse 55% 40% at 18% 35%, rgba(120,150,190,0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 70% 45% at 70% 8%, var(--glow) 0%, transparent 65%), radial-gradient(ellipse 55% 40% at 18% 35%, rgba(120,150,190,0.06) 0%, transparent 70%)",
         }}
       />
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-80" />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 h-full w-full opacity-80"
+      />
       <div className="film-grain absolute inset-0 opacity-60" />
-      <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-[#060607] via-[#060607]/70 to-transparent" />
+      <div
+        className="absolute inset-x-0 bottom-0 h-72"
+        style={{
+          background:
+            "linear-gradient(180deg, transparent 0%, var(--background) 100%)",
+        }}
+      />
     </div>
   );
 }
