@@ -220,7 +220,7 @@ export function PosterDeck() {
                 ★
               </span>
             </p>
-            <p className="mt-1.5 max-w-[11rem] truncate font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
+            <p className="mt-1.5 max-w-[14rem] truncate font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
               {centreFilm.title}
             </p>
           </div>

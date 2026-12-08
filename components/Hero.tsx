@@ -80,7 +80,7 @@ export function Hero() {
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="mt-7 max-w-xl"
+            className="mt-7 max-w-md"
           >
             <UsernameForm />
           </motion.div>
@@ -90,7 +90,7 @@ export function Hero() {
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="mt-8 grid max-w-xl grid-cols-3 gap-px border-y border-line bg-line/60"
+            className="mt-8 grid max-w-md grid-cols-3 gap-px border-y border-line bg-line/60"
           >
             {stops.map((stop) => (
               <div key={stop.index} className="bg-background/70 px-2 py-3 sm:px-3">

@@ -334,7 +334,7 @@ export function FinalCta() {
           <p className="mt-5 text-base text-muted">
             Public profile in. Mirror, map and sheet out.
           </p>
-          <div className="mx-auto mt-8 max-w-xl text-left">
+          <div className="mx-auto mt-8 max-w-md text-left">
             <UsernameForm formId="start" />
           </div>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">

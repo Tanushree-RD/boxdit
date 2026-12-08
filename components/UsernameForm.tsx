@@ -30,11 +30,11 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
   };
 
   return (
-    <div className="w-full min-w-0 max-w-xl">
+    <div className="w-full min-w-0 max-w-md">
       <form
         id={formId}
         onSubmit={handleSubmit}
-        className={`group relative flex items-center gap-1 rounded-full border p-1.5 pl-4 transition-all duration-300 sm:pl-5 ${
+        className={`group relative flex items-center gap-1 rounded-full border p-1 pl-3.5 transition-all duration-300 sm:pl-4 ${
           isFocused
             ? "border-accent/60 bg-surface-raised shadow-[0_24px_70px_-24px_var(--glow)]"
             : "border-line bg-surface-subtle hover:border-line-strong"
@@ -46,13 +46,13 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="h-4 w-4 shrink-0 text-faint transition-colors group-focus-within:text-accent"
+          className="h-3.5 w-3.5 shrink-0 text-faint transition-colors group-focus-within:text-accent"
         >
           <circle cx="11" cy="11" r="6.5" />
           <path d="m16 16 4.5 4.5" strokeLinecap="round" />
         </svg>
 
-        <span className="hidden pl-1 font-mono text-[11px] text-faint sm:inline">
+        <span className="hidden pl-0.5 font-mono text-[11px] text-faint sm:inline">
           letterboxd.com/
         </span>
         <span className="pl-0.5 font-mono text-[11px] text-faint sm:hidden">
@@ -72,13 +72,13 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
           autoCapitalize="none"
           spellCheck="false"
           aria-label="Letterboxd username"
-          className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-foreground placeholder:text-faint focus:outline-none focus-visible:outline-none disabled:opacity-40 sm:text-[15px]"
+          className="h-9 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-[13px] tracking-tight text-foreground placeholder:text-faint focus:outline-none focus-visible:outline-none disabled:opacity-40"
         />
 
         <button
           type="submit"
           disabled={!username.trim() || isLoading}
-          className="btn-editorial btn-editorial-primary h-10 shrink-0 cursor-pointer rounded-full px-4 text-[9px] tracking-[0.16em] sm:px-5"
+          className="btn-editorial btn-editorial-primary h-8 shrink-0 cursor-pointer rounded-full px-3.5 text-[9px] tracking-[0.15em] sm:h-9 sm:px-4"
         >
           {isLoading ? (
             <span className="inline-flex items-center gap-2">
