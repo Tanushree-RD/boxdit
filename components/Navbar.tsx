@@ -42,11 +42,10 @@ export function Navbar() {
             className="group flex items-center gap-3"
             onClick={() => setOpen(false)}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/25 via-accent/10 to-transparent">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/[0.07]">
               <span className="font-display text-lg italic leading-none text-accent-bright">
                 B
               </span>
-              <span className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-ivory">

@@ -8,13 +8,10 @@ export function Footer() {
         <div className="surface-card relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-12">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full blur-[90px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(232,181,111,0.20) 0%, transparent 68%)",
-            }}
+            className="pointer-events-none absolute -right-12 -top-20 h-32 w-32 rounded-full blur-[40px]"
+            style={{ background: "linear-gradient(135deg, #6f6a60 0%, transparent 70%)" }}
           />
-          <div className="dot-grid pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_80%_20%,black,transparent_65%)]" />
+          <div className="dot-grid pointer-events-none absolute inset-0 opacity-10 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -22,25 +19,24 @@ export function Footer() {
                 The archives are open
               </span>
               <h2 className="mt-5 max-w-2xl text-balance font-display text-3xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
-                Your films already say something{" "}
-                <span className="text-gradient-warm italic">about you.</span>
+                Your films already say something
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                Turn a public Letterboxd profile into a cinematic dossier in
-                seconds. No account, no clutter, just the shape of your taste.
+                A quiet, rigorous lens on cinematic taste. Built for people who
+                take films personally.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#launch"
-                className="btn-editorial btn-editorial-primary h-11 px-6 text-[10px] tracking-[0.18em]"
+                className="btn-editorial btn-editorial-primary h-11 px-6 text-[10px] uppercase tracking-[0.18em]"
               >
                 Create your dossier
                 <span aria-hidden="true">→</span>
               </a>
               <Link
-                href="/report/karsten"
+                href="/report/da7e"
                 className="btn-editorial btn-editorial-ghost h-11 px-5 text-[10px] tracking-[0.16em]"
               >
                 View a specimen
@@ -53,7 +49,7 @@ export function Footer() {
         <div className="mt-14 grid gap-10 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-gradient-to-br from-accent/25 via-accent/10 to-transparent font-display text-lg italic text-accent-bright">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-surface font-display text-lg italic text-accent-bright">
                 B
               </span>
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-ivory">
@@ -61,11 +57,10 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              A quiet, rigorous lens on cinematic taste. Built for people who
-              take films personally.
+              Independent · Not affiliated with Letterboxd
             </p>
             <p className="mt-5 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-              Independent · Not affiliated with Letterboxd
+              Data belongs to its owners
             </p>
           </div>
 
@@ -110,8 +105,7 @@ export function Footer() {
               Source ↗
             </a>
             <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-              <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-sage" />
-              Archive live
+              <span className="h-1.5 w-1.5 bg-surface" /> Archive live
             </span>
           </div>
         </div>
