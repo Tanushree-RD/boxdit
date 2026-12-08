@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
-  title: "BOXDIT — Your Letterboxd, beautifully understood",
+  title: "BOXDIT — The Mirror & The Map for your Letterboxd",
   description:
-    "Turn your public Letterboxd profile into a designed cinematic dossier. Rating curves, era maps, auteur allegiances, and the shape of your taste.",
+    "Turn your public Letterboxd profile into a contact sheet: your closest taste twin, your signature film, the blind spots worth chasing, and a 9:16 share image.",
 };
 
 export const viewport: Viewport = {

@@ -52,7 +52,7 @@ export function Navbar() {
                 Boxdit
               </span>
               <span className="mt-1 hidden whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.24em] text-faint lg:block">
-                Cinematic taste intelligence
+                The Mirror &amp; The Map
               </span>
             </span>
           </Link>
@@ -83,7 +83,7 @@ export function Navbar() {
                 href="#launch"
                 className="btn-editorial btn-editorial-primary h-9 px-4 text-[9px] tracking-[0.18em]"
               >
-                <span>Create dossier</span>
+                <span>Create sheet</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -142,7 +142,7 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className="btn-editorial btn-editorial-primary mt-2 h-10 w-full text-[9px] tracking-[0.2em]"
                 >
-                  Create your dossier →
+                  Create your sheet →
                 </a>
               </nav>
             </motion.div>

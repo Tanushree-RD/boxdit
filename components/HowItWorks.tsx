@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 const steps = [
   {
     number: "01",
-    phase: "Ingestion",
+    phase: "Read",
     title: "Enter a public handle",
     description:
       "Type your Letterboxd username. No passwords, credentials, or third-party permissions required — just the profile you already share.",
@@ -14,19 +14,19 @@ const steps = [
   },
   {
     number: "02",
-    phase: "Reconstruction",
-    title: "We read the ledger",
+    phase: "Compute",
+    title: "We read the library",
     description:
-      "Your ratings, release years, diary timestamps, genres, and recurring collaborators are gathered into one coherent archive.",
-    meta: "Seconds, not hours",
+      "Your ratings, diary, watchlist, release years, genres and the people you follow are gathered into one archive, then sampled for film metadata.",
+    meta: "Deterministic sample",
     icon: "scan",
   },
   {
     number: "03",
-    phase: "Accreditation",
-    title: "Your dossier is composed",
+    phase: "Compose",
+    title: "Your sheet is made",
     description:
-      "Explore a designed portrait of your taste — archetype, rating curve, era map, canonical pillars, and a credential built to share.",
+      "The Mirror names your closest twin and your circle canon. The Map finds your signature film and the gaps around it. Then the sheet is yours to keep and share.",
     meta: "Yours to keep",
     icon: "spark",
   },
@@ -105,8 +105,8 @@ export function HowItWorks() {
             custom={1}
             className="max-w-2xl text-balance font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl md:text-6xl"
           >
-            From watchlist to{" "}
-            <span className="text-gradient-warm italic">portrait.</span>
+            From ratings to{" "}
+            <span className="text-gradient-warm italic">a sheet.</span>
           </motion.h2>
         </div>
         <motion.p
@@ -114,8 +114,9 @@ export function HowItWorks() {
           custom={2}
           className="max-w-sm text-sm leading-relaxed text-muted lg:pb-1"
         >
-          Three transparent stages turn an ordinary profile into an editorial
-          artifact. Nothing hidden, nothing stored.
+          Three transparent stages turn a public profile into a shareable
+          sheet. Reports are cached briefly so repeat views stay fast; every
+          claim still points back to the page it came from.
         </motion.p>
       </motion.div>
 
@@ -200,7 +201,7 @@ export function HowItWorks() {
           </p>
         </div>
         <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-          Data fetched live from Letterboxd
+          Read from public Letterboxd pages
         </span>
       </motion.div>
     </section>

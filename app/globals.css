@@ -5,7 +5,7 @@
   --foreground: #f2eee5;
 
   --muted: rgba(242, 238, 229, 0.62);
-  --faint: rgba(242, 238, 229, 0.36);
+  --faint: rgba(242, 238, 229, 0.52);
 
   --surface-base: #0d0e10;
   --surface-raised: #131418;
@@ -312,6 +312,13 @@ a {
 .btn-editorial:hover:not(:disabled),
 .btn-base:hover:not(:disabled) {
   transform: translateY(-1px);
+}
+
+/* Buttons opt out of the default outline, so restore a visible keyboard ring. */
+.btn-editorial:focus-visible,
+.btn-base:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
 }
 
 .btn-editorial:active:not(:disabled),

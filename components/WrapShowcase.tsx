@@ -16,6 +16,29 @@ const fadeUp = {
   }),
 };
 
+const frames = [
+  {
+    number: "01",
+    label: "Cover",
+    note: "Verdict and rating",
+  },
+  {
+    number: "02",
+    label: "Mirror",
+    note: "Twin and circle canon",
+  },
+  {
+    number: "03",
+    label: "Signature",
+    note: "The film that is you",
+  },
+  {
+    number: "04",
+    label: "Blind spot",
+    note: "The gap worth fixing",
+  },
+];
+
 export function WrapShowcase() {
   return (
     <section
@@ -32,7 +55,7 @@ export function WrapShowcase() {
         <div>
           <motion.div variants={fadeUp} custom={0} className="mb-5">
             <span className="eyebrow eyebrow-dot eyebrow-accent">
-              02 / Specimen artifact
+              02 / The specimen
             </span>
           </motion.div>
           <motion.h2
@@ -40,8 +63,7 @@ export function WrapShowcase() {
             custom={1}
             className="max-w-2xl text-balance font-display text-4xl font-light leading-[0.98] tracking-tight text-ivory sm:text-5xl md:text-6xl"
           >
-            A portrait of your taste,{" "}
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">worth keeping.</span>
+            A contact sheet, not a score.
           </motion.h2>
         </div>
         <motion.p
@@ -49,98 +71,115 @@ export function WrapShowcase() {
           custom={2}
           className="max-w-sm text-sm leading-relaxed text-muted lg:pb-1"
         >
-          A contact sheet built from your public Letterboxd profile — the cover,
-          the closest taste twin, the signature film, and the gaps worth chasing.
+          A real report, built from a public Letterboxd library. The layout is
+          the same for everyone; the posters, the accent and the verdict are
+          yours.
         </motion.p>
       </motion.div>
 
-      {/* Cover / verdict snapshot */}
+      {/* Specimen sheet */}
       <motion.div
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
         variants={fadeUp}
         custom={3}
-        className="surface-card relative overflow-hidden rounded-[1.75rem] p-6 sm:p-8"
+        className="surface-card relative overflow-hidden rounded-[1.75rem] p-5 sm:p-8"
       >
-        <div className="absolute inset-0">
-          <div
-            className="pointer-events-none absolute -right-20 -top-20 h-[20rem] w-[20rem] rounded-full blur-[60px]"
-            style={{ background: "linear-gradient(135deg, #c6bca9 0%, transparent 70%)" }}
-          />
-          <div
-            className="pointer-events-none absolute inset-0 rounded-[1.75rem] border border-line bg-white/[0.02]"
-          />
-        </div>
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-[0.07]" />
 
-        <div className="relative grid gap-2 sm:grid-cols-3 sm:grid-cols-4">
-          {/* Verdigris placeholder for cover poster */}
-          <div className="relative aspect-[2/3] shrink-0 overflow-hidden bg-surface sm:h-32 sm:w-40">
-            <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
-              01
-            </span>
+        <div className="relative">
+          {/* Sheet header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-faint">
+                Live specimen
+              </span>
+              <span className="h-1 w-1 rounded-full bg-accent" />
+              <span className="font-mono text-[10px] tracking-[0.08em] text-ivory">
+                @da7e
+              </span>
+            </div>
+            <Link
+              href="/report/da7e"
+              className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent-bright"
+            >
+              Open the report ↗
+            </Link>
           </div>
 
-          {/* Twin placeholder */}
-          <div className="relative aspect-[2/3] shrink-0 overflow-hidden bg-surface sm:h-32 sm:w-40">
-            <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
-              02
-            </span>
+          {/* Four-frame contact sheet */}
+          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+            {frames.map((frame, index) => (
+              <figure key={frame.number} className="min-w-0">
+                <div
+                  className="relative aspect-[2/3] overflow-hidden rounded-sm border border-line"
+                  style={{
+                    background:
+                      index % 2 === 0
+                        ? "linear-gradient(155deg, #141518 0%, #0b0c0e 72%)"
+                        : "linear-gradient(155deg, #111316 0%, #0a0b0d 72%)",
+                  }}
+                >
+                  <span className="absolute left-2 top-2 font-mono text-[8px] tracking-[0.14em] text-faint">
+                    {frame.number}
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 border-t border-line/60 bg-[#08090a]/85 px-2 py-1.5 font-mono text-[8px] uppercase tracking-[0.14em] text-muted">
+                    {frame.label}
+                  </span>
+                </div>
+                <figcaption className="mt-2 font-mono text-[8px] uppercase leading-relaxed tracking-[0.12em] text-faint">
+                  {frame.note}
+                </figcaption>
+              </figure>
+            ))}
           </div>
 
-          {/* Signature placeholder */}
-          <div className="relative aspect-[2/3] shrink-0 overflow-hidden bg-surface sm:h-32 sm:w-40">
-            <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
-              03
-            </span>
+          {/* Explanation */}
+          <div className="mt-8 grid gap-6 border-t border-line pt-6 md:grid-cols-2">
+            <div>
+              <h3 className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+                The Mirror
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Your closest twin, your opposite, and the films your circle
+                shares that are still missing from your diary — all computed
+                from ratings you both made.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-mono text-[9px] uppercase tracking-[0.18em] text-accent">
+                The Map
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                A signature film you actually rated, with reasons you can check.
+                Beside it, the blind spots: a decade, a language, a director
+                your library keeps avoiding.
+              </p>
+            </div>
           </div>
 
-          {/* Blind spot placeholder */}
-          <div className="relative aspect-[2/3] shrink-0 overflow-hidden bg-surface sm:h-32 sm:w-40">
-            <span className="absolute left-1.5 top-1.5 bg-ink/75 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-ivory/80">
-              04
+          {/* Actions */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href="/report/da7e"
+              className="btn-editorial btn-editorial-primary h-10 px-5 text-[9px] uppercase tracking-[0.18em]"
+            >
+              Open the live specimen
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/report/nalyd"
+              className="btn-editorial btn-editorial-ghost h-10 px-4 text-[9px] uppercase tracking-[0.16em]"
+            >
+              Another profile
+            </Link>
+            <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-faint">
+              Placeholder frames — posters load in the report
             </span>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3">
-          <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-            Cover
-          </span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-accent-bright">Twin</span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-accent">Signature</span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">Blind spot</span>
         </div>
       </motion.div>
-
-      {/* Mirror & Map summary */}
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        {/* Mirror: taste twin */}
-        <div>
-          <h3 className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">Taste twin</h3>
-          <p className="mt-2 font-sans text-lg font-light tracking-tight text-ivory">
-            No shared ratings yet — add some ratings or follow more people.
-          </p>
-        </div>
-
-        {/* Map: signature film */}
-        <div>
-          <h3 className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">Signature film</h3>
-          <p className="mt-2 font-sans text-lg font-light tracking-tight text-ivory">
-            Not enough rated films — add ratings to see your signature.
-          </p>
-        </div>
-      </div>
-
-      {/* Launch CTA */}
-      <div className="mt-8">
-        <Link
-          href="/"
-          className="btn-editorial btn-editorial-primary h-10 w-full px-6 text-[9px] uppercase tracking-[0.18em]"
-        >
-          Open Letterboxd ↗
-        </Link>
-      </div>
     </section>
   );
 }

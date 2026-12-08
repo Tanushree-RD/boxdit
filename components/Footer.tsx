@@ -6,24 +6,19 @@ export function Footer() {
       <div className="mx-auto w-full max-w-7xl">
         {/* Closing CTA */}
         <div className="surface-card relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-20 h-32 w-32 rounded-full blur-[40px]"
-            style={{ background: "linear-gradient(135deg, #6f6a60 0%, transparent 70%)" }}
-          />
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-10 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <span className="eyebrow eyebrow-dot eyebrow-accent">
-                The archives are open
+                The archive is open
               </span>
               <h2 className="mt-5 max-w-2xl text-balance font-display text-3xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
                 Your films already say something
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                A quiet, rigorous lens on cinematic taste. Built for people who
-                take films personally.
+                A contact sheet of your taste: the people who mirror it, the
+                films that define it, and the gaps worth chasing.
               </p>
             </div>
 
@@ -32,7 +27,7 @@ export function Footer() {
                 href="#launch"
                 className="btn-editorial btn-editorial-primary h-11 px-6 text-[10px] uppercase tracking-[0.18em]"
               >
-                Create your dossier
+                Create your sheet
                 <span aria-hidden="true">→</span>
               </a>
               <Link
@@ -72,7 +67,7 @@ export function Footer() {
               ["Capabilities", "#features"],
               ["Specimen", "#showcase"],
               ["Methodology", "#how-it-works"],
-              ["Create a dossier", "#launch"],
+              ["Create your sheet", "#launch"],
             ].map(([label, href]) => (
               <a
                 key={label}
@@ -96,16 +91,8 @@ export function Footer() {
             >
               Letterboxd ↗
             </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-fit text-sm text-muted transition-colors hover:text-ivory"
-            >
-              Source ↗
-            </a>
             <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-              <span className="h-1.5 w-1.5 bg-surface" /> Archive live
+              <span className="h-1.5 w-1.5 rounded-full bg-sage" /> Archive live
             </span>
           </div>
         </div>
@@ -116,7 +103,7 @@ export function Footer() {
             © {new Date().getFullYear()} Boxdit. Data belongs to its owners.
           </p>
           <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-            Designed like a film journal · Built with restraint
+            The Mirror &amp; The Map · Built from public data
           </p>
         </div>
       </div>

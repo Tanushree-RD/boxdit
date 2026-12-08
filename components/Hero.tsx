@@ -17,18 +17,12 @@ const fadeUp = {
   }),
 };
 
-const FADE_LEFT = {
-  hidden: { opacity: 0, x: -20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.85,
-      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      delay: i * 0.08,
-    },
-  }),
-};
+const previewFrames = [
+  { number: "01", label: "Cover" },
+  { number: "02", label: "Mirror" },
+  { number: "03", label: "Signature" },
+  { number: "04", label: "Blind spot" },
+];
 
 export function Hero() {
   return (
@@ -40,7 +34,7 @@ export function Hero() {
         </span>
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-start gap-14 pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:pt-16">
         {/* Left column: welcome + form */}
         <div className="relative min-w-0">
           <motion.div
@@ -51,7 +45,7 @@ export function Hero() {
             className="mb-7 flex flex-wrap items-center gap-3"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-accent-bright">
-              <span className="flex h-1.5 w-1.5 items-center justify-center">
+              <span className="relative flex h-1.5 w-1.5 items-center justify-center">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
@@ -67,13 +61,11 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="max-w-xl text-balance font-sans text-[clamp(3rem,8vw,6rem)] font-light leading-[0.9] tracking-[-0.035em] text-ivory"
+            className="max-w-xl text-balance font-sans text-[clamp(2.75rem,6vw,5.25rem)] font-light leading-[0.92] tracking-[-0.035em] text-ivory"
           >
-            Enter your
-            <span className="italic">Letterboxd</span>
+            Enter your <span className="italic">Letterboxd</span>
             <br />
-            <span className="text-accent">username</span>
-            below.
+            <span className="text-accent">username</span> below.
           </motion.h1>
 
           <motion.p
@@ -81,10 +73,10 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="mt-5 max-w-lg text-sm leading-relaxed text-muted sm:text-base"
+            className="mt-6 max-w-lg text-sm leading-relaxed text-muted sm:text-base"
           >
-            We read your public profile and turn it into a designed contact sheet:
-            The Mirror (your closest taste twin), The Map (your signature film &
+            We read your public profile and turn it into a contact sheet: The
+            Mirror (your closest taste twin), The Map (your signature film and
             blind spots), and a 9:16 share image you can download and post.
           </motion.p>
 
@@ -99,30 +91,25 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* Right column: cover preview */}
+        {/* Right column: sheet preview */}
         <motion.div
           initial={{ opacity: 0, y: 24, rotate: -0.6 }}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full min-w-0 max-w-[34rem] lg:max-w-none"
+          className="relative mx-auto w-full min-w-0 max-w-[25rem]"
         >
-          <div
-            aria-hidden="true"
-            className="absolute -inset-x-8 bottom-[-2rem] h-12 rounded-[2rem] bg-[#0b0b0d]"
-          />
-
-          <div className="relative rounded-[1.75rem] border border-line bg-[#0a0b0c] p-3 sm:p-5">
-            {/* Cover masthead */}
-            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+          <div className="relative rounded-[1.5rem] border border-line bg-[#0a0b0c] p-3 sm:p-4">
+            {/* Sheet masthead */}
+            <div className="flex items-center justify-between border-b border-line px-2 pb-3.5 pt-1">
               <div className="flex items-center gap-2.5">
                 <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-accent/30 bg-surface">
-                  <span className="font-sans text-xl font-medium text-accent">
+                  <span className="font-sans text-lg font-medium text-accent">
                     ?
                   </span>
                 </div>
                 <div>
-                  <p className="font-sans text-xl font-light leading-none text-ivory">
-                    Your dossier
+                  <p className="font-sans text-lg font-light leading-none text-ivory">
+                    Your sheet
                   </p>
                   <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
                     @username · Letterboxd
@@ -130,54 +117,51 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="text-right">
-                <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-                  Sheet 001
-                </span>
-              </div>
+              <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
+                Preview
+              </span>
             </div>
 
-            {/* Cover poster placeholders */}
-            <div className="relative rounded-[1.5rem] border border-line bg-[#060607] p-5 sm:p-6 overflow-hidden">
-              <div className="aspect-[4/5] bg-surface rounded-tl-md rounded-tr-md"></div>
-              <div className="aspect-[4/5] bg-surface rounded-bl rounded-br-md"></div>
-              <div className="aspect-[4/5] bg-surface rounded-tl-md rounded-tr-md opacity-30"></div>
-              <div className="aspect-[4/5] bg-surface rounded-bl rounded-br-md opacity-30"></div>
+            {/* 2 × 2 contact sheet */}
+            <div className="grid grid-cols-2 gap-2 pt-3">
+              {previewFrames.map((frame, index) => (
+                <div
+                  key={frame.number}
+                  className="relative aspect-[2/3] overflow-hidden rounded-sm border border-line bg-[#111215]"
+                  style={{
+                    background:
+                      index % 3 === 1
+                        ? "linear-gradient(150deg, #15171b 0%, #0d0e10 70%)"
+                        : index % 3 === 2
+                          ? "linear-gradient(150deg, #101215 0%, #0b0c0e 65%)"
+                          : "linear-gradient(150deg, #131417 0%, #0c0d0f 70%)",
+                  }}
+                >
+                  <span className="absolute left-2 top-2 font-mono text-[8px] tracking-[0.14em] text-faint">
+                    {frame.number}
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 border-t border-line/60 bg-[#08090a]/80 px-2 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-muted">
+                    {frame.label}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            {/* Verdict / share CTA */}
-            <div className="mt-5">
-              <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-                Share your sheet
+            {/* Sheet footer */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line px-2 pb-1 pt-3.5">
+              <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
+                Mirror · Map · Evidence · Diary
               </p>
               <Link
-                href="/"
-                className="btn-editorial btn-editorial-primary h-10 w-fit px-4 text-[9px] uppercase tracking-[0.18em] mt-2"
+                href="/report/da7e"
+                className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent transition-colors hover:text-accent-bright"
               >
-                Start a new dossier
+                See a live report ↗
               </Link>
             </div>
           </div>
         </motion.div>
       </div>
-
-      {/* Floating action CTA at bottom */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-10 text-center"
-      >
-        <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
-          Ready?
-        </span>
-        <Link
-          href="/"
-          className="mt-2 btn-editorial btn-editorial-primary h-11 w-fit px-6 text-[10px] uppercase tracking-[0.16em]"
-        >
-          <span>Begin your sheet</span>
-        </Link>
-      </motion.div>
     </section>
   );
 }

@@ -3,11 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
-const SAMPLE_USERS = [
-  { username: "karsten", archetype: "The Thoughtful Cinephile" },
-  { username: "davidehrlich", archetype: "The Auteur Loyalist" },
-  { username: "letterboxd", archetype: "The Canonical Archivist" },
-];
+const SAMPLE_USERS = ["da7e", "nalyd", "specimen"];
 
 export function UsernameForm() {
   const [username, setUsername] = useState("");
@@ -37,7 +33,7 @@ export function UsernameForm() {
         onSubmit={handleSubmit}
         className={`group relative rounded-2xl border p-2 transition-all duration-400 ${
           isFocused
-            ? "border-accent/45 bg-[#0d0e10] shadow-[0_0_0_4px_rgba(232,181,111,0.07),0_24px_60px_-30px_rgba(0,0,0,0.95)]"
+            ? "border-accent/45 bg-[#0d0e10] shadow-[0_0_0_4px_rgba(198,188,169,0.07),0_24px_60px_-30px_rgba(0,0,0,0.95)]"
             : "border-line bg-[#0b0c0e]/80 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)] hover:border-line-strong"
         } backdrop-blur-xl`}
       >
@@ -117,21 +113,20 @@ export function UsernameForm() {
       {/* Sample handles */}
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.24em] text-faint">
-          Try a specimen
+          Try a live profile
         </span>
         {SAMPLE_USERS.map((sample) => (
           <button
-            key={sample.username}
+            key={sample}
             type="button"
-            onClick={() => handleQuickFill(sample.username)}
+            onClick={() => handleQuickFill(sample)}
             disabled={isLoading}
-            title={sample.archetype}
             className="group flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white/[0.02] px-3 py-1.5 font-mono text-[10px] tracking-[0.08em] text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-accent/[0.06] hover:text-ivory"
           >
             <span className="text-faint transition-colors group-hover:text-accent">
               @
             </span>
-            {sample.username}
+            {sample}
           </button>
         ))}
       </div>
@@ -147,7 +142,7 @@ export function UsernameForm() {
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-1 w-1 rounded-full bg-terracotta/80" />
-          Ready in seconds
+          Repeat views cached
         </span>
       </p>
     </div>
