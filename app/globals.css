@@ -555,6 +555,93 @@ a {
   mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 }
 
+/* ── Landing atmosphere ────────────────────────────────────── */
+.landing-theme {
+  --accent: #ff6a3d;
+  --accent-bright: #ffb18f;
+  --accent-deep: #b84222;
+  --accent-ink: #170806;
+  --glow: rgba(255, 106, 61, 0.22);
+}
+
+.landing-glow {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(38% 45% at 68% 18%, rgba(255, 106, 61, 0.22), transparent 62%),
+    radial-gradient(42% 46% at 22% 42%, rgba(112, 146, 188, 0.12), transparent 68%),
+    radial-gradient(35% 35% at 82% 78%, rgba(255, 177, 143, 0.08), transparent 70%);
+  filter: blur(34px);
+  animation: landing-drift 26s ease-in-out infinite alternate;
+}
+
+.landing-beam {
+  position: absolute;
+  left: 6%;
+  top: -28%;
+  width: 62%;
+  height: 152%;
+  background: conic-gradient(
+    from 170deg at 50% 0%,
+    transparent 0deg,
+    rgba(255, 155, 115, 0.1) 24deg,
+    transparent 52deg
+  );
+  filter: blur(18px);
+  transform-origin: 50% 0;
+  animation: landing-sway 22s ease-in-out infinite alternate;
+}
+
+@keyframes landing-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.03);
+  }
+}
+
+@keyframes landing-sway {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-row {
+  animation: marquee 78s linear infinite;
+}
+
+.marquee-row-reverse {
+  animation: marquee-reverse 96s linear infinite;
+}
+
+.marquee-shell:hover .marquee-row,
+.marquee-shell:hover .marquee-row-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-row,
+  .marquee-row-reverse {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

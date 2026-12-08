@@ -1,27 +1,23 @@
-"use client";
-
-import { CinematicBackground } from "@/components/CinematicBackground";
-import { FeatureCards } from "@/components/FeatureCards";
+import { Atmosphere } from "@/components/landing/Atmosphere";
+import { FeatureScenes, FinalCta } from "@/components/landing/FeatureScenes";
+import { PosterMarquee } from "@/components/landing/PosterMarquee";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { HowItWorks } from "@/components/HowItWorks";
 import { Navbar } from "@/components/Navbar";
-import { WrapShowcase } from "@/components/WrapShowcase";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-transparent text-ivory selection:bg-accent/25 selection:text-ivory">
-      {/* Archival Grain & Atmosphere */}
-      <CinematicBackground />
+    <div className="landing-theme relative min-h-screen overflow-x-clip bg-[#060607] text-ivory selection:bg-accent/25 selection:text-ivory">
+      <Atmosphere />
 
-      <div className="relative z-10 flex min-h-screen flex-col justify-between">
+      <div className="relative z-10 flex min-h-screen flex-col">
         <Navbar />
 
         <main className="flex-1">
           <Hero />
-          <FeatureCards />
-          <WrapShowcase />
-          <HowItWorks />
+          <PosterMarquee />
+          <FeatureScenes />
+          <FinalCta />
         </main>
 
         <Footer />

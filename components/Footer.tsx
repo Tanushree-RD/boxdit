@@ -1,110 +1,55 @@
 import Link from "next/link";
 
+const links = [
+  ["Mirror", "#mirror"],
+  ["Map", "#map"],
+  ["Sheet", "#sheet"],
+  ["Live specimen", "/report/da7e"],
+  ["Letterboxd", "https://letterboxd.com"],
+];
+
 export function Footer() {
   return (
-    <footer className="relative z-10 px-5 pb-8 sm:px-8">
-      <div className="mx-auto w-full max-w-7xl">
-        {/* Closing CTA */}
-        <div className="surface-card relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-12">
-          <div className="dot-grid pointer-events-none absolute inset-0 opacity-10 [mask-image:radial-gradient(ellipse_at_80%_0%,black,transparent_70%)]" />
-
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="eyebrow eyebrow-dot eyebrow-accent">
-                The archive is open
-              </span>
-              <h2 className="mt-5 max-w-2xl text-balance font-display text-3xl font-light leading-[1.02] tracking-tight text-ivory sm:text-5xl">
-                Your films already say something
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                A contact sheet of your taste: the people who mirror it, the
-                films that define it, and the gaps worth chasing.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#launch"
-                className="btn-editorial btn-editorial-primary h-11 px-6 text-[10px] uppercase tracking-[0.18em]"
-              >
-                Create your sheet
-                <span aria-hidden="true">→</span>
-              </a>
-              <Link
-                href="/report/da7e"
-                className="btn-editorial btn-editorial-ghost h-11 px-5 text-[10px] tracking-[0.16em]"
-              >
-                View a specimen
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer nav */}
-        <div className="mt-14 grid gap-10 border-t border-line pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative z-10 px-5 pb-8 pt-14 sm:px-8">
+      <div className="mx-auto w-full max-w-7xl border-t border-white/[0.06] pt-8">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-surface font-display text-lg italic text-accent-bright">
+            <Link href="/" className="flex w-fit items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/35 bg-accent/10 font-sans text-sm font-semibold text-accent-bright">
                 B
               </span>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-ivory">
+              <span className="font-sans text-[12px] font-semibold uppercase tracking-[0.34em] text-ivory">
                 Boxdit
               </span>
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              Independent · Not affiliated with Letterboxd
-            </p>
-            <p className="mt-5 font-mono text-[8px] uppercase tracking-[0.2em] text-faint">
-              Data belongs to its owners
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
+              The Mirror &amp; The Map for your Letterboxd.
             </p>
           </div>
 
-          <nav className="flex flex-col gap-3">
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-faint">
-              Explore
-            </span>
-            {[
-              ["Capabilities", "#features"],
-              ["Specimen", "#showcase"],
-              ["Methodology", "#how-it-works"],
-              ["Create your sheet", "#launch"],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="w-fit text-sm text-muted transition-colors hover:text-ivory"
-              >
-                {label}
-              </a>
-            ))}
+          <nav className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/60">
+            {links.map(([label, href]) => {
+              const external = href.startsWith("http");
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  {...(external
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                  className="w-fit transition-colors hover:text-ivory"
+                >
+                  {label}
+                  {external ? " ↗" : ""}
+                </a>
+              );
+            })}
           </nav>
-
-          <div className="flex flex-col gap-3">
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-faint">
-              Elsewhere
-            </span>
-            <a
-              href="https://letterboxd.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-fit text-sm text-muted transition-colors hover:text-ivory"
-            >
-              Letterboxd ↗
-            </a>
-            <span className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[8px] uppercase tracking-[0.16em] text-faint">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage" /> Archive live
-            </span>
-          </div>
         </div>
 
-        {/* Colophon */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-            © {new Date().getFullYear()} Boxdit. Data belongs to its owners.
-          </p>
-          <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-faint">
-            The Mirror &amp; The Map · Built from public data
-          </p>
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/[0.05] pt-5 font-mono text-[8px] uppercase tracking-[0.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Boxdit</p>
+          <p>Independent · Not affiliated with Letterboxd · Data belongs to its owners</p>
         </div>
       </div>
     </footer>

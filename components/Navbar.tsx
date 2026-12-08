@@ -5,9 +5,9 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 
 const navItems = [
-  { label: "Capabilities", href: "#features" },
-  { label: "Specimen", href: "#showcase" },
-  { label: "Methodology", href: "#how-it-works" },
+  { label: "Mirror", href: "#mirror" },
+  { label: "Map", href: "#map" },
+  { label: "Sheet", href: "#sheet" },
 ];
 
 export function Navbar() {
@@ -23,132 +23,114 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ y: -16, opacity: 0 }}
+      initial={{ y: -18, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6"
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
     >
       <div
-        className={`mx-auto w-full max-w-6xl rounded-2xl border transition-all duration-500 ${
+        className={`mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 rounded-full border px-3 transition-all duration-500 sm:px-4 ${
           scrolled || open
-            ? "border-line bg-[#0a0b0d]/80 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+            ? "border-white/10 bg-[#09090a]/80 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.95)] backdrop-blur-2xl"
             : "border-transparent bg-transparent"
         }`}
       >
-        <div className="flex h-16 items-center justify-between gap-4 px-3 sm:px-5">
-          {/* Brand */}
-          <Link
-            href="/"
-            className="group flex items-center gap-3"
-            onClick={() => setOpen(false)}
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="group flex items-center gap-2.5"
+        >
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-accent/10">
+            <span className="absolute inset-0 rounded-full bg-accent/25 blur-md" />
+            <span className="relative font-sans text-sm font-semibold text-accent-bright">
+              B
+            </span>
+          </span>
+          <span className="font-sans text-[12px] font-semibold uppercase tracking-[0.34em] text-ivory">
+            Boxdit
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="rounded-full px-4 py-2 text-[12px] text-muted transition-colors duration-300 hover:bg-white/[0.05] hover:text-ivory"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#launch"
+            className="btn-editorial btn-editorial-primary hidden h-9 px-4 text-[9px] tracking-[0.18em] sm:inline-flex"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/[0.07]">
-              <span className="font-display text-lg italic leading-none text-accent-bright">
-                B
-              </span>
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-ivory">
-                Boxdit
-              </span>
-              <span className="mt-1 hidden whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.24em] text-faint lg:block">
-                The Mirror &amp; The Map
-              </span>
-            </span>
-          </Link>
+            Scan profile
+            <span aria-hidden="true">→</span>
+          </a>
 
-          {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="group relative rounded-full px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors duration-300 hover:text-ivory"
-              >
-                {item.label}
-                <span className="absolute inset-x-3 -bottom-px h-px origin-left scale-x-0 bg-gradient-to-r from-accent/70 to-transparent transition-transform duration-300 group-hover:scale-x-100" />
-              </a>
-            ))}
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2.5">
-            <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-faint lg:flex">
-              <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-sage shadow-[0_0_8px_rgba(168,195,160,0.7)]" />
-              Archive live
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ivory transition-colors hover:border-accent/40 hover:bg-accent/10 md:hidden"
+          >
+            <span className="relative flex h-3.5 w-4 flex-col justify-between">
+              <span
+                className={`h-px w-full bg-current transition-transform duration-300 ${
+                  open ? "translate-y-[6.5px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`h-px w-full bg-current transition-opacity duration-200 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`h-px w-full bg-current transition-transform duration-300 ${
+                  open ? "-translate-y-[6.5px] -rotate-45" : ""
+                }`}
+              />
             </span>
+          </button>
+        </div>
+      </div>
 
-            <div className="hidden sm:block">
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-[#09090a]/90 backdrop-blur-2xl md:hidden"
+          >
+            <nav className="flex flex-col gap-1 p-3">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-ivory"
+                >
+                  {item.label}
+                </a>
+              ))}
               <a
                 href="#launch"
-                className="btn-editorial btn-editorial-primary h-9 px-4 text-[9px] tracking-[0.18em]"
+                onClick={() => setOpen(false)}
+                className="btn-editorial btn-editorial-primary mt-2 h-10 w-full text-[9px] tracking-[0.2em]"
               >
-                <span>Create sheet</span>
-                <span aria-hidden="true">→</span>
+                Scan your profile →
               </a>
-            </div>
-
-            <button
-              type="button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              onClick={() => setOpen((value) => !value)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-ivory transition-colors hover:border-accent/30 hover:bg-accent/5 md:hidden"
-            >
-              <span className="relative flex h-3.5 w-4 flex-col justify-between">
-                <span
-                  className={`h-px w-full bg-current transition-transform duration-300 ${
-                    open ? "translate-y-[6.5px] rotate-45" : ""
-                  }`}
-                />
-                <span
-                  className={`h-px w-full bg-current transition-opacity duration-200 ${
-                    open ? "opacity-0" : "opacity-100"
-                  }`}
-                />
-                <span
-                  className={`h-px w-full bg-current transition-transform duration-300 ${
-                    open ? "-translate-y-[6.5px] -rotate-45" : ""
-                  }`}
-                />
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile panel */}
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden md:hidden"
-            >
-              <nav className="flex flex-col gap-1 border-t border-line px-3 py-4">
-                {navItems.map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:bg-white/[0.03] hover:text-ivory"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-                <a
-                  href="#launch"
-                  onClick={() => setOpen(false)}
-                  className="btn-editorial btn-editorial-primary mt-2 h-10 w-full text-[9px] tracking-[0.2em]"
-                >
-                  Create your sheet →
-                </a>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.header>
   );
 }
