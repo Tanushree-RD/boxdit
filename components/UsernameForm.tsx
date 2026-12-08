@@ -36,7 +36,7 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
         onSubmit={handleSubmit}
         className={`group relative flex items-center gap-1 rounded-full border p-1.5 pl-4 transition-all duration-300 sm:pl-5 ${
           isFocused
-            ? "border-accent/55 bg-surface-raised shadow-[0_0_0_1px_var(--accent),0_24px_70px_-24px_var(--glow)]"
+            ? "border-accent/60 bg-surface-raised shadow-[0_24px_70px_-24px_var(--glow)]"
             : "border-line bg-surface-subtle hover:border-line-strong"
         } backdrop-blur-xl`}
       >
@@ -72,7 +72,7 @@ export function UsernameForm({ formId = "launch" }: UsernameFormProps) {
           autoCapitalize="none"
           spellCheck="false"
           aria-label="Letterboxd username"
-          className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-foreground placeholder:text-faint focus:outline-none disabled:opacity-40 sm:text-[15px]"
+          className="h-11 min-w-0 flex-1 border-0 bg-transparent px-1 font-mono text-sm tracking-tight text-foreground placeholder:text-faint focus:outline-none focus-visible:outline-none disabled:opacity-40 sm:text-[15px]"
         />
 
         <button
