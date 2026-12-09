@@ -30,30 +30,12 @@ export function Hero() {
     <section className="relative overflow-hidden px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pt-30">
       <div className="mx-auto grid min-h-[calc(100svh-11.5rem)] w-full max-w-7xl items-center gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:gap-2">
         <div className="relative z-10 order-1 min-w-0">
-          <motion.div
+          <motion.h1
             custom={0}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
-            className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-faint"
-          >
-            <span className="relative flex h-1.5 w-1.5 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            <span className="text-accent">The Mirror &amp; The Map</span>
-            <span aria-hidden="true" className="text-foreground/20">
-              /
-            </span>
-            <span>For Letterboxd</span>
-          </motion.div>
-
-          <motion.h1
-            custom={1}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={fadeUp}
-            className="mt-6 max-w-[min(13ch,100%)] text-[clamp(3.1rem,7.2vw,6.6rem)] font-medium leading-[0.87] tracking-[-0.065em] text-foreground"
+            className="max-w-[min(13ch,100%)] text-[clamp(3.1rem,7.2vw,6.6rem)] font-medium leading-[0.87] tracking-[-0.065em] text-foreground"
           >
             Your{" "}
             <span className="font-display font-light italic tracking-[-0.035em] text-accent">
@@ -65,7 +47,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            custom={2}
+            custom={1}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
@@ -76,7 +58,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div
-            custom={3}
+            custom={2}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}
@@ -86,7 +68,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div
-            custom={4}
+            custom={3}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
             variants={fadeUp}

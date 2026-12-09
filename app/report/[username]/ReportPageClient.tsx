@@ -79,14 +79,14 @@ export function ReportPageClient({
             <span className="flex h-6 w-6 items-center justify-center border border-line text-accent transition-transform duration-300 group-hover:-translate-x-0.5">
               ←
             </span>
-            Boxdit / The Mirror &amp; The Map
+            Boxdit
           </Link>
 
           <span className="hidden text-faint sm:inline">
             Contact sheet 001 · @{decodedUsername}
           </span>
 
-          <div className="flex items-center gap-2.5">
+          <div className="ml-auto flex items-center gap-2.5">
             <ThemeToggle />
             <a
               href={profileUrl}
@@ -258,7 +258,7 @@ export function ReportPageClient({
 
         <footer className="mt-10 border-t border-line py-8">
           <div className="flex flex-col gap-2 font-mono text-[8px] uppercase tracking-[0.18em] text-faint sm:flex-row sm:items-center sm:justify-between">
-            <p>Boxdit · The Mirror &amp; The Map · Data from Letterboxd</p>
+            <p>Boxdit · Data from Letterboxd</p>
             <p>Not affiliated with Letterboxd</p>
           </div>
         </footer>

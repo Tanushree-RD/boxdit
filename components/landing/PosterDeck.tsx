@@ -64,8 +64,6 @@ const fan = [
   },
 ];
 
-const centreFilm = getPoster("the-shawshank-redemption");
-const supportingFilm = getPoster("the-godfather");
 const yearRange = `${Math.min(...TOP_FILMS.map((film) => film.year))} — ${Math.max(
   ...TOP_FILMS.map((film) => film.year),
 )}`;
@@ -204,46 +202,6 @@ export function PosterDeck() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute left-0 top-7 z-20 hidden sm:block sm:left-1 sm:top-14"
-        >
-          <div className="rounded-2xl border border-line bg-[var(--glass-bg)] px-3.5 py-3 shadow-[0_24px_70px_-35px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-accent">
-              Highest rated
-            </p>
-            <p className="mt-1 flex items-baseline gap-1.5 font-sans text-2xl font-medium leading-none text-foreground">
-              {centreFilm.rating.toFixed(2)}
-              <span aria-hidden="true" className="text-sm text-accent">
-                ★
-              </span>
-            </p>
-            <p className="mt-1.5 max-w-[14rem] truncate font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
-              {centreFilm.title}
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 14 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute bottom-9 right-0 z-20 hidden sm:block sm:right-1 sm:bottom-14"
-        >
-          <div className="rounded-2xl border border-line bg-[var(--glass-bg)] px-3.5 py-3 text-right shadow-[0_24px_70px_-35px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-            <p className="font-mono text-[8px] uppercase tracking-[0.2em] text-accent">
-              Now showing
-            </p>
-            <p className="mt-1 font-display text-base font-medium italic leading-tight text-foreground">
-              {supportingFilm.title}
-            </p>
-            <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
-              {supportingFilm.year} · dir. {supportingFilm.director}
-            </p>
-          </div>
-        </motion.div>
       </div>
 
       <div className="mx-auto mt-1 flex w-fit flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[9px] uppercase tracking-[0.16em] text-faint">
@@ -256,9 +214,6 @@ export function PosterDeck() {
           {TOP_FILMS.length} top-rated films · {yearRange}
           <span aria-hidden="true">↗</span>
         </a>
-        <span aria-hidden="true" className="text-line-strong">
-          /
-        </span>
         <Link
           href={`/report/${SAMPLE_PROFILE.username}`}
           className="transition-colors hover:text-accent-bright"

@@ -224,6 +224,7 @@ export function ProfileHero({
                       src={film.posterUrl!}
                       alt={`${film.name} poster`}
                       fill
+                      loading="eager"
                       sizes="(max-width: 1024px) 22vw, 130px"
                       className="object-cover grayscale transition-all duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
                     />

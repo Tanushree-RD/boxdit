@@ -33,8 +33,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              The Mirror &amp; The Map for your Letterboxd. Built for people who
-              take the canon personally.
+              Built for people who take the canon personally.
             </p>
           </div>
 
