@@ -254,10 +254,12 @@ export function ProfileHero({
         >
           <div className="lg:col-span-3">
             <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-accent">
-              Verdict
+              Verdict{verdict.source === "ai" ? " · AI" : ""}
             </p>
             <p className="mt-2 max-w-[13rem] font-mono text-[8px] uppercase leading-relaxed tracking-[0.1em] text-faint">
-              Template-generated from the counts below. No score, no persona.
+              {verdict.source === "ai"
+                ? "Synthesized from your diary, ratings, and circle data."
+                : "Template-generated from the counts below. No score, no persona."}
             </p>
           </div>
 

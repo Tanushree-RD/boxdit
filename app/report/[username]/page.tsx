@@ -6,6 +6,7 @@ import {
 } from "@/lib/scraper";
 import { ProfileAnalytics } from "@/lib/analytics";
 import { getProfileReport } from "@/lib/services/profileReport";
+import { isGroqConfigured } from "@/lib/ai/groq";
 import { CinematicBackground } from "@/components/CinematicBackground";
 import { UsernameForm } from "@/components/UsernameForm";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -181,6 +182,7 @@ export default async function ReportPage({
       profile={profile}
       analytics={analytics}
       decodedUsername={decodedUsername}
+      aiEnabled={isGroqConfigured()}
     />
   );
 }

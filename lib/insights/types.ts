@@ -10,6 +10,10 @@ export interface Verdict {
   headline: string;
   /** Short evidence chips shown under the verdict. */
   basis: string[];
+  /** Whether the verdict copy came from AI synthesis or deterministic template. */
+  source?: "ai" | "template";
+  /** Model identifier when synthesized by AI. */
+  model?: string;
 }
 
 /** Per-profile palette derived from the signature poster. */
@@ -133,6 +137,13 @@ export interface BlindSpotFix {
   note: string;
 }
 
+export interface BlindSpotAiPick {
+  title: string;
+  year: number | null;
+  director: string;
+  why: string;
+}
+
 export interface BlindSpot {
   kind: BlindSpotKind;
   label: string;
@@ -142,6 +153,8 @@ export interface BlindSpot {
   /** null means the claim comes from the full library, not a sample. */
   sampleSize: number | null;
   fix: BlindSpotFix | null;
+  /** Curated AI suggestion when no watchlist/canon fix matched. */
+  aiPick?: BlindSpotAiPick | null;
   /** Letterboxd discovery link when no credible fix exists. */
   fallbackHref: string | null;
 }

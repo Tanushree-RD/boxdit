@@ -15,12 +15,14 @@ import { RatingHistogram } from "@/components/RatingHistogram";
 import { StatsSection } from "@/components/StatsSection";
 import { InsightsSection } from "@/components/InsightsSection";
 import { RecentActivity } from "@/components/RecentActivity";
+import { ReportAskPanel } from "@/components/ReportAskPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface ReportPageClientProps {
   profile: LetterboxdProfile;
   analytics: ProfileAnalytics;
   decodedUsername: string;
+  aiEnabled?: boolean;
 }
 
 const sectionVariants = {
@@ -40,6 +42,7 @@ export function ReportPageClient({
   profile,
   analytics,
   decodedUsername,
+  aiEnabled = false,
 }: ReportPageClientProps) {
   const profileUrl = `https://letterboxd.com/${encodeURIComponent(profile.username)}/`;
   const signatureFilm = analytics.signatureFilm ?? null;
@@ -223,6 +226,24 @@ export function ReportPageClient({
               username={profile.username}
             />
           </motion.div>
+
+          {aiEnabled && (
+            <motion.div
+              variants={sectionVariants}
+              custom={9}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <ReportAskPanel
+                username={profile.username}
+                signatureTitle={signatureFilm?.title}
+                twinUsername={analytics.circle?.twin?.username}
+                topBlindSpotLabel={blindSpots[0]?.label}
+                aiModel={analytics.verdict.model}
+              />
+            </motion.div>
+          )}
         </div>
 
         <motion.div

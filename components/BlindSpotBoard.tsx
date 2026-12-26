@@ -40,6 +40,57 @@ function FixCard({ spot }: { spot: BlindSpot }) {
   const fix = spot.fix;
 
   if (!fix) {
+    if (spot.aiPick) {
+      const searchHref = `https://letterboxd.com/search/${encodeURIComponent(
+        spot.aiPick.year
+          ? `${spot.aiPick.title} ${spot.aiPick.year}`
+          : spot.aiPick.title
+      )}/`;
+
+      return (
+        <div className="flex flex-col gap-3 border border-line bg-surface-subtle p-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-accent">
+              AI suggestion
+            </span>
+            <span className="font-mono text-[8px] uppercase tracking-[0.1em] text-faint">
+              Outside watchlist
+            </span>
+          </div>
+          <div>
+            <a
+              href={searchHref}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium leading-snug text-ivory/90 transition-colors hover:text-accent-bright"
+            >
+              {spot.aiPick.title}
+              {spot.aiPick.year !== null && (
+                <span className="text-faint"> ({spot.aiPick.year})</span>
+              )}{" "}
+              ↗
+            </a>
+            <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-faint">
+              dir. {spot.aiPick.director}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              {spot.aiPick.why}
+            </p>
+          </div>
+          {spot.fallbackHref && (
+            <a
+              href={spot.fallbackHref}
+              target="_blank"
+              rel="noreferrer"
+              className="border-t border-line pt-2 font-mono text-[8px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-accent-bright"
+            >
+              {fallbackLabel(spot)} ↗
+            </a>
+          )}
+        </div>
+      );
+    }
+
     return spot.fallbackHref ? (
       <a
         href={spot.fallbackHref}

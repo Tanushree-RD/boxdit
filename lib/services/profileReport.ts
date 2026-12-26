@@ -23,6 +23,7 @@ import {
   findBlindSpots,
 } from "../insights/map";
 import { buildAccentTheme } from "../insights/accent";
+import { enrichReportWithGroq, isGroqConfigured } from "../ai/groq";
 import { normalizeSlug, type MovieDetails } from "../movie";
 import type {
   BlindSpot,
@@ -148,23 +149,37 @@ async function generateReport(username: string): Promise<CachedProfileReport> {
     genre: analytics.genreStats.favoriteGenre,
   });
 
-  const withSections: ProfileAnalytics = {
+  const templateVerdict = generateVerdict({
+    totalFilms: analytics.totalMoviesWatched,
+    averageRating: analytics.ratings.averageRating,
+    favoriteDecade: analytics.releaseYears.favoriteDecade?.decade ?? null,
+    favoriteGenre: analytics.genreStats.favoriteGenre,
+    diaryEntries: profile.recentActivity.length,
+    topBlindSpot: map.blindSpots[0] ?? null,
+    twin: circle?.twin ?? null,
+    yourRank: circle?.yourRank ?? null,
+    scannedMembers: circle?.responded ?? 0,
+  });
+
+  const baseAnalytics: ProfileAnalytics = {
     ...analytics,
     circle: circle ?? null,
     signatureFilm: map.signatureFilm,
     blindSpots: map.blindSpots,
     accent,
-    verdict: generateVerdict({
-      totalFilms: analytics.totalMoviesWatched,
-      averageRating: analytics.ratings.averageRating,
-      favoriteDecade: analytics.releaseYears.favoriteDecade?.decade ?? null,
-      favoriteGenre: analytics.genreStats.favoriteGenre,
-      diaryEntries: profile.recentActivity.length,
-      topBlindSpot: map.blindSpots[0] ?? null,
-      twin: circle?.twin ?? null,
-      yourRank: circle?.yourRank ?? null,
-      scannedMembers: circle?.responded ?? 0,
-    }),
+    verdict: {
+      ...templateVerdict,
+      source: "template",
+    },
+  };
+
+  const enriched = await enrichReportWithGroq(profile, baseAnalytics);
+
+  const withSections: ProfileAnalytics = {
+    ...baseAnalytics,
+    verdict: enriched.verdict,
+    signatureFilm: enriched.signatureFilm,
+    blindSpots: enriched.blindSpots,
   };
 
   return setCachedProfile(username, { profile, analytics: withSections });
@@ -193,6 +208,34 @@ export async function getProfileReport(
   } else {
     const cached = await getCachedProfile(key);
     if (cached) {
+      if (isGroqConfigured() && cached.analytics.verdict.source !== "ai") {
+        const pendingUpgrade = inFlight.get(key);
+        if (pendingUpgrade) return pendingUpgrade;
+
+        const upgrade = (async () => {
+          cacheLog(`✦ Upgrading cached report with Groq AI: ${key}`);
+          const enriched = await enrichReportWithGroq(
+            cached.profile,
+            cached.analytics
+          );
+          if (enriched.verdict.source !== "ai") return cached;
+          return setCachedProfile(key, {
+            profile: cached.profile,
+            analytics: {
+              ...cached.analytics,
+              verdict: enriched.verdict,
+              signatureFilm: enriched.signatureFilm,
+              blindSpots: enriched.blindSpots,
+            },
+          });
+        })().finally(() => {
+          inFlight.delete(key);
+        });
+
+        inFlight.set(key, upgrade);
+        return upgrade;
+      }
+
       cacheLog(`✓ Cache hit: ${key}`);
       return cached;
     }
