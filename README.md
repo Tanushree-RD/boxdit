@@ -57,17 +57,6 @@ Visit:
 http://localhost:3000
 ```
 
-## Roadmap
-
-- [x] Public profile lookup
-- [x] Real-time analytics
-- [x] Recent diary section
-- [x] Responsive UI
-- [x] Shareable wrapped cards
-- [ ] Year-specific reports
-- [ ] Movie recommendations
-- [ ] Compare two Letterboxd profiles
-
 ## Disclaimer
 
 Boxdit is an independent project and is not affiliated with or endorsed by Letterboxd. All data shown is sourced from publicly available user pages.
