@@ -1,123 +1,150 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { UsernameForm } from "./UsernameForm";
-import { PosterDeck } from "./landing/PosterDeck";
+import { DepthFrame } from "./landing/DepthFrame";
+import { getPoster } from "@/lib/landing/sample";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  visible: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.85,
-      ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
-      delay: index * 0.09,
-    },
-  }),
-};
-
-const stops = [
-  { index: "01", label: "Find your double" },
-  { index: "02", label: "Read the map" },
-  { index: "03", label: "Share the sheet" },
+const HERO_POSTERS = [
+  getPoster("in-the-mood-for-love"),
+  getPoster("the-shawshank-redemption"),
+  getPoster("parasite"),
 ];
 
+const SMOOTH_EASE = [0.16, 1, 0.3, 1] as const;
+
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Subtle scroll-linked 3D depth pitch across the integrated poster triptych.
+  const stageRotateX = useTransform(scrollYProgress, [0, 1], [0, 5]);
+  const centerPosterY = useTransform(scrollYProgress, [0, 1], [0, -14]);
+  const sidePosterY = useTransform(scrollYProgress, [0, 1], [0, 8]);
+
+  const initial = reduceMotion ? false : { opacity: 0, y: 12 };
+  const animate = { opacity: 1, y: 0 };
+
   return (
-    <section className="relative overflow-hidden px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pt-30">
-      <div className="mx-auto grid min-h-[calc(100svh-11.5rem)] w-full max-w-7xl items-center gap-6 lg:grid-cols-[0.94fr_1.06fr] lg:gap-2">
-        <div className="relative z-10 order-1 min-w-0">
-          <motion.h1
-            custom={0}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={fadeUp}
-            className="max-w-[min(13ch,100%)] text-[clamp(3.1rem,7.2vw,6.6rem)] font-medium leading-[0.87] tracking-[-0.065em] text-foreground"
+    <section ref={sectionRef} className="py-20 sm:py-28 lg:py-36">
+      <div className="mx-auto grid w-full max-w-[1360px] grid-cols-12 items-end gap-x-6 gap-y-16 px-6 sm:px-10 lg:gap-x-8 lg:px-14">
+        <div className="col-span-12 lg:col-span-7">
+          <motion.p
+            initial={initial}
+            animate={animate}
+            transition={{ duration: 0.65, ease: SMOOTH_EASE }}
+            className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint sm:text-xs"
           >
-            Your{" "}
-            <span className="font-display font-light italic tracking-[-0.035em] text-accent">
-              taste
-            </span>
-            ,
+            Letterboxd Profile Analysis
+          </motion.p>
+
+          <motion.h1
+            initial={initial}
+            animate={animate}
+            transition={{ duration: 0.7, delay: 0.06, ease: SMOOTH_EASE }}
+            className="mt-6 font-display text-[clamp(3.75rem,8vw,7.5rem)] font-light leading-[0.88] tracking-[-0.035em] text-foreground"
+          >
+            Your taste,
             <br />
-            from the outside.
+            <span className="italic text-accent">examined.</span>
           </motion.h1>
 
           <motion.p
-            custom={1}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={fadeUp}
-            className="mt-6 max-w-md text-pretty text-[15px] leading-relaxed text-muted sm:text-[17px]"
+            initial={initial}
+            animate={animate}
+            transition={{ duration: 0.7, delay: 0.12, ease: SMOOTH_EASE }}
+            className="mt-8 max-w-md text-base font-light leading-[1.65] text-muted sm:text-lg"
           >
-            A mirror for your ratings. A map for what you&apos;ve missed. Drawn
-            from the films Letterboxd rates highest.
+            Compare ratings with friends you follow, pinpoint the film at the
+            center of your diary, and see what your library leaves out.
           </motion.p>
 
           <motion.div
-            custom={2}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={fadeUp}
-            className="mt-7 max-w-md"
+            initial={initial}
+            animate={animate}
+            transition={{ duration: 0.7, delay: 0.18, ease: SMOOTH_EASE }}
+            className="mt-10 max-w-md"
           >
             <UsernameForm />
-          </motion.div>
-
-          <motion.div
-            custom={3}
-            initial={reduceMotion ? false : "hidden"}
-            animate="visible"
-            variants={fadeUp}
-            className="mt-8 grid max-w-md grid-cols-3 gap-px border-y border-line bg-line/60"
-          >
-            {stops.map((stop) => (
-              <div key={stop.index} className="bg-background/70 px-2 py-3 sm:px-3">
-                <span className="font-mono text-[8px] tracking-[0.1em] text-accent">
-                  {stop.index}
-                </span>
-                <p className="mt-1.5 text-[10px] leading-tight text-muted sm:text-[11px]">
-                  {stop.label}
-                </p>
-              </div>
-            ))}
           </motion.div>
         </div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="order-2 min-w-0"
+          initial={initial}
+          animate={animate}
+          transition={{ duration: 0.75, delay: 0.16, ease: SMOOTH_EASE }}
+          className="col-span-12 [perspective:1200px] lg:col-span-5"
         >
-          <PosterDeck />
+          <div className="mb-4 flex items-center justify-between border-b border-line pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
+            <span>Canon reference</span>
+            <span>Top rated</span>
+          </div>
+
+          <motion.div
+            style={
+              reduceMotion
+                ? undefined
+                : {
+                    rotateX: stageRotateX,
+                    transformStyle: "preserve-3d",
+                  }
+            }
+            className="grid grid-cols-3 gap-3 sm:gap-4"
+          >
+            {HERO_POSTERS.map((poster, index) => {
+              const isCenter = index === 1;
+              return (
+                <motion.div
+                  key={poster.slug}
+                  style={
+                    reduceMotion
+                      ? undefined
+                      : { y: isCenter ? centerPosterY : sidePosterY }
+                  }
+                >
+                  <a
+                    href={`https://letterboxd.com/film/${poster.slug}/`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group block"
+                  >
+                    <DepthFrame maxTilt={5.5} hoverScale={1.02}>
+                      <div className="relative aspect-[2/3] overflow-hidden rounded-[12px] border border-line bg-surface-base">
+                        <Image
+                          src={poster.src}
+                          alt={`${poster.title} poster`}
+                          fill
+                          priority={isCenter}
+                          sizes="(max-width: 1024px) 30vw, 170px"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </DepthFrame>
+                    <p className="mt-2.5 truncate text-xs font-normal text-foreground">
+                      {poster.title}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11px] text-faint">
+                      {poster.year} · {poster.rating.toFixed(2)}
+                    </p>
+                  </a>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </motion.div>
       </div>
-
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1 }}
-        className="mx-auto mt-8 flex w-full max-w-7xl items-center justify-between border-t border-line pt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-faint sm:mt-10"
-      >
-        <span className="flex items-center gap-2.5">
-          <span className="relative flex h-4 w-4 items-center justify-center rounded-full border border-line">
-            <span className="h-1 w-1 animate-pulse rounded-full bg-accent" />
-          </span>
-          Scroll to explore
-        </span>
-        <span className="hidden items-center gap-2 sm:flex">
-          <span className="h-px w-10 bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
-          Film 01 / 03
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="h-px w-6 bg-accent/50" />
-          The canon
-        </span>
-      </motion.div>
     </section>
   );
 }

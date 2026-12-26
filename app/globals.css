@@ -641,19 +641,21 @@
 }
 
 .landing-theme {
-  --accent: #ff5d36;
-  --accent-bright: #ffb59b;
+  background: var(--background);
+  --accent: #e04f29;
+  --accent-bright: #e04f29;
   --accent-deep: #b93a1c;
-  --accent-ink: #1b0905;
-  --glow: rgba(255, 93, 54, 0.22);
+  --accent-ink: #ffffff;
+  --glow: transparent;
 }
 
 [data-theme="light"] .landing-theme {
+  background: var(--background);
   --accent: #c2410c;
-  --accent-bright: #9a3412;
-  --accent-deep: #7c2d12;
-  --accent-ink: #fff7ed;
-  --glow: rgba(194, 65, 12, 0.18);
+  --accent-bright: #c2410c;
+  --accent-deep: #9a3412;
+  --accent-ink: #ffffff;
+  --glow: transparent;
 }
 
 .landing-glow {
